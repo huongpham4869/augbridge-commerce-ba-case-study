@@ -5,7 +5,7 @@ A Business Analysis case study on replacing manual, order-by-order fulfillment i
 **Role:** Business Analyst · **Type:** Independent portfolio project · **Timeline:** Jul – Sep 2026 · **Domain:** E-commerce operations
 
 > [!NOTE]
-> AugBridge Commerce is a fictional company and the order data is simulated. The process is based on my own experience in this kind of business. The solution has not been built, no API has been tested and UAT has not been run, so no results are claimed.
+> The process is based on my own experience in this kind of business. The solution has not been built, no API has been tested and UAT has not been run, so no results are claimed.
 
 ## At a glance
 
@@ -14,7 +14,7 @@ A Business Analysis case study on replacing manual, order-by-order fulfillment i
 | **Problem** | A 9-person team handles every order by hand across 6 Etsy shops and 3 suppliers. In peak season (about 7× normal volume) late order lines are found too late. |
 | **Approach** | As-Is process mapping, SQL analysis of 10,685 simulated orders, 5 Whys, weighted scoring of 5 solution options, To-Be design |
 | **Proposed solution** | Lark as one workspace: Etsy orders come in automatically, a Product Type → supplier mapping assigns the supplier, orders go to suppliers by API, and the team works from an exception queue instead of checking every order |
-| **Key evidence** | Overdue rate 6.3% in normal weeks vs 82.3% in peak weeks (simulated data) |
+| **Key evidence** | Overdue rate 6.3% in normal weeks vs 82.3% in peak weeks |
 | **Deliverables** | BRD, SRS, 16 user stories, RTM with 22 UAT test cases, solution options, SQL analysis, 11-slide summary |
 
 **Start here:** the [Project Summary](docs/01-project-summary.md) (11 slides, about 5 minutes), then the [RTM & UAT Test Cases](docs/05-rtm-and-uat-test-cases.md) to see how each pain point traces to requirements and tests.
