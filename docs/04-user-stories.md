@@ -2,6 +2,8 @@
 
 *AugBridge Commerce - Order Fulfillment Automation & Exception Monitoring*
 
+**Author:** Pham Truong Que Huong · **Version:** 1.0 · **Date:** September 2026 · **Status:** Draft for portfolio, not approved
+
 [← SRS](03-srs.md) · [README](../README.md) · [RTM & UAT →](05-rtm-and-uat-test-cases.md)
 
 ---

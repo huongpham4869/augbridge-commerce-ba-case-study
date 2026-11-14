@@ -2,12 +2,21 @@
 
 *AugBridge Commerce - Order Fulfillment Automation & Exception Monitoring*
 
+**Author:** Pham Truong Que Huong · **Version:** 1.0 · **Date:** September 2026 · **Status:** Draft for portfolio, not approved
+
 [← User Stories](04-user-stories.md) · [README](../README.md) · [Data & SQL →](06-data-and-sql-analysis.md)
 
 ---
 
 > [!NOTE]
 > This page is the Markdown view of the Excel workbook [`05_RTM_and_UAT_Test_Cases.xlsx`](../source-files/05_RTM_and_UAT_Test_Cases.xlsx). **UAT has not been run:** the solution has not been built, so every test case is still "not run". AugBridge Commerce is a fictional company and all test data is invented.
+
+**Contents**
+
+- [1. Coverage summary](#1-coverage-summary)
+- [2. UAT approach](#2-uat-approach)
+- [3. Requirements Traceability Matrix (RTM)](#3-requirements-traceability-matrix-rtm)
+- [4. UAT test cases](#4-uat-test-cases)
 
 ## 1. Coverage summary
 
@@ -32,7 +41,7 @@
 | Who | PD&CS run the order flow, mapping, queue and case tests; a Designer runs TC-22; the Team Lead runs TC-14 and TC-19. The Business Analyst plans UAT and tracks results; Management signs off each release. |
 | Environment and test data | Lark test base, Etsy test shop, supplier test APIs. Product Types: MUG-11OZ (Supplier 1, standard production 4 business days), TSHIRT-UNISEX (Supplier 2), POSTER-A3 (no mapping). SKU-A and SKU-B (MUG-11OZ), SKU-C (TSHIRT-UNISEX), SKU-D (POSTER-A3), SKU-E (on an Etsy listing but not in Lark). The hourly check is started by hand in UAT. |
 | Technical checks | TC-10 and TC-15 need a simulated API failure. The Developer runs them and a business user watches the result. |
-| Priority and exit | P1 = must pass before the release goes live. P2 = can go live with a written workaround agreed by the Team Lead. A release exits UAT when all its P1 test cases pass and no P1 defect is open. |
+| Entry and exit | Entry: the release is built and its Developer tests are done; the Lark test base, Etsy test shop, supplier test APIs and test data are ready. Exit: all P1 test cases pass and no P1 defect is open. P1 = must pass before the release goes live. P2 = can go live with a written workaround agreed by the Team Lead. |
 | Status values | Pass, Fail, Blocked. Empty = not run. |
 | Not in UAT | Developer tests in R1: hourly check schedule, duplicate-order prevention and daily count check (FR-05), restart recovery (NFR-06). Before go-live: data policy (NFR-04) and plan limits (NFR-05). Peak-season workload is checked in R5. |
 
@@ -115,7 +124,7 @@ Each functional requirement is traced to its business requirement, user story, t
 
 ## 4. UAT test cases
 
-Business-level test cases with preconditions, steps and expected results. *Actual result* and *Status* stay empty until UAT is run.
+Business-level test cases with preconditions, steps and expected results. *Actual result*, *Tested by / date* and *Defect ID* stay empty until UAT is run.
 
 *Table 8. UAT test cases*
 
@@ -162,6 +171,8 @@ Business-level test cases with preconditions, steps and expected results. *Actua
 
 The order and both lines appear within 15 minutes; the personalization text is on its line. The SKU-A line gets Supplier 1 and the SKU-C line gets Supplier 2, from the Product Type mapping. The search lists both lines with SKU, Product Type, supplier, status, tracking and open exceptions.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-02: Valid lines are sent to Suppliers 1 and 2 by API; status and tracking come back
 
 **Priority:** P1 · **Release:** R1 · **Status:** not run
@@ -181,6 +192,8 @@ The order and both lines appear within 15 minutes; the personalization text is o
 
 Step 1: each supplier receives order details, personalization, artwork link and address; both lines become Sent to supplier. Step 4: the Supplier 1 line is In production with the time of the change; the Supplier 2 line is Shipped with Tracking B and the ship date.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-03: First tracking number goes to Etsy; a later one stays on its line in Lark
 
 **Priority:** P1 · **Release:** R1 · **Status:** not run
@@ -198,6 +211,8 @@ Step 1: each supplier receives order details, personalization, artwork link and 
 **Expected result**
 
 Step 1: Tracking B is on the Etsy order. Step 3: Etsy still shows only Tracking B; Tracking A is saved on its line in Lark and no X6 is raised.
+
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
 
 ### TC-04: Mapping change applies only to new lines, and only PD can change the mapping (negative)
 
@@ -217,6 +232,8 @@ Step 1: Tracking B is on the Etsy order. Step 3: Etsy still shows only Tracking 
 
 Step 1 is blocked and the mapping is unchanged. Step 3: the new line gets Supplier 2; L9 and L10 keep Supplier 1. The old mapping is kept with an end date, and the new one shows who created it and when.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-05: Valid SKU without an active mapping is stopped, then checked again after PD adds the mapping (negative)
 
 **Priority:** P1 · **Release:** R1 · **Status:** not run
@@ -235,6 +252,8 @@ Step 1 is blocked and the mapping is unchanged. Step 3: the new line gets Suppli
 
 Step 1: the line has X1 (NO_ACTIVE_SUPPLIER_MAPPING), is not sent, and PD is notified. Step 3: X1 is resolved; the line has Supplier 2 and is Ready to send.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-06: Incomplete or invalid lines are stopped before sending, then sent after the fix (negative)
 
 **Priority:** P1 · **Release:** R1 · **Status:** not run
@@ -251,6 +270,8 @@ Step 1: the line has X1 (NO_ACTIVE_SUPPLIER_MAPPING), is not sent, and PD is not
 **Expected result**
 
 Step 1: order 1 has X1 (MISSING_ORDER_DETAILS) and order 2 has X1 (INVALID_SKU), with the failed check shown; neither is sent. Step 2: the line is checked again, X1 is resolved and the line is Ready to send.
+
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
 
 ### TC-07: Preferred supplier rejects a line; CS assigns Supplier 3 to that line only, and it is sent to Supplier 3 (negative)
 
@@ -270,6 +291,8 @@ Step 1: order 1 has X1 (MISSING_ORDER_DETAILS) and order 2 has X1 (INVALID_SKU),
 
 Step 1: L7 has X1 (SUPPLIER_CANNOT_FULFILL). Step 2: X1 is resolved; L7 shows preferred supplier = Supplier 1, supplier = Supplier 3, reason OUT_OF_STOCK. Step 3: Supplier 3 receives the order and L7 is Sent to supplier; the MUG-11OZ mapping is still Supplier 1.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-08: Supplier 3 also cannot fulfill the line: CS cancels it and records the refund offer; the canceled line is not checked again (negative)
 
 **Priority:** P1 · **Release:** R1 · **Status:** not run
@@ -288,6 +311,8 @@ Step 1: L7 has X1 (SUPPLIER_CANNOT_FULFILL). Step 2: X1 is resolved; L7 shows pr
 
 Step 1: L8 has X1 (SUPPLIER_CANNOT_FULFILL). Step 2: L8 is Canceled, the refund offer is recorded and X1 closes. Step 3: no X2 or X3 is raised for L8 and it is not in the queue.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-09: Supplier 3 cannot be assigned once a line is In production (negative)
 
 **Priority:** P1 · **Release:** R1 · **Status:** not run
@@ -303,6 +328,8 @@ Step 1: L8 has X1 (SUPPLIER_CANNOT_FULFILL). Step 2: L8 is Canceled, the refund 
 **Expected result**
 
 The change is blocked because production has started; L13 keeps Supplier 1.
+
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
 
 ### TC-10: [Technical check] Supplier API fails when sending or when updating status (negative)
 
@@ -322,6 +349,8 @@ The change is blocked because production has started; L13 keeps Supplier 1.
 
 Step 2: both failures are logged and shown to the Developer. L14 stays Ready to send and is not marked as sent; L15 is not changed. Step 3: L14 has X2 (Stuck in status).
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-11: Hourly check flags only stuck or at-risk lines, with the right priority and order
 
 **Priority:** P1 · **Release:** R1 · **Status:** not run
@@ -339,6 +368,8 @@ Step 2: both failures are logged and shown to the Developer. L14 stays Ready to 
 
 L1 has X2 (Normal). L3 has X3 (Normal), because its expected ship date is after its ship-by date. L5 has X3 (High). L2 is not in the queue. Order: L5 first (High), then L3 and L1 by earliest ship-by date.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-12: No duplicate exceptions: an open exception is not raised again, and a stuck and at-risk line gets only X2 (negative)
 
 **Priority:** P1 · **Release:** R1 · **Status:** not run
@@ -355,6 +386,8 @@ L1 has X2 (Normal). L3 has X3 (Normal), because its expected ship date is after 
 **Expected result**
 
 L6 shows once, with X2 now High; no X3 is added. L11 shows once, with X1; no X2 is added. L12 gets one X2 with High priority and no X3.
+
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
 
 ### TC-13: CS takes an exception; it closes by itself when the line moves on; the history is saved
 
@@ -374,6 +407,8 @@ L6 shows once, with X2 now High; no X3 is added. L11 shows once, with X1; no X2 
 
 Step 1: the exception is In Progress and the CS user is the owner. Step 3: it is Resolved and not in the queue; each change is saved with the old and new status, the time and who made it.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-14: An urgent exception with no owner is escalated to the Team Lead
 
 **Priority:** P1 · **Release:** R1 · **Status:** not run
@@ -390,6 +425,8 @@ Step 1: the exception is In Progress and the CS user is the owner. Step 3: it is
 **Expected result**
 
 The Team Lead gets a notification for E1 with the line and the reason; none for E2. Both stay Open in the queue.
+
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
 
 ### TC-15: [Technical check] Tracking sync to Etsy fails; CS adds the number by hand (negative)
 
@@ -409,6 +446,8 @@ The Team Lead gets a notification for E1 with the line and the reason; none for 
 
 Step 2: the line has X6 and the failure is logged. Step 3: X6 is resolved only after CS confirms the number is on the Etsy order, and it leaves the queue.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-16: Supplier notification is logged as an exception and needs a note to close
 
 **Priority:** P1 · **Release:** R3 · **Status:** not run
@@ -426,6 +465,8 @@ Step 2: the line has X6 and the failure is logged. Step 3: X6 is resolved only a
 **Expected result**
 
 X4 appears in the queue. Step 2 is blocked. Step 3 closes X4.
+
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
 
 ### TC-17: Customer change or cancel before production; the canceled line leaves the hourly check
 
@@ -446,6 +487,8 @@ X4 appears in the queue. Step 2 is blocked. Step 3 closes X4.
 
 Line A has the new personalization. Line B is Canceled and its X3 closes. Both X5 are Resolved with the supplier's confirmation. Step 4: line B is not checked and is not in the queue.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-18: Change or cancel is blocked after production starts (negative)
 
 **Priority:** P1 · **Release:** R3 · **Status:** not run
@@ -463,6 +506,8 @@ Line A has the new personalization. Line B is Canceled and its X3 closes. Both X
 **Expected result**
 
 Step 2 is blocked. X5 closes only with an answer note to the customer.
+
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
 
 ### TC-19: Operational dashboard shows current figures and only the Team Lead and Management can see it
 
@@ -482,6 +527,8 @@ Step 2 is blocked. X5 closes only with an answer note to the customer.
 
 Both users see the required figures (issue rate from R4). Management can open only the dashboard. After step 3, figures from Lark data are updated within 15 minutes.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-20: An issue case needs a cause and is routed by cause (negative)
 
 **Priority:** P1 · **Release:** R4 · **Status:** not run
@@ -500,6 +547,8 @@ Both users see the required figures (issue rate from R4). Management can open on
 
 Step 1 is blocked. Step 3: the Design case is assigned to a Designer, the Supplier case is linked to the supplier, the Customer case stays with CS. Each case shows on its order line with its opening time.
 
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
+
 ### TC-21: Refund or replacement is recorded; a replacement becomes a normal order line
 
 **Priority:** P1 · **Release:** R4 · **Status:** not run
@@ -516,6 +565,8 @@ Step 1 is blocked. Step 3: the Design case is assigned to a Designer, the Suppli
 **Expected result**
 
 Case A shows the refund choice (the refund itself is done in Etsy). Case B has a new order line linked to the case; it gets its preferred supplier from the mapping and goes through validation.
+
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
 
 ### TC-22: Changed design: replacement blocked until the customer approves; the Designer sees only assigned cases and attaches the artwork (negative)
 
@@ -535,4 +586,6 @@ Case A shows the refund choice (the refund itself is done in Etsy). Case B has a
 **Expected result**
 
 Step 1 is blocked. Step 2: the replacement line is linked to D1 and is not sent while artwork is missing (X1). Step 3: Designer 1 sees only D1; the queue and mapping are not available; the file is saved on the line. Step 4: Supplier 1 receives the line with the replacement artwork.
+
+**Actual result:** – · **Tested by / date:** – · **Defect ID:** –
 

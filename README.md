@@ -9,7 +9,7 @@ A Business Analysis case study on replacing manual, order-by-order fulfillment i
 
 ## At a glance
 
-| | |
+|  |  |
 |---|---|
 | **Problem** | A 9-person team handles every order by hand across 6 Etsy shops and 3 suppliers. In peak season (about 7× normal volume) late order lines are found too late. |
 | **Approach** | As-Is process mapping, SQL analysis of 10,685 simulated orders, 5 Whys, weighted scoring of 5 solution options, To-Be design |

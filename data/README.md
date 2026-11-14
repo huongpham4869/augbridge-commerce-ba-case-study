@@ -34,20 +34,20 @@ Full definitions are in [`sql/schema.sql`](../sql/schema.sql).
 | Column | Type | Note |
 |---|---|---|
 | `store_id` | INTEGER, primary key | 1 to 6 (the 6 Etsy shops) |
-| `store_name` | TEXT | |
+| `store_name` | TEXT |  |
 
 **suppliers**
 
 | Column | Type | Note |
 |---|---|---|
 | `supplier_id` | INTEGER, primary key | 1 to 3 |
-| `supplier_name` | TEXT | |
+| `supplier_name` | TEXT |  |
 
 **orders**
 
 | Column | Type | Note |
 |---|---|---|
-| `order_id` | INTEGER, primary key | |
+| `order_id` | INTEGER, primary key |  |
 | `store_id` | INTEGER | Links to `stores` |
 | `supplier_id` | INTEGER | Links to `suppliers` |
 | `sku` | TEXT | One SKU per order in the simulation |
@@ -62,7 +62,7 @@ Full definitions are in [`sql/schema.sql`](../sql/schema.sql).
 
 | Column | Type | Note |
 |---|---|---|
-| `issue_id` | INTEGER, primary key | |
+| `issue_id` | INTEGER, primary key |  |
 | `order_id` | INTEGER | Links to `orders` |
 | `root_cause` | TEXT | `Design` or `Supplier` in the simulated data |
 | `reported_date` | TEXT | YYYY-MM-DD |
