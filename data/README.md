@@ -1,88 +1,22 @@
 # Data
 
-Simulated 12-week order dataset used for the evidence in [BRD §2.2.2](../docs/02-brd.md) and [Data & SQL Analysis](../docs/06-data-and-sql-analysis.md). The queries are in [`sql/`](../sql).
-
-> **Simulated data.** There is no central order database in the current process, so this dataset was created for the case study. It shows the problem as modeled. It does not prove what causes the delays, and none of the results is a real-world finding.
-
-## Files
+The 12-week order dataset used for the SQL analysis in 04 Supporting Analysis, section 1 ([EN](../docs/en/04-supporting-analysis.md#1-data--sql-analysis) · [VI](../docs/vi/04-supporting-analysis.md#1-phân-tích-dữ-liệu-bằng-sql)). The queries and their output are in [`sql/analysis_queries.sql`](../sql/analysis_queries.sql).
 
 | File | What it is |
 |---|---|
-| `augbridge_simulated.db` | SQLite database with all four tables |
-| `orders.csv` | The `orders` table (10,685 rows) |
-| `issues.csv` | The `issues` table (793 rows) |
-| `sample_orders.csv` | 36 example rows (3 per week) that only show the format of the `orders` table |
-
-## Dataset at a glance
+| `augbridge_simulated.db` | SQLite database (tables `stores`, `suppliers`, `orders`, `issues`) |
 
 | Item | Value |
 |---|---|
 | Period | 12 weeks (order dates 2025-09-22 to 2025-12-14) |
 | Peak season | Weeks 8–11 (7,150 of the 10,685 orders) |
-| Shops | 6 |
-| Suppliers | 3 |
-| SKUs | 15 |
-| Orders | 10,685 |
-| Issues | 793 |
+| Shops / suppliers / SKUs | 6 / 3 / 15 |
 
-## Tables
+**`orders` columns:** `order_id`, `store_id`, `supplier_id`, `sku`, `week_number` (1–12), `is_peak_season` (1 = weeks 8–11), `order_date`, `delivered_date`, `cycle_time_days` (business days from order to delivery), `is_overdue` (1 if `cycle_time_days` > 10). Full definitions are in [`sql/schema.sql`](../sql/schema.sql).
 
-Full definitions are in [`sql/schema.sql`](../sql/schema.sql).
+**What the data cannot show**
 
-**stores**
-
-| Column | Type | Note |
-|---|---|---|
-| `store_id` | INTEGER, primary key | 1 to 6 (the 6 Etsy shops) |
-| `store_name` | TEXT |  |
-
-**suppliers**
-
-| Column | Type | Note |
-|---|---|---|
-| `supplier_id` | INTEGER, primary key | 1 to 3 |
-| `supplier_name` | TEXT |  |
-
-**orders**
-
-| Column | Type | Note |
-|---|---|---|
-| `order_id` | INTEGER, primary key |  |
-| `store_id` | INTEGER | Links to `stores` |
-| `supplier_id` | INTEGER | Links to `suppliers` |
-| `sku` | TEXT | One SKU per order in the simulation |
-| `week_number` | INTEGER | 1 to 12 |
-| `is_peak_season` | INTEGER | 1 = weeks 8 to 11, 0 = other weeks |
-| `order_date` | TEXT | YYYY-MM-DD |
-| `delivered_date` | TEXT | YYYY-MM-DD |
-| `cycle_time_days` | INTEGER | Business days from order to delivery |
-| `is_overdue` | INTEGER | 1 if `cycle_time_days` > 10, else 0 |
-
-**issues**
-
-| Column | Type | Note |
-|---|---|---|
-| `issue_id` | INTEGER, primary key |  |
-| `order_id` | INTEGER | Links to `orders` |
-| `root_cause` | TEXT | `Design` or `Supplier` in the simulated data |
-| `reported_date` | TEXT | YYYY-MM-DD |
-| `resolved_date` | TEXT | YYYY-MM-DD |
-| `resolution_days` | INTEGER | Days from reported to resolved |
-
-## What the data cannot show
-
-- It does not separate internal handling, supplier production and carrier time.
-- Supplier assignments were randomized, so it cannot be used to compare suppliers or estimate supplier workload.
-- It is not evidence for SKU-shop or SKU-supplier relationships.
-- Overdue (more than 10 business days from order to delivery) looks back at delivered orders. It is not the same as an exception in the proposed system, which uses each line's Etsy ship-by date.
-- This is not the To-Be data model. The To-Be model is in [SRS §5.1](../docs/03-srs.md).
-
-## How to run the queries
-
-With the SQLite command line, from the repository root:
-
-```bash
-sqlite3 data/augbridge_simulated.db < sql/analysis_queries.sql
-```
-
-Or open `augbridge_simulated.db` in a tool such as DB Browser for SQLite and paste a query from [`sql/analysis_queries.sql`](../sql/analysis_queries.sql). The expected output of each query is written under it in that file.
+- It is order-level only: no Order Lines, SKU-to-supplier mapping or exceptions, so it cannot show how many exceptions the To-Be process would raise.
+- It does not separate internal handling, production and shipping time, so it does not explain why orders are late.
+- Overdue looks back at delivered orders. It is not the same as an X3 exception, which looks at Order Lines not yet shipped against the ship-by date.
+- It is not the To-Be data model, which is in SRS section 7.

@@ -1,172 +1,167 @@
-# AugBridge Commerce — Order Fulfillment & Exception Monitoring
+# AugBridge Commerce – Order Fulfillment Workflow Automation & Exception Monitoring
 
-A Business Analysis case study on replacing manual, order-by-order fulfillment in a small Etsy print-on-demand business with one shared workspace and an exception queue.
+**English** · [Tiếng Việt](README.vi.md)
 
-**Role:** Business Analyst · **Type:** Independent portfolio project · **Timeline:** Jul – Sep 2026 · **Domain:** E-commerce operations
+An IT Business Analyst case study on replacing manual, order-by-order fulfillment in an Etsy personalized-products business with one shared workspace, supplier integration and an exception queue.
 
-> [!NOTE]
-> The process is based on my own experience in this kind of business. The solution has not been built, no API has been tested and UAT has not been run, so no results are claimed.
+**Role:** Business Analyst · **Type:** Independent portfolio case study · **Domain:** E-commerce operations (print-on-demand)
 
 ## At a glance
 
 |  |  |
 |---|---|
-| **Problem** | A 9-person team handles every order by hand across 6 Etsy shops and 3 suppliers. In peak season (about 7× normal volume) late order lines are found too late. |
-| **Approach** | As-Is process mapping, SQL analysis of 10,685 simulated orders, 5 Whys, weighted scoring of 5 solution options, To-Be design |
-| **Proposed solution** | Lark as one workspace: Etsy orders come in automatically, a Product Type → supplier mapping assigns the supplier, orders go to suppliers by API, and the team works from an exception queue instead of checking every order |
-| **Key evidence** | Overdue rate 6.3% in normal weeks vs 82.3% in peak weeks |
-| **Deliverables** | BRD, SRS, 16 user stories, RTM with 22 UAT test cases, solution options, SQL analysis, 11-slide summary |
+| **Problem** | 6 Etsy shops, 3 suppliers, about 400 orders a week (up to 2,800 in peak season). Customer Support chooses suppliers, re-enters orders, checks status and copies tracking by hand across many systems, so stalled or at-risk Order Lines are found late. |
+| **Approach** | As-Is process and pain points, root cause analysis, SQL analysis of a 12-week order dataset, comparison of 3 solution options, To-Be process, requirements specification, UAT design, pilot plan |
+| **Proposed solution** | A central workspace (Lark Base as the candidate) connected to Etsy and the suppliers via API: automatic supplier assignment from a Product Type → supplier mapping, automatic order submission, status and tracking updates, and an Exception Queue (X1–X4) so the team only handles the Order Lines that need action |
+| **Deliverables** | BRD · SRS (14 FR, 7 NFR, 15 business rules, 3 use cases, RTM) · 16 UAT test cases · pilot dataset and log · supporting analysis (SQL, options, risks, user stories, pilot plan) |
+| **Timeline** | Jul 2026 – Oct 2026 |
+| **Status** | Analysis and specification. The system has not been built and the APIs have not been tested. UAT and pilot results come from simulated scenarios. |
 
-**Start here:** the [Project Summary](docs/01-project-summary.md) (11 slides, about 5 minutes), then the [RTM & UAT Test Cases](docs/05-rtm-and-uat-test-cases.md) to see how each pain point traces to requirements and tests.
+## Start here
 
-## Deliverables
+A 10-minute path through the case:
 
-| # | Document | What it shows |
+1. **This page** – the problem, the solution and the key decisions.
+2. **[BRD §3](docs/en/01-brd.md#3-business-process-analysis)** – the As-Is process, pain points and root cause.
+3. **[SRS §3–4](docs/en/02-srs.md#3-functional-requirements)** – functional requirements with acceptance criteria, and the exception rules.
+4. **[UAT Test Cases](docs/en/03-uat-test-cases.md)** – 16 test cases, the UAT summary and exit checklist.
+5. **[Supporting Analysis §4](docs/en/04-supporting-analysis.md#4-pilot-plan--evaluation)** – the pilot plan and how success would be measured.
+
+## Documents
+
+| # | Document | What it covers |
 |---|---|---|
-| 00 | [Project Overview](docs/00-project-overview.md) | The case on one page: problem, decisions and limits |
-| 01 | [Project Summary](docs/01-project-summary.md) | The whole case in 11 slides |
-| 02 | [BRD](docs/02-brd.md) | Stakeholders, As-Is and To-Be processes, pain points, data evidence, root cause, business requirements, KPIs, business case and release plan |
-| 03 | [SRS](docs/03-srs.md) | Functional requirements, use cases, wireframes, business rules, exception reasons, NFRs, data model, integration |
-| 04 | [User Stories](docs/04-user-stories.md) | 16 stories with Given / When / Then acceptance criteria |
-| 05 | [RTM & UAT Test Cases](docs/05-rtm-and-uat-test-cases.md) | Pain point → business requirement → functional requirement → user story → test case, and 22 UAT test cases |
-| 06 | [Data & SQL Analysis](docs/06-data-and-sql-analysis.md) | SQL queries on the simulated dataset, results and what they cannot show |
-| 07 | [Solution Options](docs/07-solution-options.md) | 5 options scored against 8 weighted criteria |
-| – | [`data/`](data) · [`sql/`](sql) | Dataset (SQLite and CSV), data dictionary, schema and queries |
-
-The original Word, Excel and PowerPoint files are in [`source-files/`](source-files).
+| 01 | [Business Requirements (BRD)](docs/en/01-brd.md) | Context, scope, stakeholders and RACI, As-Is process, pain points and root cause, business requirements, To-Be process, open decisions |
+| 02 | [Software Requirements (SRS)](docs/en/02-srs.md) | Functional and non-functional requirements, business rules, exception logic, use cases, Order Line lifecycle, integration, data model, wireframes, RTM, open issues |
+| 03 | [UAT Test Cases](docs/en/03-uat-test-cases.md) | 16 UAT test cases with test data, steps, expected and simulated actual results, defects and exit checklist |
+| 04 | [Supporting Analysis](docs/en/04-supporting-analysis.md) | SQL analysis, solution options, risks, user stories (with linked UAT test cases), pilot plan and evaluation |
+| 04a | [Pilot Dataset & Execution Log](docs/en/04a-pilot-dataset-and-log.md) | 30 Order Lines across 6 pilot scenarios, with the result of each line |
+| – | [`data/`](data) · [`sql/`](sql) | The 12-week order dataset (SQLite) and the queries used in 04 §1 |
 
 ## 1. Context and problem
 
-AugBridge Commerce sells personalized print-on-demand products through 6 Etsy shops. Orders are produced by 3 external suppliers (2 primary, 1 backup). Volume is about 400 orders a week, rising to about 2,800 in peak season.
+AugBridge Commerce sells personalized products through 6 Etsy shops, mainly to customers in North America and Europe. It works with 3 external suppliers for production and shipping. Volume is about 400 orders a week in normal periods and can reach about 2,800 orders a week in peak season.
 
-Every order needs four manual steps: choose a supplier, enter the order in that supplier's system, check its status again and again, and copy the tracking number back to Etsy. The same four people also handle product development and customer support (PD&CS), so this work grows with every order.
+In peak season, Customer Support does a lot of manual work across different systems: choosing the supplier, re-entering order details, checking progress and updating tracking numbers on Etsy. With orders coming from 6 shops, it is hard for the team to see progress and spot, in time, the Order Lines that are stalled or at risk of missing Etsy's ship-by date.
 
-Order, supplier and issue information is spread across Etsy, three supplier systems, spreadsheets, notebooks and chat apps. Nobody can see which orders are stuck, and the Team Lead builds the weekly report by hand (about 6–8 hours, estimated).
+**Objectives**
 
-The BRD lists 10 pain points, 8 of them in scope ([BRD §2.2.1](docs/02-brd.md#221-pain-points-and-gaps)).
+- **Better order visibility:** detect stalled Order Lines, or Order Lines at risk of missing the ship-by date, early so CS can act in time.
+- **Less manual work:** cut repetitive work in 4 steps: choosing the supplier, sending the order, checking status and updating tracking.
 
-**Business objectives** ([BRD §1.1.1](docs/02-brd.md#111-objectives)):
+Root cause ([BRD §3.3](docs/en/01-brd.md#33-root-cause-analysis)): CS checks status by hand in each system, the systems are not connected, and there are no agreed criteria for when an Order Line needs action.
 
-1. Reduce repetitive manual work: supplier selection, order entry, status checks and tracking updates.
-2. Find stalled or at-risk order lines before they miss their Etsy ship-by date.
-3. Give the team one view of orders, suppliers, exceptions and customer issues, and cut the manual weekly report.
+## 2. Proposed solution
 
-| In scope | Out of scope |
+| Part | What it does |
 |---|---|
-| Shared workspace, supplier mapping, Supplier 3 as a single-line backup, order intake from Etsy, data checks, sending orders by API, status and tracking from suppliers, tracking sync to Etsy, exception queue, customer issue cases, dashboard | Product research and listing, splitting the PD&CS role, payments and refunds inside Etsy, changes to supplier systems, automatic supplier re-routing, carrier delays |
+| **Central workspace** | One place for CS, Product Development and the Team Lead to follow and manage orders. Lark Base is the initial candidate, not the final choice. |
+| **Etsy and supplier integration** | Receives orders from Etsy, sends them to the 3 suppliers, and receives status and tracking. The first tracking number of each Order is synced to Etsy. |
+| **Automatic supplier assignment** | Each Order Line gets a supplier from its Product Type. When a supplier rejects, CS can choose another supplier. |
+| **Exception monitoring** | Order Lines with problems go to an Exception Queue, so staff do not have to check every order by hand. |
 
-## 2. My role and approach
+The Exception Queue has 4 exception types, each routed to the responsible role:
 
-This is an independent portfolio project, not client work. I did all of the analysis and documentation:
+| Type | When |
+|---|---|
+| **X1 – Data or supplier error** | Invalid details, missing mapping, supplier rejection or unknown submission result (7 reason codes) |
+| **X2 – Stalled** | The Order Line has not progressed within the expected time |
+| **X3 – At-risk** | The Order Line is getting close to its ship-by date without enough progress |
+| **X4 – Tracking sync failure** | The tracking number cannot be updated on Etsy |
 
-1. **Understand the current process.** Mapped four As-Is processes from my experience in print-on-demand operations and listed the pain points.
-2. **Check the evidence.** Defined a simulated 12-week dataset, wrote the SQL queries, and ran and checked them.
-3. **Find the root cause.** Used 5 Whys on the late detection of stuck orders.
-4. **Choose a solution.** Scored 5 options against 8 weighted criteria and designed the To-Be process, exception rules and data model.
-5. **Specify.** Wrote the BRD, SRS, user stories, UAT test cases and the RTM.
-6. **Plan validation.** Defined KPIs, a planning benchmark and a release plan with a pilot.
+![To-Be process](assets/en/to-be-process.png)
 
-## 3. Key findings
+*To-Be process ([BRD §5.2](docs/en/01-brd.md#52-to-be-business-process)). The As-Is process, system context, use cases, exception states, ERD and wireframes are in the BRD and SRS.*
 
-**Data.** There is no central order database today, so I analyzed a simulated dataset in SQLite: 10,685 orders, 12 weeks, 6 shops, 3 suppliers, 15 SKUs, with weeks 8–11 as peak season.
+**Key decisions**
 
-| Period | Orders | Avg. order-to-delivery | Overdue rate |
-|---|---|---|---|
-| Normal weeks (1–7, 12) | 3,535 | 8.6 business days | 6.3% (weekly 5.2% – 7.1%) |
-| Peak weeks (8–11) | 7,150 | 13.5 business days | 82.3% (weekly 81.0% – 83.7%) |
-
-*Overdue = more than 10 business days from order to delivery. Queries and full output: [Data & SQL Analysis](docs/06-data-and-sql-analysis.md).*
-
-- Peak weeks carry up to about 7× normal volume (week 10: 2,750 orders vs about 400).
-- The overdue rate follows the peak setting, not volume: week 8 (900 orders) is 81.0%, week 10 (2,750 orders) is 81.7%.
-- The data cannot separate internal, supplier and carrier time, so it does not prove what causes delays. The overdue rate is context, not a KPI.
-
-**Root cause** ([BRD §2.2.3](docs/02-brd.md#223-root-cause-analysis-late-detection-of-stuck-or-late-orders)). Stuck orders are found late because PD&CS check status by hand, one supplier system at a time, and status data is spread across many tools. There is no shared status view and no rule that flags the lines that need action.
-
-[![To-Be order management and fulfillment](assets/diagrams/to-be-1-order-fulfillment.png)](assets/diagrams/to-be-1-order-fulfillment.png)
-
-*To-Be order management and fulfillment ([BRD §2.3.1](docs/02-brd.md#231-order-management-and-fulfillment)). All As-Is and To-Be diagrams are in [BRD §2](docs/02-brd.md#2-business-process-overview).*
-
-## 4. Proposed solution and key decisions
-
-Etsy orders arrive in Lark automatically, one line per item. A Product Type → preferred supplier mapping assigns Supplier 1 or 2. Each line is checked for missing data and sent to the supplier by API. Status and tracking come back by API, and the first tracking number is synced to Etsy. The team works from an exception queue with six reasons (X1–X6), such as *cannot send*, *stuck in status* and *ship-by date at risk* ([SRS §3.4.2](docs/03-srs.md#342-exception-reasons)).
-
-| Decision | Why | Alternative rejected |
+| Decision | Basis | Not chosen |
 |---|---|---|
-| Lark as one workspace (score 50 / 54) | Information is already spread across too many tools; one workspace fits about 10 users and a one-Developer setup | Airtable + Slack + Zapier (43), custom web app (40), Notion + Slack + Make (35), better spreadsheets (28): see [Solution Options](docs/07-solution-options.md) |
-| Work by exception | The team only acts on lines that need attention, which scales in peak season | Reviewing every order every day |
-| Supplier 3 as a manual, single-line backup before production | Keeps control with CS when the preferred supplier cannot fulfill a line | Automatic re-routing: there is no supplier stock data |
-| Measure manual handling time per order, not overdue rate | The data cannot separate internal, supplier and carrier time | Using the overdue rate as the success target |
-| No targets before the pilot | None of the KPIs has ever been measured | Setting targets from estimates |
+| Work by exception | CS only steps in when an Order Line appears in the Exception Queue, instead of checking every order by hand ([BRD §5.2](docs/en/01-brd.md#52-to-be-business-process)) | Checking every order by hand |
+| Assign the supplier per Order Line from a Product Type mapping; only CS reassigns when a supplier rejects | Removes the manual supplier choice (PP-02); the mapping itself does not change (BR-02, BR-05) | Automatically moving an Order Line to another supplier (out of scope) |
+| Sync only the first tracking number of an Order to Etsy | Shop policy (BR-03); later tracking numbers are stored in the workspace | Syncing every tracking number |
+| Lark Base as a candidate, not a final choice | Linked tables, views and basic automation without code, but plan limits and integration still need checking (OI-13, R-3) | Improving the current tools; a custom web app ([04 §2](docs/en/04-supporting-analysis.md#2-solution-options--evaluation)) |
+| No targets before the pilot | There is no baseline yet; targets are set after the pilot ([BRD §1.4](docs/en/01-brd.md#14-business-objectives--success-measures)) | Setting targets from estimates |
 
-The accepted trade-off is that Lark's API support is only adequate, so a small integration layer and failure alerts are needed.
-
-[![Wireframe: Needs action view and order search](assets/wireframes/needs-action-and-order-search.png)](assets/wireframes/needs-action-and-order-search.png)
-
-*Wireframe of the exception queue and order search, with illustrative data. It is not a built screen ([SRS §3.3](docs/03-srs.md#33-gui-requirements)).*
-
-## 5. Requirements and traceability
+## 3. Requirements and traceability
 
 | Item | Count |
 |---|---|
-| Pain points | 10 (8 in scope) |
-| Business requirements | 7 (5 Must, 2 Should) |
-| Functional requirements | 16 |
-| Non-functional requirements | 8 |
-| Business rules | 14 |
-| Use cases | 5 |
-| User stories | 16 |
-| UAT test cases | 22 (12 negative), not run |
+| Business requirements | 5 (all Must) |
+| Functional requirements | 14, with 44 acceptance criteria |
+| Non-functional requirements | 7 |
+| Business rules | 15 |
+| Use cases | 3 |
+| User stories | 9 |
+| UAT test cases | 16 (+1 extra test, not run yet) |
+| Open issues | 16 (14 still to confirm) |
 
-Example trace from the [RTM](docs/05-rtm-and-uat-test-cases.md):
+Example trace from the [RTM](docs/en/02-srs.md#appendix-a-requirements-traceability-matrix-rtm):
 
-| Pain point | Business requirement | Functional requirements | User stories | Test cases |
+| Business requirement | Functional requirement | Business rules | User story | Test cases |
 |---|---|---|---|---|
-| AP-04: supplier is chosen by hand for each order | BR-02: Product Type → preferred supplier mapping | FR-03, FR-04 | US-03, US-04 | TC-01, TC-04, TC-05, TC-07, TC-08, TC-09 |
+| BIZ-02: assign suppliers automatically and let CS change them when needed | FR-06: automatic supplier assignment | BR-01, BR-05, BR-06, BR-12 | US-04 | TC-01, TC-02, TC-03, TC-16 |
 
-## 6. How success would be measured
+## 4. Validation (simulated)
 
-| Release | What happens |
+| Activity | Result |
 |---|---|
-| R0 | Confirm API access and the supplier mapping; measure the baseline manual time per order |
-| R1 | Build the core flow |
-| R2 | Pilot on 1–2 shops; compare manual time per order with the R0 baseline and the 6.0-minute benchmark; management decides to continue, adjust or stop |
-| R3 – R5 | Add the rest of the queue, issue cases and the dashboard; review after one full peak season and set targets |
+| **UAT** – 16 test cases, 2 rounds | 14 Pass, 1 Fail, 1 Blocked. DEF-01 (High) fixed and retested; DEF-02 (Medium) still open with a workaround approved by the Team Lead. UAT exit met. |
+| **Pilot** – 30 Order Lines, 1 shop, 1 week | 28 Pass, 2 Fail: one wrong SKU on a listing (the business handling was settled after the pilot in OI-04) and one X4 closed without a note (DEF-02). |
 
-The **6.0-minute benchmark** (40 Developer hours × 60 ÷ 400 orders) is a decision aid, not a saving. If the pilot saves less than 6.0 minutes per order, time saving alone may not justify the effort ([BRD §4.2](docs/02-brd.md#42-business-case-planning-benchmark)). The dashboard may save about 5 hours a week of reporting (an estimate, not measured). KPIs are in [BRD §4.1](docs/02-brd.md#41-kpis).
+Details: [UAT Test Cases](docs/en/03-uat-test-cases.md) · [Supporting Analysis §4.2](docs/en/04-supporting-analysis.md#42-pilot-evaluation) · [Pilot log](docs/en/04a-pilot-dataset-and-log.md).
 
-## 7. Assumptions and limitations
+## 5. Scope and limitations
 
-- The company, team, volumes and dataset were created for this case study. The process comes from my own experience and has not been validated with real users. A real project would add interviews, time sampling, supplier discussions and To-Be walkthroughs.
-- Etsy and supplier API access, API limits and Developer hours are assumptions to confirm in R0.
-- The dataset cannot separate internal, supplier and carrier time, and supplier assignment was randomized, so it cannot be used to compare suppliers ([data notes](data/README.md#what-the-data-cannot-show)).
-- The solution has not been built and UAT has not been run.
+- **Not built:** the solution stops at proposal and specification. There is no working system, prototype or tested API connection.
+- **Data limits:** the order data shows volume and the peak-season jump, but it cannot show the real causes of late orders or how many exceptions would appear.
+- **No handling-time measurement:** manual handling time per order has not been measured. It is an assumption to check with real data for 2 weeks before the pilot (baseline) and again during the pilot.
+- **No ROI yet:** there is no real implementation or running cost data to judge the return.
+- **Many rules not yet confirmed:** most detailed rules are proposals. Of the 16 issues in SRS Appendix B, 14 still need business confirmation.
+
+## 6. BA skills shown
+
+| Skill | What was done |
+|---|---|
+| Business and process analysis | Analyzed the current process, found the problems and causes, and proposed an improved process. |
+| Scope and business requirements | Set the project scope, objectives and measurable business requirements. |
+| Requirements analysis and specification | Wrote testable functional and non-functional requirements and business rules. |
+| Process and system modeling | Built use cases, the Order Line lifecycle, a decision table and a data model with a data dictionary. |
+| Integration analysis | Specified integration requirements at business level and listed what the technical team needs to confirm. |
+| Traceability and testing | Wrote acceptance criteria, the requirements traceability matrix (RTM) and UAT test cases. |
+| UI and user stories | Drew low-fidelity wireframes and wrote user stories. |
+| Data analysis | Used basic SQL to analyze order volume and the peak-season change. |
+| Solution and risk assessment | Compared 3 solution options, analyzed risks, and recorded assumptions and open issues. |
+| Pilot planning and evaluation | Set the pilot scope, entry conditions and measures, and analyzed results from scenarios. |
+
+## Tools by step
+
+| Step | Output | Tool |
+|---|---|---|
+| Problem analysis | Problem, pain points, root cause | Word |
+| Data analysis | Order volume analysis | SQL (SQLite) |
+| Process | As-Is, To-Be | draw.io |
+| Requirements | BRD, SRS, user stories | Word |
+| Modeling | Use case, state diagram, ERD | draw.io |
+| Design | Wireframes | Figma |
+| Traceability | RTM | Word |
+| Testing | UAT test cases | Excel |
+| Pilot data | Pilot dataset and execution log | Excel |
 
 ## Repository structure
 
 ```
 .
-├── README.md
-├── docs/            Documents in Markdown (00–07), readable on GitHub
+├── README.md            English overview (this page)
+├── README.vi.md         Vietnamese overview
+├── docs/
+│   ├── en/              01 BRD · 02 SRS · 03 UAT · 04 Supporting Analysis · 04a Pilot log
+│   └── vi/              The same documents in Vietnamese
 ├── assets/
-│   ├── diagrams/    As-Is and To-Be processes, context, use cases, data model, statuses
-│   ├── wireframes/  Needs-action view, operations dashboard
-│   ├── charts/      Charts from the SQL analysis
-│   └── slides/      Slide images for the Project Summary
-├── data/            Simulated dataset (SQLite, CSV) and data dictionary
-├── sql/             Schema and analysis queries with expected output
-└── source-files/    Original Word, Excel and PowerPoint files
+│   ├── en/  vi/         As-Is, To-Be and system context diagrams in each language
+│   └── common/          Use case, exception state, ERD and wireframes
+├── data/                12-week order dataset (SQLite)
+└── sql/                 Schema and analysis queries with their output
 ```
 
-**Re-run the analysis** from the repository root:
-
-```bash
-sqlite3 data/augbridge_simulated.db < sql/analysis_queries.sql
-```
-
-Or open `data/augbridge_simulated.db` in DB Browser for SQLite and paste one query at a time. The expected output is written under each query.
-
-## Tools and techniques
-
-- **Tools:** SQL (SQLite), Excel, Word, PowerPoint, draw.io
-- **Techniques:** As-Is / To-Be process mapping, 5 Whys, stakeholder analysis and RACI, weighted option scoring, MoSCoW, business rules, exception rules, logical data model, integration flows, use cases, wireframes, user stories with acceptance criteria, UAT design with negative tests, requirements traceability
+To re-run the SQL analysis, open `data/augbridge_simulated.db` in an SQLite tool (for example DB Browser for SQLite) and run the queries in [`sql/analysis_queries.sql`](sql/analysis_queries.sql). The expected output is written under each query.

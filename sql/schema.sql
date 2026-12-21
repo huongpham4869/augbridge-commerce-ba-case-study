@@ -1,10 +1,8 @@
--- AugBridge Commerce - schema of the SIMULATED analysis dataset (SQLite)
--- Used only for the evidence in BRD section 2.2.2 (queries in analysis_queries.sql).
--- This is NOT the To-Be data model. The To-Be model (Product Type, Product/SKU, Order,
--- Order Line, Supplier, Supplier Mapping, Exception, Issue Case) is in SRS section 5.1.
--- The dataset is simulated, so it is not evidence for SKU-shop or SKU-supplier relationships.
--- Full dataset: 12 weeks, 6 shops, 3 suppliers, 15 SKUs, 10,685 orders (Simulated).
--- Files: augbridge_simulated.db (SQLite, all four tables), orders.csv, issues.csv.
+-- AugBridge Commerce - schema of the 12-week analysis dataset (SQLite)
+-- Used for the SQL analysis in 04 Supporting Analysis, section 1 (queries in analysis_queries.sql).
+-- This is not the To-Be data model, which is in SRS section 7.
+-- 12 weeks, 6 shops, 3 suppliers, 15 SKUs, 10,685 orders. File: data/augbridge_simulated.db.
+-- The issues table is part of the dataset but is not used in this version of the analysis.
 
 CREATE TABLE stores (
     store_id      INTEGER PRIMARY KEY,      -- 1 to 6 (the 6 Etsy shops)
