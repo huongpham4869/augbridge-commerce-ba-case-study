@@ -158,8 +158,8 @@ Chi tiết: [Test case UAT](docs/vi/03-uat-test-cases.md) · [Phân tích bổ t
 │   ├── en/              01 BRD · 02 SRS · 03 UAT · 04 Supporting Analysis · 04a Pilot
 │   └── vi/              Bộ tài liệu tiếng Việt
 ├── assets/
-│   ├── en/  vi/         Sơ đồ As-Is, To-Be và System Context theo từng ngôn ngữ
-│   └── common/          Use case, trạng thái exception, ERD và wireframe
+│   ├── en/  vi/         Sơ đồ As-Is, To-Be, System Context và wireframe theo từng ngôn ngữ
+│   └── common/          Use case, trạng thái exception và ERD
 ├── data/                Bộ dữ liệu đơn hàng 12 tuần (SQLite)
 └── sql/                 Schema và các câu truy vấn kèm kết quả
 ```

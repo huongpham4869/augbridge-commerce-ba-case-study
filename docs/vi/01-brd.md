@@ -89,7 +89,7 @@ Mục này bổ sung từ viết tắt và thuật ngữ dùng trong BRD.
 
 # 2. Phân tích stakeholder
 
-Dự án xác định 8 nhóm stakeholder, trong đó Product Development, Customer Support, Team Lead, Management và Developer là các vai trò sử dụng hoặc tham gia vận hành workspace trong quy trình To-Be. Developer là vai trò đề xuất, không nhất thiết thuộc nhân sự hiện tại. Supplier và Customer là các bên liên quan bên ngoài, không trực tiếp sử dụng workspace.
+Dự án xác định 8 nhóm stakeholder, trong đó Product Development, Customer Support, Designer, Team Lead, Management và Developer là các vai trò sử dụng hoặc tham gia vận hành workspace trong quy trình To-Be. Developer là vai trò đề xuất, không nhất thiết thuộc nhân sự hiện tại. Supplier và Customer là các bên liên quan bên ngoài, không trực tiếp sử dụng workspace.
 
 ## 2.1 Stakeholder, vai trò và trách nhiệm
 

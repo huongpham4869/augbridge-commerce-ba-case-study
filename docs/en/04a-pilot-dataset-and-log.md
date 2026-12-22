@@ -1,10 +1,10 @@
 # AugBridge Commerce – 04a Pilot Test Dataset & Execution Log
 
-This page is the detail behind 04 Supporting Analysis, section 4.2. Table 1 is the input data of the pilot simulation; Table 2 is the result for each Order Line.
+This page gives the details behind 04 Supporting Analysis, section 4.2. Table 1 shows the input data for the pilot simulation; Table 2 shows the result for each Order Line.
 
 ## Pilot Execution Log (simulated results)
 
-Every Actual Result is a simulated pilot result from the scenarios: not a UAT result and not a real operating result. PS codes are pilot scenarios, not new UAT test cases; the UAT TC column only lists the UAT test cases with the same rule.
+All Actual Results are simulated results from the pilot scenarios. They are not UAT results and not real operating results. PS codes are pilot scenarios, not new UAT test cases; the Related UAT TC column only lists UAT test cases that cover the same rule.
 
 **Simulated result: 28 Pass · 2 Fail · 30 Order Lines**
 

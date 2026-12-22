@@ -1,8 +1,8 @@
 # AugBridge Commerce – 03 UAT Test Cases
 
-**Objective and scope:** CS, PD, Designer and Team Lead confirm that the system handles orders according to the process in the BRD and SRS before the pilot. UAT uses 1 Etsy test shop. Etsy and supplier responses are simulated data prepared by the Developer, because the real APIs are not yet confirmed (A-02, OI-06). The round 1 and round 2 UAT results and the Team Lead and Management decisions recorded here are simulated for the portfolio. Pilot scope: non-personalized SKUs only (see TC-16). Defects are logged with a DEF ID in Comments / Evidence. Testers are recorded by role, and dates by UAT round and day.
+**Objective and scope:** Before the pilot, CS, PD, the Designer and the Team Lead confirm that the system handles orders as described in the BRD and SRS. UAT uses 1 Etsy test shop. Etsy and supplier responses are simulated data prepared by the Developer, because the real APIs are not yet confirmed (A-02, OI-06). The round 1 and round 2 UAT results and the Team Lead and Management decisions recorded here are simulated for the portfolio. Pilot scope: non-personalized SKUs only (see TC-16). Defects are logged with a DEF ID in Comments / Evidence. Testers are recorded by role, and dates by UAT round and day.
 
-**Out of UAT scope:** Integration Testing by the Developer (recovery after an Integration Layer failure, handling 409 responses and supplier API errors, 429 errors and automatic tracking re-sync); still waiting to confirm webhook or polling (SRS section 9.3) and OI-05. Supplier blocking of duplicate orders is an external dependency (OI-15). Order intake from all 6 shops is tested before expanding after the pilot (R-1).
+**Out of UAT scope:** Integration Testing by the Developer (recovery after an Integration Layer failure, handling 409 responses and supplier API errors, 429 errors and automatic tracking re-sync); webhook vs. polling (SRS section 9.3) and OI-05 are still to be confirmed. Supplier blocking of duplicate orders is an external dependency (OI-15). Order intake from all 6 shops is tested before the rollout is expanded after the pilot (R-1).
 
 **UAT Result:** Pass = Actual Results match Expected Results. Fail = Actual Results do not match. Blocked = cannot run because of a dependency or the environment; the reason is written in Comments / Evidence. Not Run = not run yet. Actual Results are written by step number. In Preconditions: Dependency = must be confirmed before running; Assumption = a value used for UAT, not yet an approved rule.
 
@@ -26,8 +26,8 @@
 | 1 | All P1 test cases in the pilot scope Pass | Met | 04 section 4.1 | TC-16 (P1) was taken out of the pilot scope; see criterion 4. |
 | 2 | No open P1 defects | Met | 04 section 4.1 | DEF-01 (TC-09) was fixed and passed the round 2 retest, with a TC-10 regression test. |
 | 3 | Open P2 defects have a workaround approved by the Team Lead | Met | 04 section 4.1 | DEF-02 (TC-08) is still open; the workaround is approved by the Team Lead for the pilot. |
-| 4 | Dependencies that block test cases in the pilot scope are decided, or taken out of scope with a reason | Met | Added | The Team Lead agreed OI-01 and EIR-19 before round 2 (see Preconditions of TC-12, TC-13, TC-15). Personalized SKUs were taken out of the pilot (TC-16). OI-16 does not block UAT. |
-| 5 | UAT results and the UAT Summary match | Met | Added | Every Pass/Fail has Actual Results; every Blocked has a reason; totals match. |
+| 4 | Dependencies that block test cases in the pilot scope are decided, or taken out of scope with a reason | Met | Additional | The Team Lead confirmed OI-01 and EIR-19 before round 2 (see Preconditions of TC-12, TC-13, TC-15). Personalized SKUs were taken out of the pilot (TC-16). OI-16 does not block UAT. |
+| 5 | UAT results and the UAT Summary match | Met | Additional | Every Pass/Fail has Actual Results; every Blocked has a reason; totals match. |
 |  | UAT exit conclusion | Met |  |  |
 
 After UAT exit is met: Management approves go-live before the pilot runs (04 section 4.1).
@@ -99,7 +99,7 @@ After UAT exit is met: Management approves go-live before the pilot runs (04 sec
 |---|---|
 | Module / Process | Order Intake & Validation |
 | Priority | P1 |
-| Preconditions | Product data as in the Product Test Data table. Uses 1 Etsy test shop.<br>Assumption: 15 minutes for order intake is an assumption (A-01), not an SLA.<br>Note: step 4 checks how the system handles updated Order data, not how Etsy notifies a ship-by change (not confirmed, SRS section 9.3, flow I-1). |
+| Preconditions | Product data as in the Product Test Data table. Uses 1 Etsy test shop.<br>Assumption: the 15-minute order intake time comes from A-01 and is not an SLA.<br>Note: step 4 checks how the system handles updated Order data, not how Etsy notifies a ship-by change (not confirmed, SRS section 9.3, flow I-1). |
 | Test Steps | 1. Create Order 10482 in the Etsy test shop.<br>2. Check the validation result, supplier and status of the two Order Lines.<br>3. CS finds Order 10482 by Etsy Order ID.<br>4. The Developer simulates an Order update event from Etsy: same Etsy Order ID, new ship_by_date. |
 | Test Data | Order 10482 – SKU-B and Order 10482 – SKU-C: complete, no personalization.<br>Step 4: same Etsy Order ID, ship_by_date moved 1 day later. |
 | Expected Results | 1. Within 15 minutes, the workspace has 1 Order and 2 Order Lines with the right Etsy Order ID, shop and ship_by_date.<br>2. No X1; the two SKUs do not need personalization, so nothing is flagged as missing. Order 10482 – SKU-B gets Supplier 1, Order 10482 – SKU-C gets Supplier 2; both move to Ready to send.<br>3. Both Order Lines show with SKU, Product Type, supplier, status, tracking (none yet) and open exceptions (none).<br>4. The ship_by_date of Order 10482 is updated. No new Order or Order Line is created. |
@@ -137,7 +137,7 @@ After UAT exit is met: Management approves go-live before the pilot runs (04 sec
 |---|---|
 | Module / Process | Order Intake & Validation |
 | Priority | P1 |
-| Preconditions | Product data as in the Product Test Data table: SKU-F has no Standard Artwork; MUG-11OZ is mapped to Supplier 1.<br>Only reuses Order 10413 – SKU-F created in TC-04 (it has an open X1 MISSING_ARTWORK) for the check in step 4. Does not depend on the rest of TC-04. |
+| Preconditions | Product data as in the Product Test Data table: SKU-F has no Standard Artwork; MUG-11OZ is mapped to Supplier 1.<br>Step 4 reuses Order 10413 – SKU-F from TC-04 (it has an open X1 MISSING_ARTWORK). It does not depend on the rest of TC-04. |
 | Test Steps | 1. Create Order 10415.<br>2. CS edits the recipient name but does not add the address yet.<br>3. CS adds the shipping address.<br>4. PD adds Standard Artwork to SKU-F. |
 | Test Data | Order 10415 – SKU-F: missing shipping address. |
 | Expected Results | 1. Order 10415 – SKU-F has two open X1s: MISSING_ORDER_DETAILS (CS) and MISSING_ARTWORK (PD).<br>2. No extra X1 MISSING_ORDER_DETAILS is created.<br>3. X1 MISSING_ORDER_DETAILS is Resolved. The Order Line stays in New because X1 MISSING_ARTWORK is still open.<br>4. SKU-F is saved with the right Standard Artwork, Product Type and personalization_required. X1 MISSING_ARTWORK is Resolved. Order 10415 – SKU-F gets Supplier 1 and moves to Ready to send. The X1 MISSING_ARTWORK of Order 10413 – SKU-F (TC-04) is also Resolved. |
@@ -199,7 +199,7 @@ After UAT exit is met: Management approves go-live before the pilot runs (04 sec
 | Actual Results | 1. Order 10490 – SKU-B moves to Shipped as the first tracking; one X4 Open for CS.<br>2. The SKU-C tracking is only saved in the workspace; no new X4.<br>3. Not met: X4 moves to In Progress with CS as owner, but the system allows closing X4 without a note; X4 moves to Resolved.<br>4. Not run as written, because X4 was already closed in step 3. |
 | UAT Result | Fail |
 | Tester / Date | CS – Day 2 |
-| Comments / Evidence | DEF-02 – Severity: Medium (P2). CS can close X4 without a note, against FR-14 AC4 and the rule in the Data Dictionary. Status: Open. Workaround approved by the Team Lead for the pilot: CS always enters a note when closing X4; the Team Lead checks closed X4s daily and reminds CS when a note is missing. The Developer fixes it before the pilot expands to a second shop; retest steps 3–4. |
+| Comments / Evidence | DEF-02 – Severity: Medium (P2). CS can close X4 without a note, which goes against FR-14 AC4 and the rule in the Data Dictionary. Status: Open. Workaround approved by the Team Lead for the pilot: CS always enters a note when closing X4; the Team Lead checks closed X4s daily and reminds CS when a note is missing. The Developer fixes it before the pilot expands to a second shop; retest steps 3–4. |
 
 [↑ Back to list](#test-case-list)
 
@@ -274,7 +274,7 @@ After UAT exit is met: Management approves go-live before the pilot runs (04 sec
 | Actual Results | 1. supplier_expected_ship_date matches Test Data. New exceptions are all Open with no owner: Order 10431 – SKU-B: X2 Normal. Order 10433 – SKU-B: X3 Normal. Order 10434 – SKU-B: X3 High. Order 10432 – SKU-B: no exception.<br>2. Needs Action shows them in this order: Order 10434, Order 10433, Order 10431. |
 | UAT Result | Pass |
 | Tester / Date | CS – Round 2, Day 2 |
-| Comments / Evidence | Run in round 2, after the Team Lead agreed OI-01. |
+| Comments / Evidence | Run in round 2, after the Team Lead confirmed OI-01. |
 
 [↑ Back to list](#test-case-list)
 
@@ -293,7 +293,7 @@ After UAT exit is met: Management approves go-live before the pilot runs (04 sec
 | Actual Results | 1. Order 10441 – SKU-B: one X2 High, Open, no owner. Order 10442 – SKU-B: no X2/X3; X1 priority High.<br>2. No duplicate exceptions.<br>3. X2 In Progress, owner CS. After ACCEPTED: Order 10441 – SKU-B moves to Sent to supplier, supplier_expected_ship_date = D+4; X2 converts to X3 on the same record, keeping raised_at, owner, In Progress, High and the history; no new exception. |
 | UAT Result | Pass |
 | Tester / Date | CS – Round 2, Day 2 |
-| Comments / Evidence | Run in round 2, after the Team Lead agreed OI-01. |
+| Comments / Evidence | Run in round 2, after the Team Lead confirmed OI-01. |
 
 [↑ Back to list](#test-case-list)
 
@@ -330,7 +330,7 @@ After UAT exit is met: Management approves go-live before the pilot runs (04 sec
 | Actual Results | 1. The Team Lead gets one workspace message for E1. No notification for E2 or E3.<br>2. No duplicate notification for E1. |
 | UAT Result | Pass |
 | Tester / Date | Team Lead – Round 2, Day 2 |
-| Comments / Evidence | Run in round 2, after the Team Lead agreed OI-01 and EIR-19. |
+| Comments / Evidence | Run in round 2, after the Team Lead confirmed OI-01 and EIR-19. |
 
 [↑ Back to list](#test-case-list)
 

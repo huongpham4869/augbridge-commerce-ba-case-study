@@ -395,19 +395,19 @@ Các thành phần hỗ trợ gồm:
 
 ## 6.3 Wireframes
 
-![Screen 1 · Order Management](../../assets/common/wireframe-1-order-management.png)
+![Screen 1 · Order Management](../../assets/vi/wireframe-1-order-management.png)
 
 *Hình 4. Wireframe – Screen 1 · Order Management*
 
-![Screen 2 · Exception Queue – Exception Details](../../assets/common/wireframe-2-exception-details.png)
+![Screen 2 · Exception Queue – Exception Details](../../assets/vi/wireframe-2-exception-details.png)
 
 *Hình 5. Wireframe – Screen 2 · Exception Queue và Exception Details*
 
-![Screen 3 · Supplier Mapping](../../assets/common/wireframe-3-supplier-mapping.png)
+![Screen 3 · Supplier Mapping](../../assets/vi/wireframe-3-supplier-mapping.png)
 
 *Hình 6. Wireframe – Screen 3 · Supplier Mapping*
 
-![Screen 4 · Product Data](../../assets/common/wireframe-4-product-data.png)
+![Screen 4 · Product Data](../../assets/vi/wireframe-4-product-data.png)
 
 *Hình 7. Wireframe – Screen 4 · Product Data*
 
@@ -655,20 +655,20 @@ Danh sách API dùng để định hướng và truy vết. Request/response, m�
 
 | BIZ | FR | Tên | BR | TC |
 | --- | --- | --- | --- | --- |
-| BIZ-01 | FR-01 | Xem và tìm kiếm Order Line | BR-01 | TC-03 |
-| BIZ-01 | FR-02 | Phân quyền truy cập | BR-02, BR-04, BR-08, BR-13 | TC-01, TC-02, TC-09 |
-| BIZ-02 | FR-03 | Quản lý Product Data và Supplier Mapping | BR-04–BR-06 | TC-01, TC-05 |
-| BIZ-03 | FR-04 | Tiếp nhận Order từ Etsy | – | TC-03 |
-| BIZ-03 | FR-05 | Kiểm tra tính hợp lệ của Order Line | BR-06, BR-07, BR-12, BR-13 | TC-03, TC-04, TC-05, TC-16 |
-| BIZ-02 | FR-06 | Tự động gán Supplier | BR-01, BR-05, BR-06, BR-12 | TC-01, TC-02, TC-03, TC-16 |
-| BIZ-02 | FR-07 | Gán lại Supplier thủ công | BR-02, BR-07, BR-15 | TC-09, TC-10 |
-| BIZ-02 | FR-08 | Chuyển Order Line sang Manual Review | BR-08, BR-12 | TC-10 |
-| BIZ-03 | FR-09 | Gửi Order Line đến Supplier | BR-07, BR-12, BR-15 | TC-02, TC-06, TC-09, TC-11, TC-16 |
-| BIZ-04 | FR-10 | Nhận trạng thái và tracking từ Supplier | – | TC-06, TC-07, TC-14 |
-| BIZ-04 | FR-11 | Theo dõi Order Line và phát hiện chậm trễ | BR-09–BR-12, BR-15 | TC-10, TC-12, TC-13, TC-14 |
-| BIZ-04 | FR-12 | Quản lý Exception Queue | BR-11, BR-13, BR-15 | TC-02, TC-08, TC-10, TC-11, TC-12, TC-13, TC-14, TC-17 |
-| BIZ-04 | FR-13 | Escalation Exception | BR-14 | TC-15 |
-| BIZ-05 | FR-14 | Đồng bộ Tracking lên Etsy | BR-03, BR-12, BR-15 | TC-07, TC-08 |
+| BIZ-01 | FR-01 | Xem và tìm Order Line | BR-01 | TC-03 |
+| BIZ-01 | FR-02 | Phân quyền | BR-02, BR-04, BR-08, BR-13 | TC-01, TC-02, TC-09 |
+| BIZ-02 | FR-03 | Quản lý dữ liệu sản phẩm và Supplier Mapping | BR-04–BR-06 | TC-01, TC-05 |
+| BIZ-03 | FR-04 | Nhận đơn Etsy | – | TC-03 |
+| BIZ-03 | FR-05 | Kiểm tra Order Line | BR-06, BR-07, BR-12, BR-13 | TC-03, TC-04, TC-05, TC-16 |
+| BIZ-02 | FR-06 | Gán supplier tự động | BR-01, BR-05, BR-06, BR-12 | TC-01, TC-02, TC-03, TC-16 |
+| BIZ-02 | FR-07 | Gán lại supplier | BR-02, BR-07, BR-15 | TC-09, TC-10 |
+| BIZ-02 | FR-08 | Manual Review | BR-08, BR-12 | TC-10 |
+| BIZ-03 | FR-09 | Gửi Order Line sang supplier | BR-07, BR-12, BR-15 | TC-02, TC-06, TC-09, TC-11, TC-16 |
+| BIZ-04 | FR-10 | Nhận trạng thái và tracking | – | TC-06, TC-07, TC-14 |
+| BIZ-04 | FR-11 | Theo dõi Stalled và At-risk | BR-09–BR-12, BR-15 | TC-10, TC-12, TC-13, TC-14 |
+| BIZ-04 | FR-12 | Exception Queue | BR-11, BR-13, BR-15 | TC-02, TC-08, TC-10, TC-11, TC-12, TC-13, TC-14, TC-17 |
+| BIZ-04 | FR-13 | Escalation | BR-14 | TC-15 |
+| BIZ-05 | FR-14 | Đồng bộ tracking sang Etsy | BR-03, BR-12, BR-15 | TC-07, TC-08 |
 
 # Phụ lục B. Open Issues cần stakeholder xác nhận
 Các vấn đề dưới đây cần được xác nhận trước khi build. Phương án đề xuất là hướng đề xuất, chưa phải quyết định đã được phê duyệt.

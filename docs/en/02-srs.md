@@ -6,7 +6,7 @@
 
 This document specifies the software requirements for the AugBridge Commerce system: order management, supplier assignment, status tracking, exception handling and tracking sync.
 
-It is the basis for the Developer to design and build the system, and for QA to prepare test cases and check the requirements before go-live.
+The Developer uses it to design and build the system, and QA uses it to prepare test cases and verify the requirements before go-live.
 
 ## 1.2 Scope
 
@@ -31,7 +31,7 @@ This section lists the abbreviations and terms used in the SRS.
 | Polling | A mechanism that checks for and pulls new data at regular intervals. |
 | Reason Code | The code that identifies the cause of an X1 exception. |
 | Owner | The person responsible for handling an exception. |
-| Needs Action | The list of exceptions waiting or being handled. |
+| Needs Action | The list of exceptions that are waiting to be handled or in progress. |
 | Supplier Expected Ship Date | The date the supplier expects to hand the order to the carrier. |
 | Mapped Supplier | The supplier set by the current Supplier Mapping. |
 | Assigned Supplier | The supplier actually assigned to the Order Line. |
@@ -39,12 +39,12 @@ This section lists the abbreviations and terms used in the SRS.
 | Product Data | Product information managed by PD: SKU, Product Type and artwork. |
 | Status History | A log of status changes, who made them and when. |
 | Business days / Business hours | The time used to calculate thresholds and deadlines in the system. The exact calendar needs to be confirmed. |
-| Assumption | An assumption not yet verified, to be checked in Discovery or the pilot. |
+| Assumption | Something assumed to be true but not yet verified; it will be checked in Discovery or the pilot. |
 | To be confirmed | Content that Management or the Technical Team needs to clarify before implementation. |
 
 ## 1.4 Document Conventions
 
-- **IDs:** FR-xx (functional requirement), NFR-xx (non-functional requirement), BIZ-xx (business requirement), BR-xx (business rule), PP-xx (pain point), A-xx (assumption), X1–X4 (exception), UC-xx (use case), I-x (integration), EIR-xx (external interface requirement), API-xx (API, section 10), AC-xx (acceptance criteria), OI-xx (open issues), R-xx (risk), TC-xx (test cases).
+- **IDs:** FR-xx (functional requirement), NFR-xx (non-functional requirement), BIZ-xx (business requirement), BR-xx (business rule), PP-xx (pain point), A-xx (assumption), X1–X4 (exception), UC-xx (use case), I-x (integration), EIR-xx (external interface requirement), API-xx (API, section 10), AC-xx (acceptance criterion), OI-xx (open issue), R-xx (risk), TC-xx (test case).
 
 - **Priority:** MoSCoW – Must / Should / Could / Won't (for this release).
 
@@ -66,7 +66,7 @@ This section lists the abbreviations and terms used in the SRS.
 
 The project proposes a system that centralizes and automates order handling from Etsy to the suppliers. The system has three main parts:
 
-- **Workspace (Lark Base – Proposed):** central management of Orders, Order Lines, SKUs, Product Types, Supplier Mapping and Exceptions. Product Development manages product data; Customer Support follows and handles orders; the Team Lead oversees operations.
+- **Workspace (Lark Base – Proposed):** central management of Orders, Order Lines, SKUs, Product Types, Supplier Mapping and Exceptions. Product Development manages product data; Customer Support tracks and handles orders; the Team Lead oversees operations.
 
 - **Integration Component (Proposed):** exchanges data between the workspace, Etsy and the 3 suppliers: receiving orders, sending order details, and receiving status and tracking. The Developer configures and manages the integration.
 
@@ -83,13 +83,13 @@ The project proposes a system that centralizes and automates order handling from
 | Product data management | Manage SKU, Product Type, Standard Artwork, Personalization and Supplier Mapping. |
 | Order intake and validation | Receive orders from Etsy and check Order Line information before processing. |
 | Supplier selection | Assign the supplier automatically from the Supplier Mapping, and let Customer Support reassign when needed. |
-| Order status tracking | Update status from the supplier and follow the progress of each Order Line. |
+| Order status tracking | Receive status updates from the supplier and track the progress of each Order Line. |
 | Exception management | Detect, classify and prioritize the Order Lines that need action, and support handling them. |
 | Tracking sync | Sync the first tracking number of an Order to Etsy and record sync errors. |
 
 ## 2.3 User Roles and Access
 
-This section sets workspace access by role.
+This section defines workspace access by role.
 
 | Function | CS | PD | Designer | Team Lead | Management | Developer |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -105,7 +105,7 @@ This section sets workspace access by role.
 
 ## 2.4 Operating Environment
 
-The system is expected to run on a cloud-based workspace platform (Lark Base – Proposed), used through a desktop web browser, and to connect with Etsy (6 shops) and 3 suppliers via API, with an expected volume of up to 2,800 orders a week in peak season.
+The system is expected to run on a cloud-based workspace platform (Lark Base – Proposed) and be used through a desktop web browser. It connects with Etsy (6 shops) and 3 suppliers via API, with an expected volume of up to 2,800 orders a week in peak season.
 
 ## 2.5 Design and Implementation Constraints
 
@@ -123,13 +123,13 @@ The system is expected to run on a cloud-based workspace platform (Lark Base –
 | A-02 | All 3 suppliers have APIs for receiving orders and updating status and tracking. Whether artwork files can be sent via API needs to be confirmed. |
 | A-03 | Product Development creates the SKU in the workspace before publishing the product on Etsy. The SKU on Etsy must match the SKU in the workspace. |
 | A-04 | The customer's Personalization is sent with the order as text. The Designer uses it to create Personalized Artwork for Order Lines that need it. |
-| A-05 | Each supplier provides a standard production time, up to handing the order to the carrier. |
-| A-06 | The system checks order status every hour. A High exception with no owner after 2 business hours is notified to the Team Lead. |
+| A-05 | Each supplier provides a standard production time, measured up to the point the order is handed to the carrier. |
+| A-06 | The system checks order status every hour. If a High exception still has no owner after 2 business hours, the Team Lead is notified. |
 | A-07 | The chosen workspace platform must meet the storage and processing needs of peak season. |
 
 # 3. Functional Requirements
 
-Each requirement describes a testable behavior of the system. Acceptance criteria set the condition and the expected result. Priority uses MoSCoW. Requirements are grouped by function, so the numbering may not be in order.
+Each requirement describes one testable system behavior. Each acceptance criterion states a condition and the expected result. Priorities use MoSCoW. Requirements are grouped by function, so the numbers are not always in sequence.
 
 ## 3.1 Order Management
 
@@ -158,7 +158,7 @@ Each requirement describes a testable behavior of the system. Acceptance criteri
 
 | ID | Name | Description | Acceptance criteria | Priority | Related |
 | --- | --- | --- | --- | --- | --- |
-| FR-09 | Send Order Lines to the supplier | The system must send eligible Order Lines via API, save when the supplier receives and accepts the order, and handle send errors according to the Business Rules. | AC1:<br>Order Line in Ready to send, with no open X1 and no submitted_at → it is sent to the supplier.<br>AC2:<br>Supplier confirms it received the order (RECEIVED) → save submitted_at, keep Ready to send and wait for acceptance. Supplier accepts (ACCEPTED) in the submit response or via API-04 → save sent_to_supplier_at (and submitted_at if not yet saved), move the Order Line to Sent to supplier.<br>AC3:<br>Supplier rejects the order → create X1 SUPPLIER_CANNOT_FULFILL; do not resend automatically. If the same Order Line has an open X2/X3, close them per BR-12.<br>AC4:<br>After a send error, the supplier confirms it did not receive or create the order → log it, do not create an X1; resend only after the cause of the failed send is fixed.<br>AC5:<br>It is unknown whether the supplier received the order → log it, create X1 SUBMISSION_RESULT_UNKNOWN and do not resend automatically. After CS verifies:<br>- Supplier received but has not accepted → close X1, save submitted_at, keep Ready to send and wait for a response.<br>- Supplier received and accepted → close X1, save submitted_at and sent_to_supplier_at, move to Sent to supplier.<br>- Supplier did not receive → close X1, do not save submitted_at, and allow a resend. | Must | BR-07, BR-12, BR-15, I-2 |
+| FR-09 | Send Order Lines to the supplier | The system must send eligible Order Lines via API, record when the supplier receives and accepts the order, and handle send errors according to the Business Rules. | AC1:<br>Order Line in Ready to send, with no open X1 and no submitted_at → it is sent to the supplier.<br>AC2:<br>Supplier confirms it received the order (RECEIVED) → save submitted_at, keep Ready to send and wait for acceptance. Supplier accepts (ACCEPTED) in the submit response or via API-04 → save sent_to_supplier_at (and submitted_at if not yet saved), move the Order Line to Sent to supplier.<br>AC3:<br>Supplier rejects the order → create X1 SUPPLIER_CANNOT_FULFILL; do not resend automatically. If the same Order Line has an open X2/X3, close them per BR-12.<br>AC4:<br>After a send error, the supplier confirms it did not receive or create the order → log it, do not create an X1; resend only after the cause of the failed send is fixed.<br>AC5:<br>It is unknown whether the supplier received the order → log it, create X1 SUBMISSION_RESULT_UNKNOWN and do not resend automatically. After CS verifies:<br>- Supplier received but has not accepted → close X1, save submitted_at, keep Ready to send and wait for a response.<br>- Supplier received and accepted → close X1, save submitted_at and sent_to_supplier_at, move to Sent to supplier.<br>- Supplier did not receive → close X1, do not save submitted_at, and allow a resend. | Must | BR-07, BR-12, BR-15, I-2 |
 | FR-10 | Receive status and tracking | The system must receive status, tracking and dates from the supplier to update the Order Line. | AC1:<br>Supplier sends a valid status or tracking update → update the Order Line and the matching timestamps, including shipped_at when it moves to Shipped; save the change history.<br>AC2:<br>Supplier sends invalid data, or sends REJECTED after the Order Line was ACCEPTED → log it, keep the current data and status; do not create an exception and do not reassign the supplier (known limit, OI-05).<br>AC3:<br>Supplier sends the same status as the current one → do not update the data and do not add a Status History record.<br>AC4:<br>Supplier sends an event older than the current status → log it, do not overwrite the newer status. | Must | I-3, UC-01 |
 
 ## 3.5 Order Monitoring & Exception Handling
@@ -173,7 +173,7 @@ Each requirement describes a testable behavior of the system. Acceptance criteri
 
 | ID | Name | Description | Acceptance criteria | Priority | Related |
 | --- | --- | --- | --- | --- | --- |
-| FR-14 | Sync tracking to Etsy | The system syncs only the first tracking number of each Order to Etsy; later tracking numbers are stored in the workspace. Create X4 when the sync fails. | AC1:<br>The first Order Line receives tracking → save first_tracking_line_id on the Order. This Order Line's tracking is the one synced to Etsy.<br>AC2:<br>The first tracking syncs successfully → save tracking_synced_at. Once the Order has tracking_synced_at, tracking from later Order Lines is only stored in the workspace and not synced to Etsy.<br>AC3:<br>Syncing the first tracking fails (for HTTP 429 only: it counts as a failure only after waiting for retry-after and retrying without success) → create X4; each Order has at most one open X4. A failed integration retry does not create a duplicate X4; a successful retry still keeps X4 open until CS verifies.<br>AC4:<br>CS checks the tracking on Etsy, adds it by hand if needed and confirms with a note → close X4 and save tracking_synced_at if not yet saved. | Must | BR-03, BR-12, BR-15, I-4 |
+| FR-14 | Sync tracking to Etsy | The system syncs only the first tracking number of each Order to Etsy; later tracking numbers are stored in the workspace. Create X4 when the sync fails. | AC1:<br>The first Order Line receives tracking → save first_tracking_line_id on the Order. This Order Line's tracking is the one synced to Etsy.<br>AC2:<br>The first tracking syncs successfully → save tracking_synced_at. Once the Order has tracking_synced_at, tracking from later Order Lines is only stored in the workspace and not synced to Etsy.<br>AC3:<br>Syncing the first tracking fails (for HTTP 429, it only counts as a failure after the system waits for retry-after and the retry also fails) → create X4; each Order has at most one open X4. A failed integration retry does not create a duplicate X4; a successful retry still keeps X4 open until CS verifies.<br>AC4:<br>CS checks the tracking on Etsy, adds it by hand if needed and confirms with a note → close X4 and save tracking_synced_at if not yet saved. | Must | BR-03, BR-12, BR-15, I-4 |
 
 # 4. Business Rules
 
@@ -183,11 +183,11 @@ Each requirement describes a testable behavior of the system. Acceptance criteri
 | --- | --- | --- |
 | BR-01 | Each Order Line is assigned to only one supplier. Order Lines in the same Order can belong to different suppliers. | FR-01, FR-06 |
 | BR-02 | Only CS can reassign the supplier when a supplier rejects an Order Line (SUPPLIER_CANNOT_FULFILL). CS must choose another supplier and enter a reason. This does not change the Supplier Mapping. | FR-02, FR-07 |
-| BR-03 | Each Order syncs only its first tracking number to Etsy, from the Order Line that receives tracking first. Later tracking numbers are only stored in the workspace. Once the first tracking is confirmed on Etsy (tracking_synced_at has a value), the system does not sync more tracking for that Order. | FR-14 |
+| BR-03 | Only the first tracking number of each Order is synced to Etsy, taken from the Order Line that receives tracking first. Later tracking numbers are only stored in the workspace. Once the first tracking is confirmed on Etsy (tracking_synced_at has a value), the system does not sync more tracking for that Order. | FR-14 |
 | BR-04 | Each Product Type has only one active Supplier Mapping. Only PD can change the mapping. | FR-02, FR-03 |
-| BR-05 | A new Supplier Mapping only applies to Order Lines assigned a supplier from its effective date. Order Lines already in Ready to send or later keep the supplier they were assigned. | FR-03, FR-06 |
+| BR-05 | A new Supplier Mapping only applies to Order Lines that are assigned a supplier on or after its effective date. Order Lines already in Ready to send or later keep the supplier they were assigned. | FR-03, FR-06 |
 | BR-06 | An Order Line moves to Ready to send only when the address, quantity, SKU, Standard Artwork or Personalized Artwork (when the Order Line needs it), Personalization (if needed) and Supplier Mapping are all valid. | FR-03, FR-05, FR-06 |
-| BR-07 | Only send Order Lines that are in Ready to send, have no open X1 and have no submitted_at. When the supplier confirms it did not receive the order, the system resends only after the cause of the failed send is fixed. If the send result is unknown, the system does not resend automatically and creates X1 SUBMISSION_RESULT_UNKNOWN. A resend is allowed only after CS confirms the supplier did not receive the order. | FR-05, FR-07, FR-09 |
+| BR-07 | Only Order Lines that are in Ready to send, have no open X1 and have no submitted_at are sent. When the supplier confirms it did not receive the order, the system resends only after the cause of the failed send is fixed. If the send result is unknown, the system does not resend automatically and creates X1 SUBMISSION_RESULT_UNKNOWN. A resend is allowed only after CS confirms the supplier did not receive the order. | FR-05, FR-07, FR-09 |
 | BR-08 | When no suitable supplier is left, CS moves the Order Line to Manual Review and enters a note. X1 stays open until CS assigns a new supplier (FR-07). | FR-02, FR-08 |
 | BR-09 | supplier_expected_ship_date is sent_to_supplier_at plus the supplier's standard production days, not including shipping time to the customer. An Order Line not yet Shipped is At-risk when supplier_expected_ship_date is after ship_by_date, or ship_by_date has passed or is at most 1 business day away. Before the supplier accepts, only the ship_by_date condition applies. | FR-11 |
 | BR-10 | An Order Line is Stalled when it exceeds the expected time of its current status (section 5.2): New waiting for validation: 15 minutes; Ready to send, submitted and waiting for the supplier to accept: 1 business day from submitted_at; In production: the supplier's standard production time. Statuses with no threshold (New waiting for Personalized Artwork, Ready to send not yet submitted, Sent to supplier) do not create X2 but are still checked for At-risk (BR-09). | FR-11 |
@@ -199,7 +199,7 @@ Each requirement describes a testable behavior of the system. Acceptance criteri
 
 ## 4.2 Exception Creation and Duplicate Prevention
 
-The system creates exceptions from events or from the scheduled check, and prevents duplicates of open exceptions.
+The system creates exceptions either when an event happens or during the scheduled check, and does not create a duplicate of an exception that is still open.
 
 ### 4.2.1 Event-based exceptions
 
@@ -255,7 +255,7 @@ If both conditions are true, the system creates only X2. Priority is set by the 
 | Code | Name | Created when | Handled by |
 | --- | --- | --- | --- |
 | **X1** | Validation, Mapping or Supplier Error | The Order Line fails validation, has no Supplier Mapping, is rejected by the supplier, or its submission result is unknown. | PD or CS, by reason code. |
-| **X2** | Stalled Order Line | The Order Line passes the set Stalled threshold. | CS |
+| **X2** | Stalled Order Line | The Order Line exceeds the Stalled threshold. | CS |
 | **X3** | At-risk Order Line | supplier_expected_ship_date is after ship_by_date, or the ship-by date has passed or is at most 1 business day away. Before the supplier accepts, only the ship-by date condition applies. Basis: BR-09. | CS |
 | **X4** | Tracking Synchronization Failure | Syncing the first tracking of the Order to Etsy fails. | CS |
 
@@ -271,7 +271,7 @@ If both conditions are true, the system creates only X2. Priority is set by the 
 | SUPPLIER_CANNOT_FULFILL | The supplier rejects the Order Line. | CS | Assign another supplier or move the Order Line to Manual Review. | A new supplier is assigned and the Order Line meets the Ready to send conditions. If it stays in Manual Review, X1 stays open. |
 | SUBMISSION_RESULT_UNKNOWN | No response after sending the Order Line; unclear whether the supplier received it. | CS | Verify with the supplier, add a note and choose one of the three results below. | CS verifies and records the result; the system acts according to the matching rule. |
 
-**Handling** SUBMISSION_RESULT_UNKNOWN
+**How SUBMISSION_RESULT_UNKNOWN is handled**
 
 | Verification result | System action | X1 |
 | --- | --- | --- |
@@ -281,7 +281,7 @@ If both conditions are true, the system creates only X2. Priority is set by the 
 
 ### 4.3.3 Access and related data
 
-- PD and CS share the Exception Queue, but each only handles the X1s it is responsible for.
+- PD and CS share the Exception Queue, but each role only handles the X1s it is responsible for.
 
 - PD updates product data in the workspace. After the data changes, the system re-checks the related Order Lines.
 
@@ -294,11 +294,11 @@ If both conditions are true, the system creates only X2. Priority is set by the 
 | Standard Artwork | Standard design file linked to the SKU. | SKU in the workspace | PD | MISSING_ARTWORK, only when the SKU does not need Personalized Artwork. |
 | Personalization | The customer's own content entered when ordering. | Order Line | CS | MISSING_PERSONALIZATION, only when the SKU needs Personalization. |
 
-personalization_required is set at SKU level to say whether the product needs personalization. This setup needs to be confirmed before implementation.
+personalization_required is a SKU-level flag that shows whether the product needs personalization. This setup needs to be confirmed before implementation.
 
 # 5. Use Cases
 
-The system works at Order Line level. Each Order Line has its own supplier and status. The Exception Queue records the issues that need action and avoids duplicate exceptions for the same kind of work.
+The system works at the Order Line level. Each Order Line has its own supplier and status. The Exception Queue records the issues that need action and prevents duplicate exceptions for the same issue.
 
 ## 5.1 Use Case Overview
 
@@ -314,8 +314,8 @@ The system works at Order Line level. Each Order Line has its own supplier and s
 | Secondary actor | Supplier. |
 | Description | The system receives the Order from Etsy, validates it, assigns the supplier, sends the order and updates status and tracking from the supplier. |
 | Trigger | The customer places an order on Etsy. |
-| Preconditions | • PD has created the SKU in the workspace, with Product Type, Standard Artwork and Personalization setting.<br>• The Product Type has an active Supplier Mapping. |
-| Postconditions | **Success:** the Order Line is updated to Shipped or Delivered. The first tracking of the Order is confirmed on Etsy and the sync time is saved.<br>**Not complete:** the Order Line keeps the right status and an exception is created if needed. |
+| Preconditions | • PD has created the SKU in the workspace, with its Product Type, Standard Artwork and Personalization setting.<br>• The Product Type has an active Supplier Mapping. |
+| Postconditions | **Success:** the Order Line is updated to Shipped or Delivered. The first tracking of the Order is confirmed on Etsy and the sync time is saved.<br>**Not completed:** the Order Line stays in the correct status, and an exception is created if needed. |
 | Main flow | 1. The system receives the Order and creates the Order and Order Lines.<br>2. Validate the Order Line.<br>3. Assign the supplier from the Supplier Mapping and move to Ready to send.<br>4. Send the Order Line via API. When the supplier confirms receipt, save the submission time; when the supplier accepts, move to Sent to supplier.<br>5. Receive production status, shipping status and tracking from the supplier.<br>6. Sync the first tracking of the Order to Etsy. |
 | Alternative flows | **2a.** Missing or wrong order details, Personalization, SKU or Standard Artwork → create X1. CS or PD handles it, then the system re-checks.<br>**2b.** The Order Line needs Personalized Artwork but the file is not ready → keep New and wait for the Designer to update the file; do not use Standard Artwork instead.<br>**3a.** No Supplier Mapping → create X1. PD adds the mapping, then the system re-checks.<br>**4a.** The supplier rejects → create X1 for CS to handle and reassign the supplier. |
 | Exception flows | **4b.** The send fails and the supplier confirms it did not receive the order → log it; resend only after the error is fixed.<br>**4c.** The send result is unknown → do not resend automatically; create X1 SUBMISSION_RESULT_UNKNOWN for CS to verify.<br>**4d.** The supplier has not responded within the set time → create X2.<br>**6a.** Tracking sync fails → create X4 for CS to handle. |
@@ -342,10 +342,10 @@ The system works at Order Line level. Each Order Line has its own supplier and s
 | Description | CS and PD take and handle exceptions according to their responsibility. The Team Lead is notified when escalation is needed; the supplier helps verify when needed. |
 | Trigger | The system creates an exception from an event (X1, X4) or the scheduled check (X2, X3). |
 | Preconditions | The exception is created with status Open in the Exception Queue. |
-| Postconditions | **Success:** the exception moves to Resolved and leaves the list of work to do.<br>**Not complete:** the exception stays In Progress. If no suitable supplier is left, the Order Line moves to Manual Review. |
+| Postconditions | **Success:** the exception moves to Resolved and leaves the work queue.<br>**Not completed:** the exception stays In Progress. If no suitable supplier is left, the Order Line moves to Manual Review. |
 | Main flow | 1. The user opens Needs Action.<br>2. Takes an exception that matches their role; it moves to In Progress.<br>3. Handles it by type:<br>- Order details or Personalization error: CS updates the information.<br>- SKU, Standard Artwork or mapping error: PD updates the workspace.<br>- X2, X3: CS contacts the supplier or the customer if needed.<br>- X4: CS checks the tracking on Etsy, adds it by hand if needed and confirms.<br>- SUBMISSION_RESULT_UNKNOWN: CS verifies with the supplier and records the result.<br>4. The system closes the exception when the closing condition is met. |
 | Alternative flows | **3a.** The supplier rejects but another suitable supplier exists → CS assigns another supplier. The Order Line goes back to the send step of UC-01.<br>**3b.** No suitable supplier is left → CS moves the Order Line to Manual Review and notes the reason. X1 stays In Progress. |
-| Exception flows | 2a.<br>A High exception has had no owner for more than 2 business hours → the system notifies the Team Lead once. |
+| Exception flows | **2a.** A High exception has had no owner for more than 2 business hours → the system notifies the Team Lead once. |
 
 ## 5.2 Order Line Lifecycle
 
@@ -354,7 +354,7 @@ The system works at Order Line level. Each Order Line has its own supplier and s
 | New | Just received from Etsy; waiting for validation, an X1 fix, or Personalized Artwork. | System | 15 minutes *(Assumption). Waiting for Personalized Artwork: no threshold; no X2 (BR-10)* |
 | Ready to send | Passed validation and has a supplier. Waiting to be sent, for the supplier's response, or for CS to handle an X1. | System | Not yet sent successfully: no threshold; no X2 (BR-10). Sent, waiting for the supplier to accept: 1 business day (agreed, OI-01) from submitted_at. |
 | Sent to supplier | The supplier accepted the order but has not confirmed production has started. | System | No threshold; no X2 (BR-10) |
-| In production | The supplier confirms production is in progress | Supplier API | The supplier's standard production time. |
+| In production | The supplier confirms production is in progress. | Supplier API | The supplier's standard production time. |
 | Shipped | The supplier handed the order to the carrier and provided tracking. | Supplier API | Not applicable. |
 | Delivered | The order was delivered to the customer, if the supplier provides this status. | Supplier API | Not applicable. |
 | Manual Review | No suitable supplier is left. The Order Line stops here and only continues when CS reassigns the supplier. | CS | Not applicable. X1 stays open while waiting. |
@@ -365,7 +365,7 @@ The system works at Order Line level. Each Order Line has its own supplier and s
 
 - The UI provides screens for Order management, Exception handling, product data management (Product Data) and Supplier Mapping management.
 
-- Users can only view and act according to the access of their role, as set in section 2.3.
+- Users can only view and do what their role allows, as set in section 2.3.
 
 - Actions and conditions follow the Functional Requirements and Business Rules.
 
@@ -377,15 +377,15 @@ The system works at Order Line level. Each Order Line has its own supplier and s
 
 | Screen | Main User | Purpose |
 | --- | --- | --- |
-| Screen 1 · Order Management | CS, PD, Team Lead, Management | Look up Orders, see Order Line details and follow status. Team Lead and Management can only view. |
-| Screen 2a · Exception Queue | CS, PD, Team Lead, Management | Follow, filter and take the exceptions that need action. Team Lead and Management can only view. |
-| Screen 2b · Exception Details | CS, PD | See exception details and act on it according to access. |
+| Screen 1 · Order Management | CS, PD, Team Lead, Management | Look up Orders, see Order Line details and track status. Team Lead and Management can only view. |
+| Screen 2a · Exception Queue | CS, PD, Team Lead, Management | View, filter and take the exceptions that need action. Team Lead and Management can only view. |
+| Screen 2b · Exception Details | CS, PD | See the details of an exception and act on it according to access. |
 | Screen 3 · Supplier Mapping | PD, CS, Team Lead | View, update and see the history of Supplier Mapping. PD can update; CS and Team Lead can only view. |
 | Screen 4 · Product Data | PD, CS, Team Lead | View and update SKU, Product Type, Standard Artwork and personalization_required; see the supplier from the Product Type's Supplier Mapping. PD can add and edit; CS and Team Lead can only view. |
 
 **Supporting Screens & Components**
 
-Supporting components:
+These components support the main screens:
 
 - **Order Line Details:** see Order Line details, status, tracking and handling history; the Designer updates Personalized Artwork on the Order Line.
 
@@ -395,21 +395,21 @@ Supporting components:
 
 ## 6.3 Wireframes
 
-The wireframes use Vietnamese labels, because the workspace UI is in Vietnamese (EIR-03). Reason codes and statuses stay in English. Common labels: *Tất cả* = All, *Trạng thái* = Status, *Exception đang mở* = Open exceptions, *Vai trò xử lý* = Responsible role, *Nhận xử lý* = Take, *Thao tác* = Actions, *Xem* = View, *Đổi* = Change, *Thêm* = Add, *Sửa* = Edit, *Lưu* = Save, *Hủy* = Cancel, *Chưa có* = None yet, *Đã đồng bộ* = Synced, *Đồng bộ lỗi* = Sync failed, *Ngày hiệu lực* = Effective date, *Lịch sử mapping* = Mapping history.
+In this English version, the wireframes use English labels so they are easier to read. The actual workspace UI is in Vietnamese (EIR-03); reason codes and statuses stay in English.
 
-![Screen 1 · Order Management](../../assets/common/wireframe-1-order-management.png)
+![Screen 1 · Order Management](../../assets/en/wireframe-1-order-management.png)
 
 *Figure 4. Wireframe – Screen 1 · Order Management*
 
-![Screen 2 · Exception Queue – Exception Details](../../assets/common/wireframe-2-exception-details.png)
+![Screen 2 · Exception Queue – Exception Details](../../assets/en/wireframe-2-exception-details.png)
 
 *Figure 5. Wireframe – Screen 2 · Exception Queue and Exception Details*
 
-![Screen 3 · Supplier Mapping](../../assets/common/wireframe-3-supplier-mapping.png)
+![Screen 3 · Supplier Mapping](../../assets/en/wireframe-3-supplier-mapping.png)
 
 *Figure 6. Wireframe – Screen 3 · Supplier Mapping*
 
-![Screen 4 · Product Data](../../assets/common/wireframe-4-product-data.png)
+![Screen 4 · Product Data](../../assets/en/wireframe-4-product-data.png)
 
 *Figure 7. Wireframe – Screen 4 · Product Data*
 
@@ -424,7 +424,7 @@ The wireframes use Vietnamese labels, because the workspace UI is in Vietnamese 
 | Order Line | Each product in an Order is an Order Line, with its own supplier. | See the data dictionary in section 7.3 |
 | SKU | Product code managed by PD in the workspace. | sku_id, product_type_id, shop_id, standard_artwork_link, personalization_required |
 | Product Type | Type of product used to assign the supplier. | product_type_id, product_type_name |
-| Supplier | The supplier that produces and ships | supplier_id, supplier_name, standard_production_days |
+| Supplier | A supplier that produces and ships orders. | supplier_id, supplier_name, standard_production_days |
 | Supplier Mapping | Links a Product Type to a supplier for an effective period. | mapping_id, product_type_id, supplier_id, start_date, end_date, created_by, created_at |
 | Exception | An issue that needs action, linked to one Order Line. X4 is linked to the Order Line with the Order's first tracking. | See the data dictionary in section 7.3 |
 | Status History | Change history of Order Lines and Exceptions. | history_id, record_type, record_id, field, old_value, new_value, changed_by, changed_at |
@@ -487,7 +487,7 @@ The wireframes use Vietnamese labels, because the workspace UI is in Vietnamese 
 | supplier_mapping_id | The Supplier Mapping used to choose the first supplier. | From Ready to send | Does not change when CS reassigns the supplier. |
 | assigned_supplier_id | The supplier currently assigned to the Order Line. | From Ready to send | Comes from the mapping at first; changes when CS reassigns. |
 | reassignment_reason | Reason for changing the supplier. | When reassigned | OUT_OF_STOCK, DESTINATION_NOT_SUPPORTED or OTHER. |
-| status, status_since | Status and when it started. | Yes | Follows the Order Line Lifecycle. Used to work out Stalled time; the wait for the supplier counts from submitted_at. |
+| status, status_since | Status and when it started. | Yes | Follows the Order Line Lifecycle. Used to calculate Stalled time; the wait for the supplier counts from submitted_at. |
 | submitted_at | When the supplier confirmed it received the order. | When sent successfully | Used to count the wait for supplier acceptance. Cleared when CS reassigns the supplier; the old value is kept in the history. |
 | sent_to_supplier_at | When the supplier accepted the order. | From Sent to supplier | Used to calculate supplier_expected_ship_date. |
 | supplier_expected_ship_date | The date the supplier expects to hand the order to the carrier. | From Sent to supplier | Calculated per BR-09. Different from Order.ship_by_date (Etsy's shipping deadline). |
@@ -501,7 +501,7 @@ The wireframes use Vietnamese labels, because the workspace UI is in Vietnamese 
 | exception_id | Unique exception ID. | Yes | Generated by the system. |
 | line_id | The related Order Line. | Yes | Linked to the matching Order Line. X4 is linked to the Order Line with the first tracking (Order.first_tracking_line_id). |
 | type | Exception type. | Yes | X1, X2, X3, X4. X2 can convert to X3. |
-| reason_code | The specific reason of an X1. | When X1 | From the reason code list in section 4.3. |
+| reason_code | The specific reason for an X1. | When X1 | From the reason code list in section 4.3. |
 | responsible_role | The role responsible for handling it. | Yes | CS or PD, set by exception type. |
 | priority | Priority. | Yes | High or Normal. |
 | exception_status | Handling status. | Yes | Open, In Progress or Resolved. |
@@ -520,7 +520,7 @@ This section describes how AugBridge interacts with users and related systems.
 | EIR-01 | Users access the workspace through a web browser on a computer. No mobile app is required. |
 | EIR-02 | Users can only view and act according to their assigned access. The system must reject actions that are not allowed. |
 | EIR-03 | Labels and help text are in Vietnamese. Reason codes and system statuses stay in English. X2, X3, X4 show as descriptive labels instead of type codes. |
-| EIR-04 | Dates show as DD/MM/YYYY and times in 24-hour format. Time zone shown: Asia/Ho_Chi_Minh (GMT+7) (OI-01). |
+| EIR-04 | Dates are shown as DD/MM/YYYY and times in 24-hour format. Time zone shown: Asia/Ho_Chi_Minh (GMT+7) (OI-01). |
 | EIR-05 | Required fields are marked (\*). When required data is missing, the system shows an error at that field and does not save. |
 | EIR-06 | High priority exceptions are highlighted in the Exception Queue. |
 
@@ -538,7 +538,7 @@ This section describes how AugBridge interacts with users and related systems.
 
 - **EIR-13:** when sending an Order Line, the system provides the Etsy Order ID and Order Line ID as references. Duplicate-submission prevention depends on what the supplier supports and needs to be confirmed in Discovery. When the send result is unknown, the system does not resend automatically, per BR-07.
 
-- **EIR-14:** integration errors are written to Integration Logs, with the time, the system involved, the Order/Order Line and the needed error details. API keys and access tokens are never logged (NFR-02).
+- **EIR-14:** integration errors are written to Integration Logs, with the time, the system involved, the Order/Order Line and the relevant error details. API keys and access tokens are never logged (NFR-02).
 
 ## 8.3 Communication Interfaces
 
@@ -557,13 +557,13 @@ This section describes how AugBridge interacts with users and related systems.
 | ID | Source → Target | Main data | Trigger / timing | Expected result | On error |
 | --- | --- | --- | --- | --- | --- |
 | I-1 | Etsy → Workspace | Order ID, shop, ship-by date, customer details, SKU, quantity and Personalization. | When Etsy has a new order; received by webhook or by checking every 15 minutes (Assumption, A-01). | Create the Order and its Order Lines. Do not duplicate an existing Order; only update the ship-by date if it changed. | Log it, notify the Developer and fetch the order again at the next check. Reconcile order counts per shop daily to find missing orders. |
-| I-2 | Workspace → Supplier | Order ID, Order Line, the supplier's product code, quantity, Personalization, artwork and shipping address. | When the Order Line is ready to be sent to the supplier. | The supplier confirms receipt, then accepts or rejects with a reason. | Supplier rejects: create X1. Confirmed the order was not created: log it; resend only after the error is fixed. Supplier says the order already exists: if it is the same Order Line already sent, do not resend and wait for a status update. Result unknown: create X1 SUBMISSION_RESULT_UNKNOWN, do not resend automatically. Waiting too long: create X2. |
+| I-2 | Workspace → Supplier | Order ID, Order Line, the supplier's product code, quantity, Personalization, artwork and shipping address. | When the Order Line is ready to be sent to the supplier. | The supplier confirms receipt, then accepts or rejects with a reason. | Supplier rejects: create X1. Supplier confirms the order was not created: log it; resend only after the error is fixed. Supplier says the order already exists: if it is the same Order Line already sent, do not resend and wait for a status update. Result unknown: create X1 SUBMISSION_RESULT_UNKNOWN, do not resend automatically. Waiting too long: create X2. |
 | I-3 | Supplier → Workspace | Order status, tracking number, carrier and timestamps. | When the supplier updates the status. | Update the status and tracking of the Order Line. | Log the error; keep the Order Line's current data. |
 | I-4 | Workspace → Etsy | The Order's first tracking number and carrier. | When the first Order Line in the Order receives tracking. | Tracking syncs successfully and the confirmation time on Etsy is saved (tracking_synced_at). | Create X4. CS checks Etsy, adds tracking by hand if needed and closes X4 after confirming. |
 
 **Etsy → Workspace data mapping (I-1)**
 
-This table sets which data is taken from the Etsy order (Etsy Open API v3), the workspace field it goes to, and the validation rule.
+This table shows which data is taken from the Etsy order (Etsy Open API v3), which workspace field it goes into, and the validation rule.
 
 | Etsy data | Workspace field | Rule |
 | --- | --- | --- |
@@ -601,17 +601,17 @@ This table sets which data is taken from the Etsy order (Etsy Open API v3), the 
 
 If the integration with a supplier is temporarily down, CS can send the order directly in the supplier's system and update status and tracking in the workspace.
 
-This uses the existing exception types, reason codes and roles. It is a proposed approach and needs to be confirmed before implementation.
+This approach uses the existing exception types, reason codes and roles. It is a proposed approach and needs to be confirmed before implementation.
 
 # 10. API Summary
 
-A list of APIs for direction and traceability. Requests/responses, HTTP error codes and detailed design belong to the API specification owned by the Tech Lead. The Etsy data mapping is in section 9.1; how results are handled is in FR-04, FR-09, FR-10 and FR-14.
+This section lists the APIs at a high level for traceability. Requests/responses, HTTP error codes and detailed design belong to the API specification owned by the Tech Lead. The Etsy data mapping is in section 9.1; how results are handled is in FR-04, FR-09, FR-10 and FR-14.
 
 | API ID | Name | System | Method and endpoint | When called | Related |
 | --- | --- | --- | --- | --- | --- |
 | API-01 | Get orders from Etsy | Etsy | GET /v3/application/shops/{shop_id}/receipts | New order via webhook, or polling every 15 minutes | I-1, FR-04 |
 | API-02 | Sync tracking | Etsy | POST /v3/application/shops/{shop_id}/receipts/{receipt_id}/tracking | First Order Line with tracking, Order not yet synced | I-4, FR-14 |
-| API-03 | Send Order Line | Supplier 1, 2, 3 | Per each supplier's API (confirmed in Discovery) | Order Line ready to send, with no open X1 and no unclear submission | I-2, FR-09 |
+| API-03 | Send Order Line | Supplier 1, 2, 3 | Per each supplier's API (confirmed in Discovery) | Order Line ready to send, with no open X1 and no unresolved submission result | I-2, FR-09 |
 | API-04 | Receive supplier updates | Supplier 1, 2, 3 | Webhook or polling per each supplier's API (confirmed in Discovery) | Supplier updates status or tracking via webhook/polling | I-2, I-3, FR-09, FR-10 |
 
 # 11. Non-functional Requirements
@@ -627,7 +627,7 @@ A list of APIs for direction and traceability. Requests/responses, HTTP error co
 | ID | Requirement | Measure / description |
 | --- | --- | --- |
 | NFR-02 | Record integration errors | Log API and sync errors and notify the Developer. Create an exception if the error affects an Order Line. |
-| NFR-03 | Data integrity | No lost or duplicate processing of data when the system is interrupted. Do not resend an order to the supplier if the result of the previous send is unknown. A recovery time of 4 business hours and daily backups need to be confirmed. |
+| NFR-03 | Data integrity | Data is not lost or processed twice when the system is interrupted. Do not resend an order to the supplier if the result of the previous send is unknown. A recovery time of 4 business hours and daily backups need to be confirmed. |
 
 ## 11.3 Security & Accountability
 
@@ -651,7 +651,7 @@ A list of APIs for direction and traceability. Requests/responses, HTTP error co
 
 | ID | Requirement | Measure / description |
 | --- | --- | --- |
-| NFR-07 | Ease of use | CS can open an Order Line and take an exception from the queue in one action. A new user can use the system after at most 1 hour of guidance. |
+| NFR-07 | Ease of use | CS can open an Order Line and take an exception from the queue in one action. A new user can use the system after no more than 1 hour of guidance. |
 
 # Appendix A. Requirements Traceability Matrix (RTM)
 
@@ -659,17 +659,17 @@ A list of APIs for direction and traceability. Requests/responses, HTTP error co
 | --- | --- | --- | --- | --- |
 | BIZ-01 | FR-01 | View and search Order Lines | BR-01 | TC-03 |
 | BIZ-01 | FR-02 | Access control | BR-02, BR-04, BR-08, BR-13 | TC-01, TC-02, TC-09 |
-| BIZ-02 | FR-03 | Manage Product Data and Supplier Mapping | BR-04–BR-06 | TC-01, TC-05 |
-| BIZ-03 | FR-04 | Receive Orders from Etsy | – | TC-03 |
+| BIZ-02 | FR-03 | Manage product data and Supplier Mapping | BR-04–BR-06 | TC-01, TC-05 |
+| BIZ-03 | FR-04 | Receive Etsy orders | – | TC-03 |
 | BIZ-03 | FR-05 | Validate Order Lines | BR-06, BR-07, BR-12, BR-13 | TC-03, TC-04, TC-05, TC-16 |
-| BIZ-02 | FR-06 | Assign suppliers automatically | BR-01, BR-05, BR-06, BR-12 | TC-01, TC-02, TC-03, TC-16 |
-| BIZ-02 | FR-07 | Reassign suppliers manually | BR-02, BR-07, BR-15 | TC-09, TC-10 |
-| BIZ-02 | FR-08 | Move an Order Line to Manual Review | BR-08, BR-12 | TC-10 |
-| BIZ-03 | FR-09 | Send Order Lines to suppliers | BR-07, BR-12, BR-15 | TC-02, TC-06, TC-09, TC-11, TC-16 |
-| BIZ-04 | FR-10 | Receive status and tracking from suppliers | – | TC-06, TC-07, TC-14 |
-| BIZ-04 | FR-11 | Monitor Order Lines and detect delays | BR-09–BR-12, BR-15 | TC-10, TC-12, TC-13, TC-14 |
-| BIZ-04 | FR-12 | Manage the Exception Queue | BR-11, BR-13, BR-15 | TC-02, TC-08, TC-10, TC-11, TC-12, TC-13, TC-14, TC-17 |
-| BIZ-04 | FR-13 | Exception escalation | BR-14 | TC-15 |
+| BIZ-02 | FR-06 | Automatic supplier assignment | BR-01, BR-05, BR-06, BR-12 | TC-01, TC-02, TC-03, TC-16 |
+| BIZ-02 | FR-07 | Supplier reassignment | BR-02, BR-07, BR-15 | TC-09, TC-10 |
+| BIZ-02 | FR-08 | Manual Review | BR-08, BR-12 | TC-10 |
+| BIZ-03 | FR-09 | Send Order Lines to the supplier | BR-07, BR-12, BR-15 | TC-02, TC-06, TC-09, TC-11, TC-16 |
+| BIZ-04 | FR-10 | Receive status and tracking | – | TC-06, TC-07, TC-14 |
+| BIZ-04 | FR-11 | Monitor Stalled and At-risk | BR-09–BR-12, BR-15 | TC-10, TC-12, TC-13, TC-14 |
+| BIZ-04 | FR-12 | Exception Queue | BR-11, BR-13, BR-15 | TC-02, TC-08, TC-10, TC-11, TC-12, TC-13, TC-14, TC-17 |
+| BIZ-04 | FR-13 | Escalation | BR-14 | TC-15 |
 | BIZ-05 | FR-14 | Sync tracking to Etsy | BR-03, BR-12, BR-15 | TC-07, TC-08 |
 
 # Appendix B. Open Issues for Stakeholder Confirmation
@@ -685,7 +685,7 @@ These issues need to be confirmed before the build. The proposed options are sug
 | OI-05 | Unclear whether a supplier can reject an order after accepting it. | The system only logs it and keeps the current status (known limit). Confirm again in Discovery. | Developer | FR-09, FR-10 |
 | OI-06 | The suppliers' API capability is not confirmed. | Assume all 3 suppliers can integrate via API (A-02); confirm the real capability in Discovery. | Developer | Section 9, A-02 |
 | OI-07 | Unclear whether one Order Line can have several tracking numbers. | Keep one tracking number per Order Line. | Team Lead | Section 7 |
-| OI-08 | No recovery and backup targets set. | Confirm RTO, RPO and the backup approach against the implementation cost. | Management, Developer | NFR-03 |
+| OI-08 | Recovery and backup targets are not set. | Confirm RTO, RPO and the backup approach against the implementation cost. | Management, Developer | NFR-03 |
 | OI-09 | How the Developer will take part is not decided. | Consider a part-time or outsourced Developer. | Management | BRD 2.1, BRD 5.1 |
 | OI-10 | Where to store the personalization_required flag is not decided. | Set it at SKU level, managed by PD. | PD, Team Lead | FR-05, BR-06 |
 | OI-11 | How to move SKU data from the website to the workspace is not decided. | Import SKU data before the pilot; PD checks the artwork links and personalization flag. | PD, Management | BRD 1.5, BRD 5.1, A-03 |

@@ -2,7 +2,7 @@
 
 # 1. Data & SQL Analysis
 
-This section is the evidence behind the summary in BRD section 3.4.
+This section gives the evidence behind the summary in BRD section 3.4.
 
 **Data:** there is no central order database yet, so the analysis uses 12 weeks of simulated data: 10,685 orders, 6 shops, 3 suppliers, 15 SKUs. The data was analyzed with 3 basic SQL queries in SQLite. It is used to show the scale of peak season, not to prove what causes delays.
 
@@ -30,9 +30,9 @@ Overdue means more than 10 business days from order to delivery. The other two q
 
 - **Scale:** normal weeks have 380–520 orders. Week 10 is the highest with 2,750 orders, about 7 times a normal week. This is the basis for NFR-06 (about 2,800 orders a week).
 
-- **Overdue is not the same as an exception:** overdue looks back at delivered orders and includes shipping time. X3 looks at Order Lines not yet shipped, against the ship-by date. So the real number of exceptions in peak season is unknown and needs to be measured in the pilot (section 4).
+- **Overdue is not the same as an exception:** overdue is measured after delivery and includes shipping time, while X3 looks at Order Lines that have not shipped yet and compares them with the ship-by date. This means the real number of exceptions in peak season is unknown and needs to be measured in the pilot (section 4).
 
-**Limits:** order counts and cycle times are inputs of the simulation. The 82.3% overdue rate is a setting for the busiest peak scenario, not a measured rate. The data cannot separate internal handling, production and shipping time.
+**Limits:** order counts and cycle times are set as inputs to the simulation. The 82.3% overdue rate is a setting for the busiest peak scenario, not a measured rate. The data cannot separate internal handling, production and shipping time.
 
 # 2. Solution Options & Evaluation
 
@@ -93,7 +93,7 @@ The system can go into the pilot when these conditions are met:
 
 - Any remaining medium (P2) defects have a workaround approved by the Team Lead.
 
-- Management approves before real use.
+- Management gives approval before the system is used for real.
 
 The pilot starts with **1 Etsy shop**, in a normal business period, and only covers non-personalized products. It expands to a second shop only after reviewing the pilot results and the open issues (DEF-02, TC-17).
 
@@ -160,13 +160,13 @@ These measures track operating performance after the workspace goes live.
 
 - The current manual handling time needs to be measured; it is not a confirmed figure.
 
-- Open exceptions are only used to track workload, not on their own to judge success.
+- Open exceptions are only used to track workload, not to judge success on their own.
 
 - The late delivery rate also depends on the suppliers and carriers, not only on the workspace.
 
 ## 4.4 Notes and limits
 
-- **Thresholds:** the alert and Stalled thresholds agreed for the pilot will be reviewed against real data. The Team Lead and Management decide if they need to change.
+- **Thresholds:** the alert and Stalled thresholds agreed for the pilot will be reviewed against real data. The Team Lead and Management decide whether they need to change.
 
 - **Exceptions:** track how many X2/X3 are closed when an X1 is raised, to review how exceptions are handled.
 
