@@ -14,7 +14,6 @@ IT Business Analyst case study: thay quy trình xử lý từng đơn thủ côn
 | **Cách tiếp cận** | Phân tích quy trình As-Is và pain point, phân tích nguyên nhân gốc, phân tích bộ dữ liệu đơn hàng 12 tuần bằng SQL, so sánh 3 phương án giải pháp, thiết kế quy trình To-Be, đặc tả yêu cầu, thiết kế UAT, lập kế hoạch pilot |
 | **Giải pháp đề xuất** | Một workspace tập trung (Lark Base là phương án ứng viên) kết nối với Etsy và supplier qua API: tự động gán supplier theo Product Type, tự động gửi đơn, cập nhật trạng thái và tracking, cùng Exception Queue (X1–X4) để nhân viên chỉ xử lý các Order Line cần can thiệp |
 | **Tài liệu** | BRD · SRS (14 FR, 7 NFR, 15 business rule, 3 use case, RTM) · 16 test case UAT · dữ liệu và nhật ký pilot · phân tích bổ trợ (SQL, phương án, rủi ro, user story, kế hoạch pilot) |
-| **Thời gian** | 07/2026 – 10/2026 |
 | **Trạng thái** | Dừng ở mức phân tích và đặc tả. Hệ thống chưa được xây dựng, các kết nối API chưa được kiểm thử; kết quả UAT và pilot dựa trên các kịch bản mô phỏng. |
 
 ## Đọc nhanh

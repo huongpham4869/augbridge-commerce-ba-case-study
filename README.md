@@ -14,7 +14,6 @@ An IT Business Analyst case study on replacing manual, order-by-order fulfillmen
 | **Approach** | As-Is process and pain points, root cause analysis, SQL analysis of a 12-week order dataset, comparison of 3 solution options, To-Be process, requirements specification, UAT design, pilot plan |
 | **Proposed solution** | A central workspace (Lark Base as the candidate) connected to Etsy and the suppliers via API: automatic supplier assignment from a Product Type → supplier mapping, automatic order submission, status and tracking updates, and an Exception Queue (X1–X4) so the team only handles the Order Lines that need action |
 | **Deliverables** | BRD · SRS (14 FR, 7 NFR, 15 business rules, 3 use cases, RTM) · 16 UAT test cases · pilot dataset and log · supporting analysis (SQL, options, risks, user stories, pilot plan) |
-| **Timeline** | Jul 2026 – Oct 2026 |
 | **Status** | Analysis and specification only. The system has not been built and the API integrations have not been tested. UAT and pilot results come from simulated scenarios. |
 
 ## Start here
