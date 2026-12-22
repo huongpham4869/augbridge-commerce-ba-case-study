@@ -13,7 +13,7 @@ An IT Business Analyst case study on replacing manual, order-by-order fulfillmen
 | **Problem** | 6 Etsy shops, 3 suppliers, about 400 orders a week (up to 2,800 in peak season). Customer Support chooses suppliers, re-enters orders, checks status and copies tracking by hand across several systems, so stalled or at-risk Order Lines are spotted late. |
 | **Approach** | As-Is process and pain points, root cause analysis, SQL analysis of a 12-week order dataset, comparison of 3 solution options, To-Be process, requirements specification, UAT design, pilot plan |
 | **Proposed solution** | A central workspace (Lark Base as the candidate) connected to Etsy and the suppliers via API: automatic supplier assignment from a Product Type → supplier mapping, automatic order submission, status and tracking updates, and an Exception Queue (X1–X4) so the team only handles the Order Lines that need action |
-| **Deliverables** | BRD · SRS (14 FR, 7 NFR, 15 business rules, 3 use cases, RTM) · 16 UAT test cases · pilot dataset and log · supporting analysis (SQL, options, risks, user stories, pilot plan) |
+| **Deliverables** | BRD · SRS (14 FR, 7 NFR, 15 business rules, 3 use cases, RTM) · 16 UAT test cases · supporting analysis (SQL, options, risks, user stories, pilot plan) |
 | **Status** | Analysis and specification only. The system has not been built and the API integrations have not been tested. UAT and pilot results come from simulated scenarios. |
 
 ## Start here
@@ -34,7 +34,6 @@ If you have 10 minutes, read it in this order:
 | 02 | [Software Requirements (SRS)](docs/en/02-srs.md) | Functional and non-functional requirements, business rules, exception logic, use cases, Order Line lifecycle, integration, data model, wireframes, RTM, open issues |
 | 03 | [UAT Test Cases](docs/en/03-uat-test-cases.md) | 16 UAT test cases with test data, steps, expected and simulated actual results, defects and exit checklist |
 | 04 | [Supporting Analysis](docs/en/04-supporting-analysis.md) | SQL analysis, solution options, risks, user stories (with linked UAT test cases), pilot plan and evaluation |
-| 04a | [Pilot Dataset & Execution Log](docs/en/04a-pilot-dataset-and-log.md) | 30 Order Lines across 6 pilot scenarios, with the result of each line |
 | – | [`data/`](data) · [`sql/`](sql) | The 12-week order dataset (SQLite) and the queries used in 04 §1 |
 
 ## 1. Context and problem
@@ -87,7 +86,7 @@ The Exception Queue has 4 exception types, each routed to the responsible role:
 | Item | Count |
 |---|---|
 | Business requirements | 5 (all Must) |
-| Functional requirements | 14, with 44 acceptance criteria |
+| Functional requirements | 14 (12 Must, 2 Should), with 44 acceptance criteria |
 | Non-functional requirements | 7 |
 | Business rules | 15 |
 | Use cases | 3 |
@@ -108,7 +107,7 @@ Example trace from the [RTM](docs/en/02-srs.md#appendix-a-requirements-traceabil
 | **UAT** – 16 test cases, 2 rounds | 14 Pass, 1 Fail, 1 Blocked. DEF-01 (High) fixed and retested; DEF-02 (Medium) still open with a workaround approved by the Team Lead. UAT exit met. |
 | **Pilot** – 30 Order Lines, 1 shop, 1 week | 28 Pass, 2 Fail: one wrong SKU on a listing (how to handle it was decided after the pilot, see OI-04) and one X4 closed without a note (DEF-02). |
 
-Details: [UAT Test Cases](docs/en/03-uat-test-cases.md) · [Supporting Analysis §4.2](docs/en/04-supporting-analysis.md#42-pilot-evaluation) · [Pilot log](docs/en/04a-pilot-dataset-and-log.md).
+Details: [UAT Test Cases](docs/en/03-uat-test-cases.md) · [Supporting Analysis §4.2](docs/en/04-supporting-analysis.md#42-pilot-evaluation).
 
 ## 5. Scope and limitations
 
@@ -126,7 +125,7 @@ Details: [UAT Test Cases](docs/en/03-uat-test-cases.md) · [Supporting Analysis 
 | Scope and business requirements | Set the project scope, objectives and measurable business requirements. |
 | Requirements analysis and specification | Wrote testable functional and non-functional requirements and business rules. |
 | Process and system modeling | Built use cases, the Order Line lifecycle, a decision table and a data model with a data dictionary. |
-| Integration analysis | Specified integration requirements at the business level and listed what the technical team needs to confirm. |
+| Integration analysis | Specified integration requirements at the business level and listed what the Developer needs to confirm. |
 | Traceability and testing | Wrote acceptance criteria, the requirements traceability matrix (RTM) and UAT test cases. |
 | UI and user stories | Drew low-fidelity wireframes and wrote user stories. |
 | Data analysis | Used basic SQL to analyze order volume and the peak-season change. |
@@ -145,7 +144,6 @@ Details: [UAT Test Cases](docs/en/03-uat-test-cases.md) · [Supporting Analysis 
 | Design | Wireframes | Figma |
 | Traceability | RTM | Word |
 | Testing | UAT test cases | Excel |
-| Pilot data | Pilot dataset and execution log | Excel |
 
 ## Repository structure
 
@@ -154,7 +152,7 @@ Details: [UAT Test Cases](docs/en/03-uat-test-cases.md) · [Supporting Analysis 
 ├── README.md            English overview (this page)
 ├── README.vi.md         Vietnamese overview
 ├── docs/
-│   ├── en/              01 BRD · 02 SRS · 03 UAT · 04 Supporting Analysis · 04a Pilot log
+│   ├── en/              01 BRD · 02 SRS · 03 UAT · 04 Supporting Analysis
 │   └── vi/              The same documents in Vietnamese
 ├── assets/
 │   ├── en/  vi/         As-Is, To-Be, system context and wireframes in each language

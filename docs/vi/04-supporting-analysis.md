@@ -55,15 +55,15 @@ Overdue là đơn có thời gian từ lúc đặt đến lúc giao vượt quá
 
 ## 2.3 Đề xuất sơ bộ
 
-> **Lark Base (Phương án B) là lựa chọn ưu tiên để tiếp tục kiểm chứng**, chưa phải giải pháp được chọn chính thức. Management sẽ quyết định sau khi Technical Team đánh giá khả năng đáp ứng kỹ thuật và chi phí.
+> **Lark Base (Phương án B) là lựa chọn ưu tiên để tiếp tục kiểm chứng**, chưa phải giải pháp được chọn chính thức. Management sẽ quyết định sau khi Developer đánh giá khả năng đáp ứng kỹ thuật và chi phí.
 
 ## 2.4 Rủi ro và câu hỏi cần xác nhận
 
 | ID | Rủi ro / Câu hỏi | Vì sao quan trọng? | Người xác nhận |
 | --- | --- | --- | --- |
-| **R-1** | Etsy có hỗ trợ kết nối API cho cả 6 shop không? | Quyền truy cập API quyết định khả năng tự động nhận đơn hàng và đồng bộ mã vận đơn lên Etsy. | Technical Team |
-| **R-2** | Cả 3 Supplier có API không? Nếu không, xử lý thế nào? | Chưa xác nhận khả năng tích hợp của cả 3 Supplier. Supplier không có API sẽ cần xử lý thủ công. | Technical Team, CS |
-| **R-3** | Lark có đáp ứng dung lượng và lượt automation cho khoảng 2.800 đơn/tuần vào mùa cao điểm không? | Gói Lark Pro đang được xem xét giới hạn 20.000 dòng mỗi bảng và 50.000 lượt automation/tháng. Dữ liệu Order Line và lịch sử trạng thái có thể tăng nhanh, dẫn đến nguy cơ vượt giới hạn. | Technical Team, Management |
+| **R-1** | Etsy có hỗ trợ kết nối API cho cả 6 shop không? | Quyền truy cập API quyết định khả năng tự động nhận đơn hàng và đồng bộ mã vận đơn lên Etsy. | Developer |
+| **R-2** | Cả 3 Supplier có API không? Nếu không, xử lý thế nào? | Chưa xác nhận khả năng tích hợp của cả 3 Supplier. Supplier không có API sẽ cần xử lý thủ công. | Developer, CS |
+| **R-3** | Lark có đáp ứng dung lượng và lượt automation cho khoảng 2.800 đơn/tuần vào mùa cao điểm không? | Gói Lark Pro đang được xem xét giới hạn 20.000 dòng mỗi bảng và 50.000 lượt automation/tháng. Dữ liệu Order Line và lịch sử trạng thái có thể tăng nhanh, dẫn đến nguy cơ vượt giới hạn. | Developer, Management |
 
 # 3. User Story
 
@@ -141,7 +141,7 @@ Pilot mô phỏng nhằm kiểm tra quy trình xử lý đơn hàng trong các t
 
 **Giới hạn**
 
-Kết quả dựa trên dữ liệu mô phỏng, chưa phản ánh hiệu quả vận hành thực tế. Chưa đo thời gian xử lý, tỷ lệ giao trễ, workload hoặc kiểm tra tích hợp thực tế với Etsy API và Supplier API. Chi tiết kết quả từng Order Line được lưu trong [Dữ liệu và nhật ký pilot](04a-pilot-dataset-and-log.md).
+Kết quả dựa trên dữ liệu mô phỏng, chưa phản ánh hiệu quả vận hành thực tế. Chưa đo thời gian xử lý, tỷ lệ giao trễ, workload hoặc kiểm tra tích hợp thực tế với Etsy API và Supplier API.
 
 ## 4.3 Chỉ số đo lường cho pilot thật
 

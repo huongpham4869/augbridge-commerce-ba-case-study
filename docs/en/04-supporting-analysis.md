@@ -55,15 +55,15 @@ Overdue means more than 10 business days from order to delivery. The other two q
 
 ## 2.3 Preliminary recommendation
 
-> **Lark Base (Option B) is the preferred option for further validation**, not the officially chosen solution. Management will decide after the Technical Team assesses technical fit and cost.
+> **Lark Base (Option B) is the preferred option for further validation**, not the officially chosen solution. Management will decide after the Developer assesses technical fit and cost.
 
 ## 2.4 Risks and open questions
 
 | ID | Risk / Question | Why it matters | Confirmed by |
 | --- | --- | --- | --- |
-| **R-1** | Can all 6 Etsy shops be connected via API? | API access decides whether orders can be received and tracking numbers synced to Etsy automatically. | Technical Team |
-| **R-2** | Do all 3 suppliers have an API? If not, how is it handled? | The integration capability of the 3 suppliers is not confirmed. A supplier without an API will need manual handling. | Technical Team, CS |
-| **R-3** | Can Lark handle the data volume and automation runs for about 2,800 orders a week in peak season? | The Lark Pro plan under review allows 20,000 rows per table and 50,000 automation runs a month. Order Line and status history data can grow fast and may exceed the limit. | Technical Team, Management |
+| **R-1** | Can all 6 Etsy shops be connected via API? | API access decides whether orders can be received and tracking numbers synced to Etsy automatically. | Developer |
+| **R-2** | Do all 3 suppliers have an API? If not, how is it handled? | The integration capability of the 3 suppliers is not confirmed. A supplier without an API will need manual handling. | Developer, CS |
+| **R-3** | Can Lark handle the data volume and automation runs for about 2,800 orders a week in peak season? | The Lark Pro plan under review allows 20,000 rows per table and 50,000 automation runs a month. Order Line and status history data can grow fast and may exceed the limit. | Developer, Management |
 
 # 3. User Stories
 
@@ -141,7 +141,7 @@ The pilot simulation checks the order handling process in the main scenarios bef
 
 **Limits**
 
-The results are based on simulated data and do not show real operating performance. Handling time, late delivery rate and workload were not measured, and there was no real integration test with the Etsy API and the supplier APIs. Detailed results for each Order Line are in the [Pilot Test Dataset & Execution Log](04a-pilot-dataset-and-log.md).
+The results are based on simulated data and do not show real operating performance. Handling time, late delivery rate and workload were not measured, and there was no real integration test with the Etsy API and the supplier APIs.
 
 ## 4.3 Measures for the real pilot
 
