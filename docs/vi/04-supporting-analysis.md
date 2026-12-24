@@ -6,33 +6,33 @@ Phần này là bằng chứng cho phần tóm tắt ở BRD mục 3.4.
 
 **Dữ liệu:** chưa có cơ sở dữ liệu đơn tập trung, nên phân tích dùng 12 tuần dữ liệu mô phỏng: 10.685 đơn, 6 shop, 3 supplier, 15 SKU. Dữ liệu được phân tích bằng 3 câu SQL cơ bản trên SQLite. Dữ liệu dùng để minh họa quy mô mùa cao điểm, không chứng minh nguyên nhân trễ.
 
-**Câu truy vấn chính:**
+**Ba câu truy vấn** (nằm trong file [analysis_queries.sql](../../sql/analysis_queries.sql)):
+
+1. Số đơn theo tuần.
+2. Số đơn mùa cao điểm so với giai đoạn bình thường.
+3. Số đơn theo shop, dùng JOIN giữa bảng orders và stores.
+
+**Ví dụ câu 3:**
 
 ```sql
-SELECT is_peak_season,
-       COUNT(*) AS orders,
-       ROUND(AVG(cycle_time_days), 1) AS avg_days,
-       ROUND(100.0 * SUM(is_overdue) / COUNT(*), 1) AS overdue_pct
-FROM orders
-GROUP BY is_peak_season;
+SELECT s.store_name,
+       COUNT(*) AS orders_12_weeks,
+       SUM(o.is_peak_season) AS peak_orders
+FROM orders o
+JOIN stores s ON s.store_id = o.store_id
+GROUP BY s.store_name
+ORDER BY orders_12_weeks DESC;
 ```
 
-**Kết quả:**
+**Kết quả và cách sử dụng:**
 
-| Giai đoạn | Tuần | Số đơn | Order-to-delivery trung bình (ngày làm việc) | Tỷ lệ overdue |
-| --- | --- | --- | --- | --- |
-| Bình thường | 1–7, 12 | 3.535 | 8,6 | 6,3% |
-| Cao điểm | 8–11 | 7.150 | 13,5 | 82,3% |
+| Câu truy vấn | Kết quả | Dùng để quyết định |
+| --- | --- | --- |
+| **1. Theo tuần** | Tuần bình thường có 380–520 đơn. Tuần 10 cao nhất với 2.750 đơn, gấp khoảng 6 lần mức trung bình của tuần bình thường. | Đặt NFR-06 ở mức khoảng 2.800 đơn/tuần, làm tròn lên từ tuần cao nhất. |
+| **2. Cao điểm và bình thường** | 4 tuần cao điểm (tuần 8–11) có 7.150 đơn, chiếm 67% tổng số đơn. Trung bình 1.788 đơn/tuần, so với 442 đơn/tuần trong 8 tuần bình thường. | Chạy pilot trong giai đoạn bình thường và Load Testing trước go-live (mục 4.1 và 4.4). |
+| **3. Theo shop** | Mỗi shop có 1.711–1.851 đơn trong 12 tuần, trung bình 70–79 đơn/tuần trong giai đoạn bình thường. | Ước tính pilot 1 shop có trung bình khoảng 70–80 đơn/tuần, thấp hơn khi chỉ tính sản phẩm không cá nhân hóa. Là đầu vào để đánh giá Lark Base ở mục 2.4. |
 
-Overdue là đơn có thời gian từ lúc đặt đến lúc giao vượt quá 10 ngày làm việc. Hai câu truy vấn còn lại (số đơn và tỷ lệ overdue theo tuần) nằm trong file [analysis_queries.sql](../../sql/analysis_queries.sql).
-
-**Kết luận:**
-
-- **Quy mô:** tuần bình thường có 380–520 đơn. Tuần 10 cao nhất với 2.750 đơn, khoảng 7 lần tuần bình thường. Đây là cơ sở của NFR-06 (khoảng 2.800 đơn/tuần).
-
-- **Overdue khác exception:** overdue nhìn lại đơn đã giao, gồm cả thời gian vận chuyển. X3 đánh giá Order Line chưa giao so với ship-by date. Vì vậy số exception thực tế vào mùa cao điểm chưa biết và cần đo trong pilot (mục 4).
-
-**Giới hạn:** số đơn và cycle time là đầu vào của mô phỏng. Mức overdue 82,3% là thiết lập cho kịch bản cao điểm căng nhất, không phải tỷ lệ đo được. Dữ liệu không tách được thời gian xử lý nội bộ, sản xuất và vận chuyển.
+**Giới hạn:** số đơn là đầu vào của mô phỏng, nên kết quả chỉ dùng để ước tính quy mô, không phải số liệu vận hành thực tế. Tỷ lệ overdue trong bộ dữ liệu cũng do kịch bản mô phỏng đặt sẵn, nên không được dùng làm bằng chứng. Số exception thực tế vào mùa cao điểm chưa biết và cần đo trong pilot (mục 4).
 
 # 2. Phương án giải pháp và đánh giá
 
@@ -55,7 +55,7 @@ Overdue là đơn có thời gian từ lúc đặt đến lúc giao vượt quá
 
 ## 2.3 Đề xuất sơ bộ
 
-> **Lark Base (Phương án B) là lựa chọn ưu tiên để tiếp tục kiểm chứng**, chưa phải giải pháp được chọn chính thức. Management sẽ quyết định sau khi Developer đánh giá khả năng đáp ứng kỹ thuật và chi phí.
+> **Lark Base (Phương án B) là lựa chọn ưu tiên để tiếp tục kiểm chứng**, chưa phải giải pháp được chọn chính thức. Management sẽ quyết định sau khi Developer đánh giá khả năng đáp ứng kỹ thuật và chi phí. Theo ước tính ở mục 2.4, Lark Base có thể phù hợp với pilot 1 shop, nhưng chưa chứng minh được khả năng đáp ứng cả 6 shop vào mùa cao điểm.
 
 ## 2.4 Rủi ro và câu hỏi cần xác nhận
 
@@ -63,7 +63,26 @@ Overdue là đơn có thời gian từ lúc đặt đến lúc giao vượt quá
 | --- | --- | --- | --- |
 | **R-1** | Etsy có hỗ trợ kết nối API cho cả 6 shop không? | Quyền truy cập API quyết định khả năng tự động nhận đơn hàng và đồng bộ mã vận đơn lên Etsy. | Developer |
 | **R-2** | Cả 3 Supplier có API không? Nếu không, xử lý thế nào? | Chưa xác nhận khả năng tích hợp của cả 3 Supplier. Supplier không có API sẽ cần xử lý thủ công. | Developer, CS |
-| **R-3** | Lark có đáp ứng dung lượng và lượt automation cho khoảng 2.800 đơn/tuần vào mùa cao điểm không? | Gói Lark Pro đang được xem xét giới hạn 20.000 dòng mỗi bảng và 50.000 lượt automation/tháng. Dữ liệu Order Line và lịch sử trạng thái có thể tăng nhanh, dẫn đến nguy cơ vượt giới hạn. | Developer, Management |
+| **R-3** | Lark có đáp ứng dung lượng và lượt automation cho khoảng 2.800 đơn/tuần vào mùa cao điểm không? | Gói Lark Pro đang được xem xét giới hạn 20.000 dòng mỗi bảng và 50.000 lượt automation/tháng. Khi chạy cả 6 shop, bảng Status History có thể vượt giới hạn dòng và số lượt automation chạm giới hạn tháng (xem ước tính bên dưới). | Developer, Management |
+
+**Ước tính khả năng đáp ứng của Lark Base**
+
+Bảng dưới dùng số đơn ở mục 1 để trả lời sơ bộ cho R-3. Đây là số ước tính từ dữ liệu mô phỏng, không phải kết quả vận hành thực tế.
+
+| Hạng mục | Giới hạn gói Lark Pro | Pilot 1 shop | Cả 6 shop |
+| --- | --- | --- | --- |
+| Số dòng Status History sau 12 tuần | 20.000 dòng mỗi bảng | Khoảng 7.400 (37%) | Khoảng 42.700 (214%), vượt giới hạn từ tuần 9 |
+| Số lượt automation trong 4 tuần cao điểm | 50.000 lượt/tháng | Khoảng 9.200 (18%) | Khoảng 50.700 (101%) |
+
+**Giả định:**
+
+- Mỗi Order có 1 Order Line, là mức thấp nhất. Pilot tính theo shop có nhiều đơn nhất: 1.851 đơn trong 12 tuần, trong đó 1.221 đơn ở 4 tuần cao điểm.
+- Mỗi Order Line đổi trạng thái 4 lần từ New đến Shipped, mỗi lần ghi 1 dòng. Chưa tính trạng thái Delivered và lịch sử exception.
+- Mỗi Order cần 7 lượt automation: nhận đơn, kiểm tra và gán supplier, gửi supplier, 3 lần cập nhật trạng thái, đồng bộ tracking. Cộng thêm 1 lượt kiểm tra X2/X3 mỗi giờ. Chưa tính xử lý exception, escalation và gửi lại khi lỗi.
+- 4 tuần cao điểm được tính như một tháng.
+- Giới hạn gói lấy từ [trang giá của Lark](https://www.larksuite.com/en_us/plans), cần kiểm tra lại trước khi quyết định.
+
+**Kết luận:** Lark Base có thể phù hợp với pilot 1 shop. Với cả 6 shop vào mùa cao điểm, khả năng đáp ứng chưa được chứng minh. Trước khi mở rộng, Developer cần xác nhận số lượt automation thực tế và cách lưu trữ lịch sử cũ.
 
 # 3. User Story
 

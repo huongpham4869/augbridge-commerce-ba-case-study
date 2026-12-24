@@ -66,7 +66,7 @@ This section lists the abbreviations and terms used in the SRS.
 
 The project proposes a system that centralizes and automates order handling from Etsy to the suppliers. The system has three main parts:
 
-- **Workspace (Lark Base – Proposed):** central management of Orders, Order Lines, SKUs, Product Types, Supplier Mapping and Exceptions. Product Development manages product data; Customer Support tracks and handles orders; the Team Lead oversees operations.
+- **Workspace:** central management of Orders, Order Lines, SKUs, Product Types, Supplier Mapping and Exceptions. Product Development manages product data; Customer Support tracks and handles orders; the Team Lead oversees operations.
 
 - **Integration Component (Proposed):** exchanges data between the workspace, Etsy and the 3 suppliers: receiving orders, sending order details, and receiving status and tracking. The Developer configures and manages the integration.
 
@@ -105,7 +105,7 @@ This section defines workspace access by role.
 
 ## 2.4 Operating Environment
 
-The system is expected to run on a cloud-based workspace platform (Lark Base – Proposed) and be used through a desktop web browser. It connects with Etsy (6 shops) and 3 suppliers via API, with an expected volume of up to 2,800 orders a week in peak season.
+The system is expected to run on a cloud-based workspace platform (not chosen yet, OI-13) and be used through a desktop web browser. It connects with Etsy (6 shops) and 3 suppliers via API, with an expected volume of up to 2,800 orders a week in peak season.
 
 ## 2.5 Design and Implementation Constraints
 
@@ -530,7 +530,7 @@ This section describes how AugBridge interacts with users and related systems.
 | --- | --- | --- |
 | EIR-08 | Etsy Open API v3 (6 shops) | Receive Orders, Order Lines, customer details, SKU, quantity, Personalization and ship-by date; send the Order's tracking information. |
 | EIR-09 | Supplier 1, 2, 3 APIs | Send Order Line, SKU, quantity, Personalization, Standard Artwork or Personalized Artwork link and shipping details; receive the submission result, status and tracking. |
-| EIR-10 | Workspace Platform (Lark Base – Proposed) | Store and manage Orders, Order Lines, Product Data, Supplier Mapping, Exceptions and Status History; support access control and data views. |
+| EIR-10 | Workspace Platform | Store and manage Orders, Order Lines, Product Data, Supplier Mapping, Exceptions and Status History; support access control and data views. |
 
 **General requirements:**
 
@@ -645,7 +645,7 @@ This section lists the APIs at a high level for traceability. Requests/responses
 
 | ID | Requirement | Measure / description |
 | --- | --- | --- |
-| NFR-06 | Handle peak-season volume | Handle about 2,800 Orders a week and the matching Order Lines without affecting sync time or data integrity. Before go-live, the Developer confirms the limits of Lark, Etsy and the suppliers. Run a test with simulated data at this scale to check that no orders are lost or duplicated. |
+| NFR-06 | Handle peak-season volume | Handle about 2,800 Orders a week and the matching Order Lines without affecting sync time or data integrity. Before go-live, the Developer confirms the limits of the workspace platform, Etsy and the suppliers. Run a test with simulated data at this scale to check that no orders are lost or duplicated. |
 
 ## 11.6 Interaction Capability
 
@@ -690,7 +690,7 @@ These issues need to be confirmed before the build. The proposed options are sug
 | OI-10 | Where to store the personalization_required flag is not decided. | Set it at SKU level, managed by PD. | PD, Team Lead | FR-05, BR-06 |
 | OI-11 | How to move SKU data from the website to the workspace is not decided. | Import SKU data before the pilot; PD checks the artwork links and personalization flag. | PD, Management | BRD 1.5, BRD 5.1, A-03 |
 | OI-12 | Unclear how to handle X2/X3 when a new X1 appears on the same Order Line. | Close X2/X3 and keep the handling history. | Team Lead | BR-12 |
-| OI-13 | No platform chosen yet. | Use a prototype to assess Lark Base before deciding. | Management, Developer | BRD 5.1, NFR-06, A-07 |
+| OI-13 | No platform chosen yet. | Assess the options in document 04, section 2 before deciding. | Management, Developer | BRD 5.1, NFR-06, A-07 |
 | OI-14 | Not confirmed where Personalized Artwork is stored, how to tell which Order Lines need it, or whether suppliers can receive the file via API. | The scope is confirmed (BRD, In Scope). Proposed: decide by the SKU's personalization_required; confirm file storage and how to send the file via API in Discovery. The pilot does not include personalized products until OI-14 is decided (04 Supporting Analysis, section 4.1). | PD, Team Lead, Management | FR-05, BR-06, API-03, A-04 |
 | OI-15 | Not confirmed whether supplier APIs support checking for or blocking duplicate orders. | The system does not resend when the result is unknown; CS verifies with the supplier before resending. | Developer, Team Lead | FR-09, BR-07, I-2 |
 | OI-16 | The trigger for closing X2/X3 when an Order Line moves to Shipped is not confirmed, because the hourly check does not scan Shipped Order Lines. | The Developer confirms the trigger. The business result stays the same: open X2/X3 are closed when the Order Line moves to Shipped. | Developer | FR-10, FR-11, BR-15 |

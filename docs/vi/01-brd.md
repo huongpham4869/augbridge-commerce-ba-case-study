@@ -174,7 +174,7 @@ Giả thuyết cần kiểm chứng: Việc thiếu kết nối giữa các hệ
 
 ## 3.4 Tóm tắt dữ liệu hỗ trợ
 
-Phân tích dữ liệu mô phỏng trong 12 tuần với 10.685 đơn hàng cho thấy khối lượng đơn trong tuần bình thường dao động từ 380–520 đơn, trong khi tuần cao điểm nhất đạt 2.750 đơn, gấp khoảng 7 lần.
+Phân tích dữ liệu mô phỏng trong 12 tuần với 10.685 đơn hàng cho thấy khối lượng đơn trong tuần bình thường dao động từ 380–520 đơn, trong khi tuần cao điểm nhất đạt 2.750 đơn, gấp khoảng 6 lần mức trung bình của tuần bình thường.
 
 Dữ liệu này cho thấy rằng có sự gia tăng khối lượng đơn trong mùa cao điểm, nhưng không đủ để xác định nguyên nhân gây trễ hoặc số lượng exception thực tế. Các chỉ số này sẽ được theo dõi trong giai đoạn pilot. Kết quả phân tích SQL và giới hạn dữ liệu xem trong tài liệu [04 – Phân tích bổ trợ](04-supporting-analysis.md).
 
@@ -210,7 +210,7 @@ Giải pháp đề xuất sử dụng một workspace tập trung để quản l
 
 Một thành phần tích hợp (Integration Component – Proposed) sẽ hỗ trợ trao đổi dữ liệu giữa workspace với Etsy và 3 supplier thông qua API, bao gồm tiếp nhận đơn hàng, gửi thông tin đơn hàng, cập nhật trạng thái xử lý và tracking. Supplier tiếp tục sử dụng hệ thống riêng để xử lý đơn hàng, trong khi khách hàng vẫn đặt hàng và liên hệ với shop thông qua Etsy.
 
-Lark Base (Proposed) là một trong những phương án đang được xem xét cho workspace nhờ khả năng quản lý dữ liệu bằng các bảng liên kết và hỗ trợ automation. Đây chưa phải lựa chọn cuối cùng. Developer cần đánh giá tính khả thi về kỹ thuật, trong khi Management chịu trách nhiệm phê duyệt phương án triển khai (OI-13). So sánh ba phương án xem trong tài liệu [04 – Phân tích bổ trợ](04-supporting-analysis.md).
+Nền tảng low-code là một trong những phương án đang được xem xét cho workspace nhờ khả năng quản lý dữ liệu bằng các bảng liên kết và hỗ trợ automation. Đây chưa phải lựa chọn cuối cùng. Developer cần đánh giá tính khả thi về kỹ thuật, trong khi Management chịu trách nhiệm phê duyệt phương án triển khai (OI-13). So sánh ba phương án xem trong tài liệu [04 – Phân tích bổ trợ](04-supporting-analysis.md).
 
 ## 5.2 Quy trình đề xuất (To-Be)
 

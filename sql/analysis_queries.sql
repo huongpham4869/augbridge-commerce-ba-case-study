@@ -3,21 +3,9 @@
 -- VI: docs/vi/04-supporting-analysis.md) and summarized in BRD section 3.4.
 -- Data: 12-week simulated dataset, 10,685 orders, 6 shops, 3 suppliers, 15 SKUs.
 -- The result under each query is the actual output on data/augbridge_simulated.db.
--- Overdue = more than 10 business days from order to delivery.
 
--- Q1. Peak vs normal weeks (main query in 04, section 1)
-SELECT is_peak_season,
-       COUNT(*) AS orders,
-       ROUND(AVG(cycle_time_days), 1) AS avg_days,
-       ROUND(100.0 * SUM(is_overdue) / COUNT(*), 1) AS overdue_pct
-FROM orders
-GROUP BY is_peak_season;
--- Result:
---   is_peak_season | orders | avg_days | overdue_pct
---                0 |  3,535 |      8.6 |         6.3
---                1 |  7,150 |     13.5 |        82.3
-
--- Q2. Orders per week
+-- Q1. Orders per week
+-- Used for: NFR-06 (about 2,800 orders a week)
 SELECT week_number,
        COUNT(*) AS orders
 FROM orders
@@ -37,29 +25,39 @@ ORDER BY week_number;
 --            10 |  2,750
 --            11 |  1,600
 --            12 |    520
--- Normal weeks: 380-520 orders. Week 10 is the highest (2,750), about 7x a normal week.
+-- Normal weeks: 380-520 orders. Week 10 is the highest (2,750), about 6x the average normal week.
 
--- Q3. Overdue rate per week
-SELECT week_number,
+-- Q2. Peak weeks vs normal weeks
+-- Used for: running the pilot in a normal period, load testing before go-live
+SELECT is_peak_season,
+       COUNT(DISTINCT week_number) AS weeks,
        COUNT(*) AS orders,
-       SUM(is_overdue) AS overdue_orders,
-       ROUND(100.0 * SUM(is_overdue) / COUNT(*), 1) AS overdue_pct
+       ROUND(1.0 * COUNT(*) / COUNT(DISTINCT week_number)) AS avg_orders_per_week
 FROM orders
-GROUP BY week_number
-ORDER BY week_number;
+GROUP BY is_peak_season;
 -- Result:
---   week_number | orders | overdue_orders | overdue_pct
---             1 |    380 |             23 |         6.1
---             2 |    410 |             25 |         6.1
---             3 |    395 |             28 |         7.1
---             4 |    420 |             22 |         5.2
---             5 |    430 |             28 |         6.5
---             6 |    460 |             30 |         6.5
---             7 |    520 |             36 |         6.9
---             8 |    900 |            729 |        81.0
---             9 |  1,900 |          1,590 |        83.7
---            10 |  2,750 |          2,246 |        81.7
---            11 |  1,600 |          1,318 |        82.4
---            12 |    520 |             32 |         6.2
--- The overdue rate is a setting of the simulation for the peak scenario, not a measured rate.
--- The data cannot separate internal handling, production and shipping time.
+--   is_peak_season | weeks | orders | avg_orders_per_week
+--                0 |     8 |  3,535 |                 442
+--                1 |     4 |  7,150 |               1,788
+-- Peak weeks have 67% of all orders.
+
+-- Q3. Orders per shop
+-- Used for: size of the 1-shop pilot, Lark Base capacity estimate (04, section 2.4)
+SELECT s.store_name,
+       COUNT(*) AS orders_12_weeks,
+       SUM(o.is_peak_season) AS peak_orders
+FROM orders o
+JOIN stores s ON s.store_id = o.store_id
+GROUP BY s.store_name
+ORDER BY orders_12_weeks DESC;
+-- Result:
+--   store_name | orders_12_weeks | peak_orders
+--   Shop E     |           1,851 |       1,221
+--   Shop A     |           1,842 |       1,254
+--   Shop F     |           1,801 |       1,212
+--   Shop D     |           1,741 |       1,133
+--   Shop B     |           1,739 |       1,182
+--   Shop C     |           1,711 |       1,148
+-- Normal weeks: 70-79 orders a week per shop on average ((orders_12_weeks - peak_orders) / 8 weeks).
+
+-- The overdue columns in the dataset are set by the simulation, so they are not used in this analysis.

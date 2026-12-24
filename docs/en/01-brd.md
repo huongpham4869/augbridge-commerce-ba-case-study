@@ -174,7 +174,7 @@ Hypothesis to validate: the lack of connected systems may be the main reason for
 
 ## 3.4 Supporting Data Summary
 
-An analysis of 12 weeks of simulated data with 10,685 orders shows that volume in normal weeks ranges from 380 to 520 orders, while the busiest peak week reaches 2,750 orders, about 7 times higher.
+An analysis of 12 weeks of simulated data with 10,685 orders shows that volume in normal weeks ranges from 380 to 520 orders, while the busiest peak week reaches 2,750 orders, about 6 times the average normal week.
 
 The data shows that volume rises in peak season, but it is not enough to identify the causes of delays or the real number of exceptions. These indicators will be tracked during the pilot. The SQL results and data limits are in [04 – Supporting Analysis](04-supporting-analysis.md).
 
@@ -210,7 +210,7 @@ The proposed solution uses a central workspace to manage Orders, Order Lines, SK
 
 An Integration Component (Proposed) will exchange data between the workspace, Etsy and the 3 suppliers via API: receiving orders, sending order details, and updating status and tracking. Suppliers keep using their own systems to process orders, and customers still order and contact the shop through Etsy.
 
-Lark Base (Proposed) is one of the options being considered for the workspace, because it manages data in linked tables and supports automation. It is not the final choice. The Developer needs to assess technical feasibility, and Management approves the implementation option (OI-13). The comparison of the three options is in [04 – Supporting Analysis](04-supporting-analysis.md).
+A low-code platform is one of the options being considered for the workspace, because it manages data in linked tables and supports automation. It is not the final choice. The Developer needs to assess technical feasibility, and Management approves the implementation option (OI-13). The comparison of the three options is in [04 – Supporting Analysis](04-supporting-analysis.md).
 
 ## 5.2 To-Be Business Process
 

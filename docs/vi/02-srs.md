@@ -66,7 +66,7 @@ Mục này bổ sung từ viết tắt và thuật ngữ dùng trong SRS.
 
 Dự án đề xuất xây dựng một hệ thống quản lý tập trung và tự động hóa quy trình xử lý đơn hàng từ Etsy đến supplier. Hệ thống dự kiến gồm ba thành phần chính:
 
-- **Workspace (Lark Base – Proposed):** Quản lý tập trung Order, Order Line, SKU, Product Type, Supplier Mapping và Exception. Product Development quản lý dữ liệu sản phẩm; Customer Support theo dõi và xử lý đơn hàng; Team Lead giám sát hoạt động vận hành.
+- **Workspace:** Quản lý tập trung Order, Order Line, SKU, Product Type, Supplier Mapping và Exception. Product Development quản lý dữ liệu sản phẩm; Customer Support theo dõi và xử lý đơn hàng; Team Lead giám sát hoạt động vận hành.
 
 - **Integration Component (Proposed):** Đảm nhiệm trao đổi dữ liệu giữa workspace, Etsy và 3 supplier, bao gồm tiếp nhận đơn hàng, gửi thông tin đơn hàng, nhận trạng thái xử lý và tracking. Developer phụ trách cấu hình và quản lý thành phần tích hợp.
 
@@ -105,7 +105,7 @@ Mục này xác định quyền truy cập workspace theo từng vai trò.
 
 ## 2.4 Môi trường vận hành
 
-Hệ thống dự kiến vận hành trên nền tảng workspace cloud-based (Lark Base – Proposed), truy cập qua trình duyệt web trên desktop và kết nối với Etsy (6 shop) cùng 3 supplier thông qua API, với khối lượng dự kiến lên đến 2.800 đơn/tuần trong mùa cao điểm.
+Hệ thống dự kiến vận hành trên nền tảng workspace cloud-based (chưa chọn nền tảng cụ thể, OI-13), truy cập qua trình duyệt web trên desktop và kết nối với Etsy (6 shop) cùng 3 supplier thông qua API, với khối lượng dự kiến lên đến 2.800 đơn/tuần trong mùa cao điểm.
 
 ## 2.5 Ràng buộc thiết kế và triển khai
 
@@ -528,7 +528,7 @@ Mục này mô tả cách AugBridge tương tác với người dùng và các h
 | --- | --- | --- |
 | EIR-08 | Etsy Open API v3 (6 shops) | Nhận Order, Order Line, thông tin khách hàng, SKU, số lượng, Personalization và ship-by date; gửi tracking information của Order. |
 | EIR-09 | Supplier 1,2, 3 APIs | Gửi Order Line, SKU, số lượng, Personalization, link Standard Artwork hoặc Personalized Artwork và thông tin giao hàng; nhận kết quả gửi đơn, trạng thái và tracking. |
-| EIR-10 | Workspace Platform (Lark Base – Proposed) | Lưu trữ và quản lý Order, Order Line, Product Data, Supplier Mapping, Exception và Status History; hỗ trợ phân quyền và hiển thị dữ liệu. |
+| EIR-10 | Workspace Platform | Lưu trữ và quản lý Order, Order Line, Product Data, Supplier Mapping, Exception và Status History; hỗ trợ phân quyền và hiển thị dữ liệu. |
 
 **Yêu cầu chung:**
 
@@ -643,7 +643,7 @@ Danh sách API dùng để định hướng và truy vết. Request/response, m�
 
 | ID | Yêu cầu | Tiêu chí đo / mô tả |
 | --- | --- | --- |
-| NFR-06 | Đáp ứng khối lượng mùa cao điểm | Xử lý khoảng 2.800 Order/tuần và số Order Line tương ứng, không làm ảnh hưởng đến thời gian đồng bộ và tính toàn vẹn dữ liệu. Trước khi triển khai, Developer xác nhận giới hạn của Lark, Etsy và supplier. Chạy thử với dữ liệu mô phỏng ở quy mô này để kiểm tra không mất hoặc trùng đơn. |
+| NFR-06 | Đáp ứng khối lượng mùa cao điểm | Xử lý khoảng 2.800 Order/tuần và số Order Line tương ứng, không làm ảnh hưởng đến thời gian đồng bộ và tính toàn vẹn dữ liệu. Trước khi triển khai, Developer xác nhận giới hạn của nền tảng Workspace, Etsy và supplier. Chạy thử với dữ liệu mô phỏng ở quy mô này để kiểm tra không mất hoặc trùng đơn. |
 
 ## 11.6 Khả năng tương tác
 
@@ -687,7 +687,7 @@ Các vấn đề dưới đây cần được xác nhận trước khi build. Ph
 | OI-10 | Chưa xác định nơi lưu cờ personalization_required. | Đặt ở cấp SKU và do PD quản lý. | PD, Team Lead | FR-05, BR-06 |
 | OI-11 | Chưa xác định cách chuyển dữ liệu SKU từ website sang Workspace. | Nhập dữ liệu SKU trước pilot; PD kiểm tra artwork link và personalization flag. | PD, Management | BRD 1.5, BRD 5.1, A-03 |
 | OI-12 | Chưa rõ cách xử lý X2/X3 khi có X1 mới trên cùng Order Line. | Đóng X2/X3 và giữ lịch sử xử lý. | Team Lead | BR-12 |
-| OI-13 | Chưa chọn nền tảng chính thức. | Dùng prototype để đánh giá Lark Base trước khi quyết định. | Management, Developer | BRD 5.1, NFR-06, A-07 |
+| OI-13 | Chưa chọn nền tảng chính thức. | Đánh giá các phương án ở tài liệu 04 mục 2 trước khi quyết định. | Management, Developer | BRD 5.1, NFR-06, A-07 |
 | OI-14 | Chưa xác nhận nơi lưu Personalized Artwork, cách xác định Order Line cần file này và khả năng Supplier nhận file qua API. | Phạm vi đã được xác nhận (BRD, In Scope). Đề xuất xác định theo personalization_required của SKU; xác nhận nơi lưu file và cách gửi file qua API trong Discovery. Pilot chưa bao gồm sản phẩm cá nhân hóa cho đến khi OI-14 được chốt (04 Phân tích bổ trợ, mục 4.1). | PD, Team Lead, Management | FR-05, BR-06, API-03, A-04 |
 | OI-15 | Chưa xác nhận Supplier API có hỗ trợ kiểm tra hoặc chống gửi đơn trùng. | Hệ thống không tự gửi lại khi chưa rõ kết quả; CS xác minh với Supplier trước khi gửi lại. | Developer, Team Lead | FR-09, BR-07, I-2 |
 | OI-16 | Chưa xác nhận cơ chế kích hoạt việc đóng X2/X3 khi Order Line chuyển sang Shipped, vì kiểm tra hằng giờ không quét Order Line đã Shipped. | Developer xác nhận cơ chế kích hoạt. Kết quả nghiệp vụ không đổi: X2/X3 đang mở được đóng khi Order Line chuyển sang Shipped. | Developer | FR-10, FR-11, BR-15 |

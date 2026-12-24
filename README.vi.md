@@ -12,7 +12,7 @@ IT Business Analyst case study: thay quy trình xử lý từng đơn thủ côn
 |---|---|
 | **Vấn đề** | 6 shop Etsy, 3 supplier, khoảng 400 đơn/tuần (tối đa 2.800 đơn/tuần vào mùa cao điểm). CS phải chọn supplier, nhập lại đơn, kiểm tra trạng thái và sao chép tracking thủ công trên nhiều hệ thống, nên các Order Line bị đình trệ hoặc có nguy cơ trễ hạn bị phát hiện muộn. |
 | **Cách tiếp cận** | Phân tích quy trình As-Is và pain point, phân tích nguyên nhân gốc, phân tích bộ dữ liệu đơn hàng 12 tuần bằng SQL, so sánh 3 phương án giải pháp, thiết kế quy trình To-Be, đặc tả yêu cầu, thiết kế UAT, lập kế hoạch pilot |
-| **Giải pháp đề xuất** | Một workspace tập trung (Lark Base là phương án ứng viên) kết nối với Etsy và supplier qua API: tự động gán supplier theo Product Type, tự động gửi đơn, cập nhật trạng thái và tracking, cùng Exception Queue (X1–X4) để nhân viên chỉ xử lý các Order Line cần can thiệp |
+| **Giải pháp đề xuất** | Một workspace tập trung trên nền tảng low-code (chưa chọn nền tảng cụ thể) kết nối với Etsy và supplier qua API: tự động gán supplier theo Product Type, tự động gửi đơn, cập nhật trạng thái và tracking, cùng Exception Queue (X1–X4) để nhân viên chỉ xử lý các Order Line cần can thiệp |
 | **Tài liệu** | BRD · SRS (14 FR, 7 NFR, 15 business rule, 3 use case, RTM) · 16 test case UAT · phân tích bổ trợ (SQL, phương án, rủi ro, user story, kế hoạch pilot) |
 | **Trạng thái** | Dừng ở mức phân tích và đặc tả. Hệ thống chưa được xây dựng, các kết nối API chưa được kiểm thử; kết quả UAT và pilot dựa trên các kịch bản mô phỏng. |
 
@@ -53,7 +53,7 @@ Nguyên nhân gốc ([BRD mục 3.3](docs/vi/01-brd.md#33-phân-tích-nguyên-nh
 
 | Thành phần | Nội dung |
 |---|---|
-| **Không gian quản lý đơn hàng tập trung** | Một không gian làm việc chung cho đội CS, Phát triển sản phẩm (PD) và Trưởng nhóm (Team Lead) để theo dõi và quản lý đơn hàng. Lark Base được xem xét như một phương án ban đầu, chưa phải nền tảng đã được lựa chọn chính thức. |
+| **Không gian quản lý đơn hàng tập trung** | Một không gian làm việc chung cho đội CS, Phát triển sản phẩm (PD) và Trưởng nhóm (Team Lead) để theo dõi và quản lý đơn hàng. Nền tảng low-code được xem xét như một phương án ban đầu, chưa phải lựa chọn chính thức. |
 | **Kết nối với Etsy và nhà cung cấp** | Kết nối Etsy với 3 nhà cung cấp để tiếp nhận đơn hàng, gửi yêu cầu sản xuất, nhận thông tin trạng thái và mã vận đơn. Hệ thống đồng bộ mã vận đơn đầu tiên của mỗi đơn hàng lên Etsy. |
 | **Tự động lựa chọn nhà cung cấp** | Hệ thống tự động gán nhà cung cấp cho từng dòng sản phẩm dựa trên loại sản phẩm (Product Type). Khi nhà cung cấp từ chối xử lý, đội CS có thể lựa chọn nhà cung cấp khác. |
 | **Theo dõi và xử lý ngoại lệ** | Các dòng sản phẩm gặp vấn đề được đưa vào danh sách ngoại lệ (Exception Queue), thay vì yêu cầu nhân viên kiểm tra thủ công toàn bộ đơn hàng. |
@@ -78,7 +78,7 @@ Dự án xác định 4 nhóm ngoại lệ, mỗi ngoại lệ được chuyển
 | Xử lý theo ngoại lệ | CS chỉ can thiệp khi Order Line xuất hiện trong Exception Queue, thay vì kiểm tra thủ công toàn bộ đơn hàng ([BRD mục 5.2](docs/vi/01-brd.md#52-quy-trình-đề-xuất-to-be)) | Kiểm tra thủ công từng đơn |
 | Gán supplier cho từng Order Line theo mapping của Product Type; chỉ CS được gán lại khi supplier từ chối | Bỏ bước chọn supplier thủ công (PP-02); bản thân mapping không thay đổi (BR-02, BR-05) | Tự động chuyển Order Line sang supplier khác (ngoài phạm vi) |
 | Chỉ đồng bộ tracking đầu tiên của Order lên Etsy | Chính sách của shop (BR-03); các tracking sau chỉ lưu trên workspace | Đồng bộ mọi tracking |
-| Lark Base là ứng viên, chưa phải lựa chọn cuối cùng | Có sẵn bảng liên kết, view và automation cơ bản không cần code, nhưng giới hạn gói và phần tích hợp vẫn cần kiểm tra (OI-13, R-3) | Cải tiến công cụ hiện có; custom web app ([04 mục 2](docs/vi/04-supporting-analysis.md#2-phương-án-giải-pháp-và-đánh-giá)) |
+| Chưa chọn nền tảng; Lark Base là một phương án đang được đánh giá | Theo số đơn từ phân tích SQL, Lark Base có thể phù hợp với pilot 1 shop nhưng chưa chứng minh được cho cả 6 shop vào mùa cao điểm (OI-13, R-3) | Cải tiến công cụ hiện có; custom web app ([04 mục 2](docs/vi/04-supporting-analysis.md#2-phương-án-giải-pháp-và-đánh-giá)) |
 | Chưa đặt target trước pilot | Chưa có baseline; target được xác định sau pilot ([BRD mục 1.4](docs/vi/01-brd.md#14-mục-tiêu-kinh-doanh-và-cách-đo-lường)) | Đặt target dựa trên ước tính |
 
 ## 3. Yêu cầu và truy vết
@@ -128,7 +128,7 @@ Chi tiết: [Test case UAT](docs/vi/03-uat-test-cases.md) · [Phân tích bổ t
 | Phân tích tích hợp hệ thống | Đặc tả yêu cầu kết nối ở mức nghiệp vụ và xác định những nội dung cần Developer xác nhận. |
 | Quản lý truy vết và kiểm thử yêu cầu | Xây dựng tiêu chí nghiệm thu (Acceptance Criteria), ma trận truy vết yêu cầu (RTM) và các trường hợp kiểm thử UAT. |
 | Thiết kế giao diện và User Story | Xây dựng bản phác thảo giao diện mức cơ bản (Low-fidelity Wireframe) và mô tả User Story. |
-| Phân tích dữ liệu | Sử dụng SQL cơ bản để phân tích số lượng đơn hàng và nhận diện biến động vào mùa cao điểm. |
+| Phân tích dữ liệu | Sử dụng SQL cơ bản để phân tích số đơn theo tuần, mùa và shop, rồi dùng kết quả cho NFR-06, quy mô pilot và đánh giá nền tảng. |
 | Đánh giá giải pháp và rủi ro | So sánh 3 phương án giải pháp, phân tích rủi ro, ghi nhận giả định và các vấn đề cần nghiệp vụ xác nhận. |
 | Lập kế hoạch và đánh giá pilot | Xác định phạm vi, điều kiện bắt đầu và chỉ số đánh giá pilot; phân tích kết quả dựa trên các kịch bản mô phỏng. |
 

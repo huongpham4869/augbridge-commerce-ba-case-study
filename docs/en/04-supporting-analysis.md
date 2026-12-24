@@ -6,33 +6,33 @@ This section gives the evidence behind the summary in BRD section 3.4.
 
 **Data:** there is no central order database yet, so the analysis uses 12 weeks of simulated data: 10,685 orders, 6 shops, 3 suppliers, 15 SKUs. The data was analyzed with 3 basic SQL queries in SQLite. It is used to show the scale of peak season, not to prove what causes delays.
 
-**Main query:**
+**Three queries** (in [analysis_queries.sql](../../sql/analysis_queries.sql)):
+
+1. Orders per week.
+2. Orders in peak weeks compared with normal weeks.
+3. Orders per shop, with a JOIN between the orders and stores tables.
+
+**Example, query 3:**
 
 ```sql
-SELECT is_peak_season,
-       COUNT(*) AS orders,
-       ROUND(AVG(cycle_time_days), 1) AS avg_days,
-       ROUND(100.0 * SUM(is_overdue) / COUNT(*), 1) AS overdue_pct
-FROM orders
-GROUP BY is_peak_season;
+SELECT s.store_name,
+       COUNT(*) AS orders_12_weeks,
+       SUM(o.is_peak_season) AS peak_orders
+FROM orders o
+JOIN stores s ON s.store_id = o.store_id
+GROUP BY s.store_name
+ORDER BY orders_12_weeks DESC;
 ```
 
-**Result:**
+**Results and how they are used:**
 
-| Period | Weeks | Orders | Avg. order-to-delivery (business days) | Overdue rate |
-| --- | --- | --- | --- | --- |
-| Normal | 1–7, 12 | 3,535 | 8.6 | 6.3% |
-| Peak | 8–11 | 7,150 | 13.5 | 82.3% |
+| Query | Result | Used to decide |
+| --- | --- | --- |
+| **1. Per week** | Normal weeks have 380–520 orders. Week 10 is the highest with 2,750 orders, about 6 times the average normal week. | Set NFR-06 at about 2,800 orders a week, rounded up from the highest week. |
+| **2. Peak vs normal** | The 4 peak weeks (weeks 8–11) have 7,150 orders, 67% of the total. The average is 1,788 orders a week, compared with 442 a week in the 8 normal weeks. | Run the pilot in a normal period and do load testing before go-live (sections 4.1 and 4.4). |
+| **3. Per shop** | Each shop has 1,711–1,851 orders in 12 weeks, or 70–79 orders a week on average in normal weeks. | Estimate a 1-shop pilot at about 70–80 orders a week on average, and fewer when only non-personalized products are counted. Input for the Lark Base estimate in section 2.4. |
 
-Overdue means more than 10 business days from order to delivery. The other two queries (orders per week and overdue rate per week) are in [analysis_queries.sql](../../sql/analysis_queries.sql).
-
-**Findings:**
-
-- **Scale:** normal weeks have 380–520 orders. Week 10 is the highest with 2,750 orders, about 7 times a normal week. This is the basis for NFR-06 (about 2,800 orders a week).
-
-- **Overdue is not the same as an exception:** overdue is measured after delivery and includes shipping time, while X3 looks at Order Lines that have not shipped yet and compares them with the ship-by date. This means the real number of exceptions in peak season is unknown and needs to be measured in the pilot (section 4).
-
-**Limits:** order counts and cycle times are set as inputs to the simulation. The 82.3% overdue rate is a setting for the busiest peak scenario, not a measured rate. The data cannot separate internal handling, production and shipping time.
+**Limits:** order counts are inputs to the simulation, so the results only estimate volume and are not real operating data. The overdue rate in the dataset is also set by the simulation, so it is not used as evidence. The real number of exceptions in peak season is unknown and needs to be measured in the pilot (section 4).
 
 # 2. Solution Options & Evaluation
 
@@ -55,7 +55,7 @@ Overdue means more than 10 business days from order to delivery. The other two q
 
 ## 2.3 Preliminary recommendation
 
-> **Lark Base (Option B) is the preferred option for further validation**, not the officially chosen solution. Management will decide after the Developer assesses technical fit and cost.
+> **Lark Base (Option B) is the preferred option for further validation**, not the officially chosen solution. Management will decide after the Developer assesses technical fit and cost. Based on the estimate in section 2.4, Lark Base may fit a 1-shop pilot, but it is not proven for all 6 shops in peak season.
 
 ## 2.4 Risks and open questions
 
@@ -63,7 +63,26 @@ Overdue means more than 10 business days from order to delivery. The other two q
 | --- | --- | --- | --- |
 | **R-1** | Can all 6 Etsy shops be connected via API? | API access decides whether orders can be received and tracking numbers synced to Etsy automatically. | Developer |
 | **R-2** | Do all 3 suppliers have an API? If not, how is it handled? | The integration capability of the 3 suppliers is not confirmed. A supplier without an API will need manual handling. | Developer, CS |
-| **R-3** | Can Lark handle the data volume and automation runs for about 2,800 orders a week in peak season? | The Lark Pro plan under review allows 20,000 rows per table and 50,000 automation runs a month. Order Line and status history data can grow fast and may exceed the limit. | Developer, Management |
+| **R-3** | Can Lark handle the data volume and automation runs for about 2,800 orders a week in peak season? | The Lark Pro plan under review allows 20,000 rows per table and 50,000 automation runs a month. With all 6 shops, the Status History table may exceed the row limit and automation runs reach the monthly limit (see the estimate below). | Developer, Management |
+
+**Lark Base capacity estimate**
+
+The table uses the order counts from section 1 to give a first answer to R-3. These are estimates from simulated data, not real operating results.
+
+| Item | Lark Pro plan limit | 1-shop pilot | All 6 shops |
+| --- | --- | --- | --- |
+| Status History rows after 12 weeks | 20,000 rows per table | About 7,400 (37%) | About 42,700 (214%), over the limit from week 9 |
+| Automation runs in the 4 peak weeks | 50,000 runs a month | About 9,200 (18%) | About 50,700 (101%) |
+
+**Assumptions:**
+
+- Each Order has 1 Order Line, the lowest possible number. The pilot uses the shop with the most orders: 1,851 orders in 12 weeks, 1,221 of them in the 4 peak weeks.
+- Each Order Line changes status 4 times from New to Shipped, with 1 row per change. Delivered and exception history are not counted.
+- Each Order needs 7 automation runs: receive the order, validate and assign a supplier, send to the supplier, 3 status updates and tracking sync. One X2/X3 check per hour is added. Exception handling, escalation and retries are not counted.
+- The 4 peak weeks are counted as one month.
+- The plan limits come from the [Lark pricing page](https://www.larksuite.com/en_us/plans) and need to be checked again before a decision.
+
+**Conclusion:** Lark Base may fit a 1-shop pilot. Its ability to handle all 6 shops in peak season is not proven. Before expanding, the Developer needs to confirm the real number of automation runs and how old history is archived.
 
 # 3. User Stories
 

@@ -12,7 +12,7 @@ An IT Business Analyst case study on replacing manual, order-by-order fulfillmen
 |---|---|
 | **Problem** | 6 Etsy shops, 3 suppliers, about 400 orders a week (up to 2,800 in peak season). Customer Support chooses suppliers, re-enters orders, checks status and copies tracking by hand across several systems, so stalled or at-risk Order Lines are spotted late. |
 | **Approach** | As-Is process and pain points, root cause analysis, SQL analysis of a 12-week order dataset, comparison of 3 solution options, To-Be process, requirements specification, UAT design, pilot plan |
-| **Proposed solution** | A central workspace (Lark Base as the candidate) connected to Etsy and the suppliers via API: automatic supplier assignment from a Product Type → supplier mapping, automatic order submission, status and tracking updates, and an Exception Queue (X1–X4) so the team only handles the Order Lines that need action |
+| **Proposed solution** | A central workspace on a low-code platform (not chosen yet) connected to Etsy and the suppliers via API: automatic supplier assignment from a Product Type → supplier mapping, automatic order submission, status and tracking updates, and an Exception Queue (X1–X4) so the team only handles the Order Lines that need action |
 | **Deliverables** | BRD · SRS (14 FR, 7 NFR, 15 business rules, 3 use cases, RTM) · 16 UAT test cases · supporting analysis (SQL, options, risks, user stories, pilot plan) |
 | **Status** | Analysis and specification only. The system has not been built and the API integrations have not been tested. UAT and pilot results come from simulated scenarios. |
 
@@ -53,7 +53,7 @@ Root cause ([BRD §3.3](docs/en/01-brd.md#33-root-cause-analysis)): CS checks st
 
 | Part | What it does |
 |---|---|
-| **Central workspace** | One place for CS, Product Development and the Team Lead to track and manage orders. Lark Base is the initial candidate, not the final choice. |
+| **Central workspace** | One place for CS, Product Development and the Team Lead to track and manage orders. A low-code platform is the initial option, not the final choice. |
 | **Etsy and supplier integration** | Receives orders from Etsy, sends them to the 3 suppliers, and receives status and tracking. The first tracking number of each Order is synced to Etsy. |
 | **Automatic supplier assignment** | Each Order Line gets a supplier from its Product Type. When a supplier rejects an Order Line, CS can assign another supplier. |
 | **Exception monitoring** | Order Lines with problems go to an Exception Queue, so staff do not have to check every order by hand. |
@@ -78,7 +78,7 @@ The Exception Queue has 4 exception types, each routed to the responsible role:
 | Work by exception | CS only steps in when an Order Line appears in the Exception Queue, instead of checking every order by hand ([BRD §5.2](docs/en/01-brd.md#52-to-be-business-process)) | Checking every order by hand |
 | Assign the supplier per Order Line from a Product Type mapping; only CS reassigns when a supplier rejects | Removes the manual supplier choice (PP-02); the mapping itself does not change (BR-02, BR-05) | Automatically moving an Order Line to another supplier (out of scope) |
 | Sync only the first tracking number of an Order to Etsy | Shop policy (BR-03); later tracking numbers are stored in the workspace | Syncing every tracking number |
-| Lark Base as a candidate, not a final choice | Offers linked tables, views and basic no-code automation, but plan limits and integration still need to be checked (OI-13, R-3) | Improving the current tools; a custom web app ([04 §2](docs/en/04-supporting-analysis.md#2-solution-options--evaluation)) |
+| No platform chosen yet; Lark Base is one option under evaluation | Based on the SQL order counts, it may fit a 1-shop pilot but is not proven for all 6 shops in peak season (OI-13, R-3) | Improving the current tools; a custom web app ([04 §2](docs/en/04-supporting-analysis.md#2-solution-options--evaluation)) |
 | No targets before the pilot | There is no baseline yet; targets are set after the pilot ([BRD §1.4](docs/en/01-brd.md#14-business-objectives--success-measures)) | Setting targets from estimates |
 
 ## 3. Requirements and traceability
@@ -128,7 +128,7 @@ Details: [UAT Test Cases](docs/en/03-uat-test-cases.md) · [Supporting Analysis 
 | Integration analysis | Specified integration requirements at the business level and listed what the Developer needs to confirm. |
 | Traceability and testing | Wrote acceptance criteria, the requirements traceability matrix (RTM) and UAT test cases. |
 | UI and user stories | Drew low-fidelity wireframes and wrote user stories. |
-| Data analysis | Used basic SQL to analyze order volume and the peak-season change. |
+| Data analysis | Used basic SQL to analyze order volume by week, season and shop, then used the results for NFR-06, the pilot size and the platform evaluation. |
 | Solution and risk assessment | Compared 3 solution options, analyzed risks, and recorded assumptions and open issues. |
 | Pilot planning and evaluation | Set the pilot scope, entry conditions and measures, and analyzed the scenario results. |
 
