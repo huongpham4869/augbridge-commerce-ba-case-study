@@ -1,6 +1,6 @@
 # Data
 
-The 12-week order dataset used for the SQL analysis in 04 Supporting Analysis, section 1 ([EN](../docs/en/04-supporting-analysis.md#1-data--sql-analysis) · [VI](../docs/vi/04-supporting-analysis.md#1-phân-tích-dữ-liệu-bằng-sql)). The queries and their output are in [`sql/analysis_queries.sql`](../sql/analysis_queries.sql).
+The 12-week order dataset used for the SQL analysis in 04 Supporting Analysis, section 1 ([EN](../docs/en/04-supporting-analysis.md#1-sql-data-analysis) · [VI](../docs/vi/04-supporting-analysis.md#1-phân-tích-dữ-liệu-bằng-sql)). The queries and their output are in [`sql/analysis_queries.sql`](../sql/analysis_queries.sql).
 
 | File | What it is |
 |---|---|

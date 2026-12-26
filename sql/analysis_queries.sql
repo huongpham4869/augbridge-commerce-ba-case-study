@@ -25,10 +25,10 @@ ORDER BY week_number;
 --            10 |  2,750
 --            11 |  1,600
 --            12 |    520
--- Normal weeks: 380-520 orders. Week 10 is the highest (2,750), about 6x the average normal week.
+-- Normal weeks: 380-520 orders. Week 10 is the highest (2,750), about 6.2x the average normal week.
 
 -- Q2. Peak weeks vs normal weeks
--- Used for: running the pilot in a normal period, load testing before go-live
+-- Used for: the need for load testing before go-live
 SELECT is_peak_season,
        COUNT(DISTINCT week_number) AS weeks,
        COUNT(*) AS orders,
@@ -42,7 +42,7 @@ GROUP BY is_peak_season;
 -- Peak weeks have 67% of all orders.
 
 -- Q3. Orders per shop
--- Used for: size of the 1-shop pilot, Lark Base capacity estimate (04, section 2.4)
+-- Used for: order volume per shop and a first assessment of Lark Base (04, section 2.3)
 SELECT s.store_name,
        COUNT(*) AS orders_12_weeks,
        SUM(o.is_peak_season) AS peak_orders
