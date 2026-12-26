@@ -2,7 +2,7 @@
 
 [English](README.md) · **Tiếng Việt**
 
-IT Business Analyst case study: thay quy trình xử lý từng đơn thủ công của một doanh nghiệp bán sản phẩm Standard và sản phẩm cá nhân hóa trên Etsy bằng một workspace chung, kết nối với supplier và danh sách ngoại lệ (Exception Queue).
+IT Business Analyst case study: thay quy trình xử lý từng đơn thủ công của một doanh nghiệp bán sản phẩm cá nhân hóa trên Etsy bằng một workspace chung, kết nối với supplier và danh sách ngoại lệ (Exception Queue).
 
 **Vai trò:** Business Analyst · **Loại dự án:** Case study cá nhân cho portfolio · **Lĩnh vực:** Vận hành thương mại điện tử (print-on-demand)
 
@@ -38,7 +38,7 @@ Lộ trình đọc khoảng 10 phút:
 
 ## 1. Bối cảnh và vấn đề
 
-AugBridge Commerce là doanh nghiệp kinh doanh sản phẩm Standard và sản phẩm cá nhân hóa theo yêu cầu, thông qua 6 cửa hàng trên Etsy, chủ yếu phục vụ khách hàng tại Bắc Mỹ và châu Âu. Doanh nghiệp hợp tác với 3 nhà cung cấp bên ngoài để sản xuất và giao hàng. Số lượng đơn hàng trung bình khoảng 400 đơn/tuần trong giai đoạn bình thường và có thể tăng lên khoảng 2.800 đơn/tuần vào mùa cao điểm.
+AugBridge Commerce là doanh nghiệp kinh doanh sản phẩm cá nhân hóa theo yêu cầu, thông qua 6 cửa hàng trên Etsy, chủ yếu phục vụ khách hàng tại Bắc Mỹ và châu Âu. Doanh nghiệp hợp tác với 3 nhà cung cấp bên ngoài để sản xuất và giao hàng. Số lượng đơn hàng trung bình khoảng 400 đơn/tuần trong giai đoạn bình thường và có thể tăng lên khoảng 2.800 đơn/tuần vào mùa cao điểm.
 
 Trong mùa cao điểm, team Chăm sóc khách hàng (CS) phải thực hiện nhiều công việc thủ công trên các hệ thống khác nhau, bao gồm: lựa chọn nhà cung cấp, nhập lại thông tin đơn hàng, kiểm tra tiến độ xử lý và cập nhật mã vận đơn lên Etsy. Khi phải theo dõi đơn hàng từ 6 cửa hàng, team CS gặp khó khăn trong việc nắm bắt tiến độ và phát hiện kịp thời những dòng sản phẩm bị treo hoặc có nguy cơ không kịp ngày gửi hàng theo quy định của Etsy.
 
@@ -79,7 +79,7 @@ Dự án xác định 4 nhóm ngoại lệ, mỗi ngoại lệ được chuyển
 | Gán supplier cho từng Order Line theo mapping của Product Type; chỉ CS được gán lại khi supplier từ chối | Bỏ bước chọn supplier thủ công (PP-02); bản thân mapping không thay đổi (BR-02, BR-05) | Tự động chuyển Order Line sang supplier khác |
 | Phân loại Standard hoặc Personalized theo nội dung khách nhập trên đơn Etsy | Phân loại theo từng Order Line, vì nội dung cá nhân hóa nằm trên đơn hàng (BR-16) | Cấu hình cá nhân hóa ở cấp SKU |
 | Chỉ đồng bộ tracking đầu tiên của Order lên Etsy | Chính sách của shop (BR-03); các tracking sau chỉ lưu trên workspace | Đồng bộ mọi tracking |
-| Chưa chọn nền tảng; Lark Base là một phương án đang được đánh giá | Theo ước tính, Lark Base có thể đáp ứng kịch bản 1 shop nhưng có nguy cơ vượt giới hạn khi mở rộng lên 6 shop (OI-01, R-3) | Cải tiến công cụ hiện có; custom web app ([04 mục 2](docs/vi/04-supporting-analysis.md#2-đánh-giá-phương-án-giải-pháp)) |
+| Chưa chọn nền tảng; Lark Base là một phương án đang được đánh giá | Theo ước tính, Lark Base có thể đáp ứng kịch bản 1 shop nhưng có nguy cơ vượt giới hạn khi mở rộng lên 6 shop (OI-01, [04 mục 2.3](docs/vi/04-supporting-analysis.md#23-ước-tính-khả-năng-đáp-ứng-của-lark-base)) | Cải tiến công cụ hiện có; custom web app ([04 mục 2](docs/vi/04-supporting-analysis.md#2-đánh-giá-phương-án-giải-pháp)) |
 | Initial Rollout chỉ gồm 1 shop bán sản phẩm Standard | Chưa xác nhận supplier nhận được Artwork URL qua API và mở được file trên Google Drive ([04 mục 4.1](docs/vi/04-supporting-analysis.md#41-điều-kiện-sẵn-sàng-triển-khai)) | Triển khai cùng lúc cho cả 6 shop |
 | Chưa đặt target cho KPI | Chưa có baseline; target được chốt sau khi có baseline và trước Rollout Expansion ([04 mục 4.2](docs/vi/04-supporting-analysis.md#42-theo-dõi-vận-hành-và-kpi)) | Đặt target dựa trên ước tính |
 
@@ -108,8 +108,8 @@ Các test case chưa được thực hiện vì hệ thống chưa được xây
 
 | Giai đoạn | Test case | Số lượng |
 |---|---|---|
-| Initial Rollout (1 shop, sản phẩm Standard) | TC-01 đến TC-15 | 15 (8 P1, 7 P2) |
-| Rollout Expansion (các shop còn lại) | TC-17 | 1 (P2) |
+| Initial Rollout (1 shop, sản phẩm Standard) | TC-01 đến TC-15, TC-17 | 16 (8 P1, 8 P2) |
+| Rollout Expansion (các shop còn lại) | Không có test case riêng; cần đạt KPI và được phê duyệt | – |
 | Personalized (triển khai sau) | TC-16, TC-18, TC-19, TC-20 | 4 (P1) |
 
 Chi tiết: [Test case UAT](docs/vi/03-uat-test-cases.md) · [Điều kiện triển khai](docs/vi/04-supporting-analysis.md#41-điều-kiện-sẵn-sàng-triển-khai).

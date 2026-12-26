@@ -4,9 +4,9 @@
 
 **Status:** The system has not been built, so the test cases have not been run. UAT is planned with 1 Etsy test shop and simulated API responses, because the real integration with the suppliers has not been tested.
 
-**Not covered yet:** FR-07 AC2 (reassigning the supplier when the Order Line has no X1 SUPPLIER_CANNOT_FULFILL), FR-10 AC2–AC4, FR-11 AC5, and closing X2/X3 automatically when an Order Line is no longer Stalled or At-risk (FR-11 AC6). The Developer checks the real API connections in Integration Testing.
+**Not covered yet:** FR-07 AC2 (reassigning the supplier when the Order Line has no X1 SUPPLIER_CANNOT_FULFILL), FR-09 AC4 (the supplier confirms it did not receive the order after a send error), FR-10 AC2–AC4, FR-11 AC5, and closing X2/X3 automatically when an Order Line is no longer Stalled or At-risk (FR-11 AC6). The Developer checks the real API connections in Integration Testing.
 
-**Conventions:** Scope = the rollout phase that the test case must pass before. Rollout Expansion (the remaining Etsy shops) also needs the KPIs to be met, a review of open defects and risks, and stakeholder approval. Dependency = must be confirmed before running. Assumption = a value used for UAT, not yet an approved rule.
+**Conventions:** Scope = the rollout phase that the test case must pass before. Rollout Expansion (the remaining Etsy shops) has no test cases of its own, but it needs the KPIs to be met, a review of open defects and risks, and stakeholder approval. Dependency = must be confirmed before running. Assumption = a value used for UAT, not yet an approved rule.
 
 ## Test case list
 
@@ -28,7 +28,7 @@
 | [TC-14](#tc-14) | Close exceptions when an Order Line moves to Shipped | Monitoring & Exception Handling | P2 | Initial Rollout |
 | [TC-15](#tc-15) | Escalate a High exception with no owner | Monitoring & Exception Handling | P2 | Initial Rollout |
 | [TC-16](#tc-16) | Order Line that needs Personalized Artwork (Negative) | Order Intake & Validation | P1 | Personalized (later rollout) |
-| [TC-17](#tc-17) | View exceptions in Needs Action and take them by role | Monitoring & Exception Handling | P2 | Rollout Expansion |
+| [TC-17](#tc-17) | View exceptions in Needs Action and take them by role | Monitoring & Exception Handling | P2 | Initial Rollout |
 | [TC-18](#tc-18) | Personalized Artwork URL is missing, has the wrong format or cannot be opened (Negative) | Order Intake & Validation | P1 | Personalized (later rollout) |
 | [TC-19](#tc-19) | Classify Order Lines by Personalization Details, check Artwork Ready and who can update the Personalized Artwork URL | Order Intake & Validation | P1 | Personalized (later rollout) |
 | [TC-20](#tc-20) | Send a Personalized Order Line with Artwork Ready and check that the supplier can open the file | Supplier Submission & Tracking | P1 | Personalized (later rollout) |
@@ -222,10 +222,10 @@
 | Module / Process | Monitoring & Exception Handling |
 | Priority | P1 |
 | Scope | Initial Rollout |
-| Preconditions | • The Order Lines have no exceptions yet.<br>• Working hours: Monday–Friday, 08:00–17:00 (GMT+7).<br>• In production counts as Stalled when it exceeds the standard production time (BR-10). Test value: 4 business days. |
+| Preconditions | • The Order Lines have no exceptions yet.<br>• Working hours: Monday–Friday, 08:00–17:00 (GMT+7).<br>• Standard production time used for the test: 4 business days. In production for longer than this counts as Stalled (BR-10).<br>• Order Line not yet In production: the expected ship date counts from the check date (BR-09). |
 | Test steps | 1. Run the hourly check.<br>2. CS opens Needs Action. |
-| Test data | In business days:<br>• Order 10431: In production for 5 days, 5 days left to the ship-by date.<br>• Order 10432: In production for 2 days, 8 days left.<br>• Order 10433: just accepted by the supplier, 2 days left.<br>• Order 10434: In production for 3 days, 1 day left. |
-| Expected results | 1. Result per Order Line:<br>• Order 10431: X2 (Stalled), Normal, because production has taken more than 4 days.<br>• Order 10432: no exception.<br>• Order 10433: X3 (At-risk), Normal, because production needs 4 days but only 2 are left.<br>• Order 10434: X3 (At-risk), High, because only 1 day is left.<br>2. Display order: 10434, 10433, 10431. |
+| Test data | In business days:<br>• Order 10431: In production for 5 days, 5 days left to the ship-by date.<br>• Order 10432: In production for 2 days, 8 days left.<br>• Order 10433: just accepted by the supplier, 2 days left.<br>• Order 10434: In production for 3 days, 1 day left.<br>• Order 10435: accepted by the supplier 4 days ago but not in production yet, 3 days left. |
+| Expected results | 1. Result per Order Line:<br>• Order 10431: X2 (Stalled), Normal, because production has taken more than 4 days.<br>• Order 10432: no exception.<br>• Order 10433: X3 (At-risk), Normal, because production needs 4 days but only 2 are left.<br>• Order 10434: X3 (At-risk), High, because only 1 day is left.<br>• Order 10435: X3 (At-risk), Normal, because production has not started and needs 4 days but only 3 are left.<br>2. Display order: 10434, 10433, 10435, 10431. |
 
 [↑ Back to list](#test-case-list)
 
@@ -303,12 +303,11 @@
 |---|---|
 | Module / Process | Monitoring & Exception Handling |
 | Priority | P2 |
-| Scope | Rollout Expansion |
+| Scope | Initial Rollout |
 | Preconditions | There are test accounts for CS, PD and the Team Lead. |
 | Test steps | 1. Create Orders 10495 and 10496.<br>2. CS, PD and the Team Lead each open Needs Action.<br>3. CS tries to take the X1 of Order 10495. PD tries to take the X1 of Order 10496. |
 | Test data | • Order 10495 – SKU-E: the SKU is not in the Workspace.<br>• Order 10496 – SKU-B: no shipping address. |
 | Expected results | 1. Order 10495 has an X1 INVALID_SKU (PD). Order 10496 has an X1 MISSING_ORDER_DETAILS (CS).<br>2. All three roles see both X1s.<br>3. The system rejects both actions. Both X1s stay Open. |
-| Notes | To confirm: can CS and PD see every exception (FR-12 AC1) or only their own? |
 
 [↑ Back to list](#test-case-list)
 

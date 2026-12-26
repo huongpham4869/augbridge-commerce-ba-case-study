@@ -4,9 +4,9 @@
 
 **Trạng thái:** Hệ thống chưa được xây dựng nên các Test Case chưa được thực hiện. UAT dự kiến dùng 1 Etsy test shop và phản hồi API giả lập, vì tích hợp thực tế với Supplier chưa được kiểm thử.
 
-**Chưa có Test Case:** FR-07 AC2 (gán lại Supplier khi Order Line không có X1 SUPPLIER_CANNOT_FULFILL), FR-10 AC2–AC4, FR-11 AC5, tự đóng X2/X3 khi Order Line hết Stalled hoặc At-risk (FR-11 AC6). Tích hợp API thực tế do Developer kiểm tra ở Integration Testing.
+**Chưa có Test Case:** FR-07 AC2 (gán lại Supplier khi Order Line không có X1 SUPPLIER_CANNOT_FULFILL), FR-09 AC4 (Supplier xác nhận chưa nhận đơn sau lỗi gửi), FR-10 AC2–AC4, FR-11 AC5, tự đóng X2/X3 khi Order Line hết Stalled hoặc At-risk (FR-11 AC6). Tích hợp API thực tế do Developer kiểm tra ở Integration Testing.
 
-**Quy ước:** Phạm vi = giai đoạn triển khai mà Test Case phải Pass trước. Rollout Expansion (các Etsy shop còn lại) còn cần đạt KPI, rà soát defect và rủi ro còn mở, và được stakeholder phê duyệt. Phụ thuộc = cần xác nhận trước khi chạy. Giả định = giá trị dùng cho UAT, chưa phải rule đã duyệt.
+**Quy ước:** Phạm vi = giai đoạn triển khai mà Test Case phải Pass trước. Rollout Expansion (các Etsy shop còn lại) không có Test Case riêng, nhưng cần đạt KPI, rà soát defect và rủi ro còn mở, và được stakeholder phê duyệt. Phụ thuộc = cần xác nhận trước khi chạy. Giả định = giá trị dùng cho UAT, chưa phải rule đã duyệt.
 
 ## Danh sách test case
 
@@ -28,7 +28,7 @@
 | [TC-14](#tc-14) | Đóng Exception khi Order Line chuyển sang Shipped | Monitoring & Exception Handling | P2 | Initial Rollout |
 | [TC-15](#tc-15) | Escalation khi Exception High chưa có owner | Monitoring & Exception Handling | P2 | Initial Rollout |
 | [TC-16](#tc-16) | Order Line cần Personalized Artwork (Negative) | Order Intake & Validation | P1 | Personalized (triển khai sau) |
-| [TC-17](#tc-17) | Xem Exception trong Needs Action và quyền nhận xử lý theo vai trò | Monitoring & Exception Handling | P2 | Rollout Expansion |
+| [TC-17](#tc-17) | Xem Exception trong Needs Action và quyền nhận xử lý theo vai trò | Monitoring & Exception Handling | P2 | Initial Rollout |
 | [TC-18](#tc-18) | Personalized Artwork URL thiếu, sai định dạng hoặc không truy cập được (Negative) | Order Intake & Validation | P1 | Personalized (triển khai sau) |
 | [TC-19](#tc-19) | Phân loại Order Line theo Personalization Details, kiểm tra Artwork Ready và quyền cập nhật Personalized Artwork URL | Order Intake & Validation | P1 | Personalized (triển khai sau) |
 | [TC-20](#tc-20) | Gửi Personalized Order Line có Artwork Ready và kiểm tra Supplier truy cập được file | Supplier Submission & Tracking | P1 | Personalized (triển khai sau) |
@@ -222,10 +222,10 @@
 | Module / Quy trình | Monitoring & Exception Handling |
 | Ưu tiên | P1 |
 | Phạm vi | Initial Rollout |
-| Điều kiện trước | • Các Order Line chưa có Exception.<br>• Giờ làm việc: Thứ Hai–Thứ Sáu, 08:00–17:00 (GMT+7).<br>• In production bị xem là Stalled khi vượt thời gian sản xuất tiêu chuẩn (BR-10). Giá trị test: 4 ngày làm việc. |
+| Điều kiện trước | • Các Order Line chưa có Exception.<br>• Giờ làm việc: Thứ Hai–Thứ Sáu, 08:00–17:00 (GMT+7).<br>• Thời gian sản xuất tiêu chuẩn dùng để test: 4 ngày làm việc. In production quá thời gian này là Stalled (BR-10).<br>• Order Line chưa In production: ngày dự kiến tính từ ngày kiểm tra (BR-09). |
 | Các bước test | 1. Chạy kiểm tra hằng giờ.<br>2. CS mở Needs Action. |
-| Dữ liệu test | Tính theo ngày làm việc:<br>• Order 10431: In production được 5 ngày, còn 5 ngày đến ship-by date.<br>• Order 10432: In production được 2 ngày, còn 8 ngày.<br>• Order 10433: Supplier vừa chấp nhận, còn 2 ngày.<br>• Order 10434: In production được 3 ngày, còn 1 ngày. |
-| Kết quả mong đợi | 1. Kết quả theo Order Line:<br>• Order 10431: X2 (Stalled), Normal, vì sản xuất quá 4 ngày.<br>• Order 10432: không có Exception.<br>• Order 10433: X3 (At-risk), Normal, vì cần 4 ngày sản xuất nhưng chỉ còn 2 ngày.<br>• Order 10434: X3 (At-risk), High, vì chỉ còn 1 ngày.<br>2. Thứ tự hiển thị: 10434, 10433, 10431. |
+| Dữ liệu test | Tính theo ngày làm việc:<br>• Order 10431: In production được 5 ngày, còn 5 ngày đến ship-by date.<br>• Order 10432: In production được 2 ngày, còn 8 ngày.<br>• Order 10433: Supplier vừa chấp nhận, còn 2 ngày.<br>• Order 10434: In production được 3 ngày, còn 1 ngày.<br>• Order 10435: Supplier chấp nhận 4 ngày trước nhưng chưa sản xuất, còn 3 ngày. |
+| Kết quả mong đợi | 1. Kết quả theo Order Line:<br>• Order 10431: X2 (Stalled), Normal, vì sản xuất quá 4 ngày.<br>• Order 10432: không có Exception.<br>• Order 10433: X3 (At-risk), Normal, vì cần 4 ngày sản xuất nhưng chỉ còn 2 ngày.<br>• Order 10434: X3 (At-risk), High, vì chỉ còn 1 ngày.<br>• Order 10435: X3 (At-risk), Normal, vì chưa sản xuất, cần 4 ngày nhưng chỉ còn 3 ngày.<br>2. Thứ tự hiển thị: 10434, 10433, 10435, 10431. |
 
 [↑ Về danh sách](#danh-sách-test-case)
 
@@ -303,12 +303,11 @@
 |---|---|
 | Module / Quy trình | Monitoring & Exception Handling |
 | Ưu tiên | P2 |
-| Phạm vi | Rollout Expansion |
+| Phạm vi | Initial Rollout |
 | Điều kiện trước | Có tài khoản test cho CS, PD và Team Lead. |
 | Các bước test | 1. Tạo Order 10495 và Order 10496.<br>2. CS, PD và Team Lead lần lượt mở Needs Action.<br>3. CS thử nhận X1 của Order 10495. PD thử nhận X1 của Order 10496. |
 | Dữ liệu test | • Order 10495 – SKU-E: SKU chưa có trên Workspace.<br>• Order 10496 – SKU-B: thiếu địa chỉ giao hàng. |
 | Kết quả mong đợi | 1. Order 10495 có X1 INVALID_SKU (PD). Order 10496 có X1 MISSING_ORDER_DETAILS (CS).<br>2. Cả ba vai trò đều thấy hai X1.<br>3. Hệ thống từ chối cả hai thao tác. Hai X1 giữ Open. |
-| Ghi chú | Cần xác nhận: CS và PD được xem mọi Exception (FR-12 AC1) hay chỉ xem Exception của mình. |
 
 [↑ Về danh sách](#danh-sách-test-case)
 

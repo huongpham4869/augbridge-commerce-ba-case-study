@@ -35,13 +35,16 @@ Phần phân tích này cung cấp cơ sở cho nội dung tại [BRD mục 3.4]
 
 **Lark Base được đề xuất để tiếp tục đánh giá** vì có thể đáp ứng phần lớn yêu cầu nghiệp vụ mà không cần phát triển toàn bộ hệ thống từ đầu.
 
-## 2.3 Rủi ro và khả năng đáp ứng
+## 2.3 Ước tính khả năng đáp ứng của Lark Base
 
-| ID | Nội dung cần xác nhận | Phụ trách |
-| --- | --- | --- |
-| R-1 | Quyền truy cập API Etsy có đáp ứng kết nối và đồng bộ dữ liệu cho 6 shop không? | Developer |
-| R-2 | Quyền truy cập, giới hạn API và định dạng dữ liệu của 3 Supplier có đáp ứng tích hợp không? | Developer, CS |
-| R-3 | Lark Base có đáp ứng dung lượng lưu trữ và automation khi xử lý khoảng 2.800 đơn/tuần không? | Developer, Management |
+Bảng dưới dùng số đơn ở mục 1 để so sánh nhu cầu với giới hạn của gói Lark Pro.
+
+| Hạng mục | Giới hạn gói Pro | 1 shop | 6 shop |
+| --- | --- | --- | --- |
+| Số dòng Status History sau 12 tuần | 20.000 dòng mỗi bảng | Khoảng 7.400 (37%) | Khoảng 42.700 (214%) |
+| Lượt automation trong 4 tuần cao điểm | 50.000 lượt mỗi tháng | Khoảng 9.200 (18%) | Khoảng 50.700 (101%) |
+
+**Giả định:** 1 shop tính theo shop có nhiều đơn nhất. Mỗi Order có 1 Order Line, ghi 4 dòng lịch sử và dùng 7 lượt automation; cộng 1 lượt kiểm tra mỗi giờ. Giới hạn lấy từ [trang hỗ trợ của Lark](https://larksuite.com/hc/en-US/articles/843573886007).
 
 **Kết luận:** Lark Base có khả năng đáp ứng kịch bản một shop theo ước tính, nhưng có nguy cơ vượt giới hạn khi mở rộng lên 6 shop. Cần kiểm tra lại dung lượng lưu trữ và lượt automation trước khi lựa chọn nền tảng.
 
@@ -49,16 +52,16 @@ Phần phân tích này cung cấp cơ sở cho nội dung tại [BRD mục 3.4]
 
 | ID | User Story | Vai trò | FR liên quan | UAT Test Case |
 | --- | --- | --- | --- | --- |
-| US-01 | Nhận Order tự động từ 6 Etsy shop vào Workspace. | CS | FR-04 | TC-03 |
-| US-02 | Phân loại Standard hoặc Personalized Order Line theo Personalization Details từ Etsy và kiểm tra dữ liệu trước khi gửi Supplier. | CS | FR-05 | TC-04, TC-05, TC-16, TC-19 |
-| US-03 | Quản lý Supplier Mapping theo ngày hiệu lực. | PD | FR-02, FR-03 | TC-01 |
-| US-04 | Tự động gán Supplier cho Order Line hợp lệ theo mapping đang hiệu lực. | CS | FR-06 | TC-01, TC-02, TC-03 |
-| US-05 | Tự động gửi Order Line đến Supplier đã được gán. | CS | FR-09 | TC-06, TC-09, TC-11 |
-| US-06 | Theo dõi và nhận xử lý Exception theo mức độ ưu tiên. | CS | FR-07, FR-12 | TC-09, TC-10, TC-12, TC-17 |
-| US-07 | Tự động đồng bộ tracking đầu tiên của Order lên Etsy. | CS | FR-14 | TC-07, TC-08 |
-| US-08 | Phát hiện Order Line bị treo hoặc có nguy cơ trễ hạn. | CS | FR-11 | TC-12, TC-13, TC-14 |
-| US-09 | Nhận thông báo khi Exception High chưa có người xử lý quá 2 giờ làm việc. | Team Lead | FR-13 | TC-15 |
-| US-10 | Cập nhật Artwork URL trên Order Line để kiểm tra trạng thái Artwork Ready. | Designer | FR-15 | TC-18, TC-19 |
+| US-01 | Là CS, tôi muốn Order mới từ 6 Etsy shop tự động vào Workspace và tìm được theo Etsy Order ID, để không phải mở từng shop. | CS | FR-01, FR-04 | TC-03 |
+| US-02 | Là CS, tôi muốn Order Line được phân loại Standard hoặc Personalized và kiểm tra dữ liệu trước khi gửi, để đơn thiếu hoặc sai thông tin không đến Supplier. | CS | FR-05 | TC-04, TC-05, TC-16, TC-19 |
+| US-03 | Là PD, tôi muốn thay đổi Supplier Mapping theo ngày hiệu lực, để Order Line mới đi đúng Supplier mà không ảnh hưởng đơn đang xử lý. | PD | FR-02, FR-03 | TC-01 |
+| US-04 | Là CS, tôi muốn Order Line hợp lệ được tự động gán Supplier theo mapping đang hiệu lực, để không phải chọn Supplier thủ công. | CS | FR-06 | TC-01, TC-02, TC-03 |
+| US-05 | Là CS, tôi muốn Order Line được tự động gửi đến Supplier và trạng thái, tracking tự cập nhật về Workspace, để không phải nhập lại đơn và kiểm tra từng hệ thống Supplier. | CS | FR-09, FR-10 | TC-06, TC-09, TC-11 |
+| US-06 | Là CS, tôi muốn xem Exception theo mức độ ưu tiên và gán lại Supplier hoặc chuyển Manual Review khi Supplier từ chối, để xử lý đơn gấp trước. | CS | FR-07, FR-08, FR-12 | TC-09, TC-10, TC-12, TC-17 |
+| US-07 | Là CS, tôi muốn tracking đầu tiên của Order được tự động đồng bộ lên Etsy, để không phải sao chép thủ công và khách nhận được thông tin sớm hơn. | CS | FR-14 | TC-07, TC-08 |
+| US-08 | Là CS, tôi muốn được cảnh báo khi Order Line bị treo hoặc có nguy cơ trễ hạn, để kịp xử lý trước ship-by date. | CS | FR-11 | TC-12, TC-13, TC-14 |
+| US-09 | Là Team Lead, tôi muốn nhận thông báo khi Exception High chưa có người xử lý quá 2 giờ làm việc, để kịp phân công người xử lý. | Team Lead | FR-13 | TC-15 |
+| US-10 | Là Designer, tôi muốn cập nhật Artwork URL trên Order Line và biết Artwork đã Ready hay chưa, để không phải gửi link file qua chat. | Designer | FR-15 | TC-18, TC-19 |
 
 # 4. Kế hoạch triển khai và đánh giá giải pháp
 

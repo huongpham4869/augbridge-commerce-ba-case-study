@@ -2,7 +2,7 @@
 
 **English** · [Tiếng Việt](README.vi.md)
 
-An IT Business Analyst case study on replacing manual, order-by-order fulfillment at an Etsy seller of Standard and personalized products with a shared workspace, supplier integration and an exception queue.
+An IT Business Analyst case study on replacing manual, order-by-order fulfillment at an Etsy seller of personalized products with a shared workspace, supplier integration and an exception queue.
 
 **Role:** Business Analyst · **Type:** Independent portfolio case study · **Domain:** E-commerce operations (print-on-demand)
 
@@ -38,7 +38,7 @@ If you have 10 minutes, read it in this order:
 
 ## 1. Context and problem
 
-AugBridge Commerce sells Standard and personalized products through 6 Etsy shops, mainly to customers in North America and Europe. It works with 3 external suppliers for production and shipping. Volume is about 400 orders a week in normal periods and can reach about 2,800 orders a week in peak season.
+AugBridge Commerce sells personalized products through 6 Etsy shops, mainly to customers in North America and Europe. It works with 3 external suppliers for production and shipping. Volume is about 400 orders a week in normal periods and can reach about 2,800 orders a week in peak season.
 
 In peak season, Customer Support does a lot of manual work across different systems: choosing the supplier, re-entering order details, checking progress and updating tracking numbers on Etsy. With orders coming in from 6 shops, it is hard for the team to keep track of progress and to catch stalled Order Lines, or Order Lines at risk of missing Etsy's ship-by date, in time.
 
@@ -79,7 +79,7 @@ The Exception Queue has 4 exception types, each routed to the responsible role:
 | Assign the supplier per Order Line from a Product Type mapping; only CS reassigns when a supplier rejects | Removes the manual supplier choice (PP-02); the mapping itself does not change (BR-02, BR-05) | Automatically moving an Order Line to another supplier |
 | Classify Order Lines as Standard or Personalized by what the customer entered on the Etsy order | Classified per Order Line, because the personalization content is on the order (BR-16) | A SKU-level personalization setting |
 | Sync only the first tracking number of an Order to Etsy | Shop policy (BR-03); later tracking numbers are stored in the workspace | Syncing every tracking number |
-| No platform chosen yet; Lark Base is one option under evaluation | By estimate, it can support a one-shop scenario but may exceed its limits when expanded to 6 shops (OI-01, R-3) | Improving the current tools; a custom web app ([04 §2](docs/en/04-supporting-analysis.md#2-solution-options)) |
+| No platform chosen yet; Lark Base is one option under evaluation | By estimate, it can support a one-shop scenario but may exceed its limits when expanded to 6 shops (OI-01, [04 §2.3](docs/en/04-supporting-analysis.md#23-lark-base-capacity-estimate)) | Improving the current tools; a custom web app ([04 §2](docs/en/04-supporting-analysis.md#2-solution-options)) |
 | Initial Rollout covers only 1 shop that sells Standard products | Not confirmed whether suppliers can receive the Artwork URL via API and open files on Google Drive ([04 §4.1](docs/en/04-supporting-analysis.md#41-rollout-readiness)) | Rolling out to all 6 shops at once |
 | No KPI targets yet | There is no baseline yet; targets are agreed once the baseline is available and before the Rollout Expansion ([04 §4.2](docs/en/04-supporting-analysis.md#42-operations-monitoring-and-kpis)) | Setting targets from estimates |
 
@@ -108,8 +108,8 @@ The test cases have not been run because the system has not been built. Each tes
 
 | Phase | Test cases | Count |
 |---|---|---|
-| Initial Rollout (1 shop, Standard products) | TC-01 to TC-15 | 15 (8 P1, 7 P2) |
-| Rollout Expansion (the remaining shops) | TC-17 | 1 (P2) |
+| Initial Rollout (1 shop, Standard products) | TC-01 to TC-15, TC-17 | 16 (8 P1, 8 P2) |
+| Rollout Expansion (the remaining shops) | No test cases of its own; needs the KPIs to be met and approval | – |
 | Personalized (later rollout) | TC-16, TC-18, TC-19, TC-20 | 4 (P1) |
 
 Details: [UAT Test Cases](docs/en/03-uat-test-cases.md) · [Rollout readiness](docs/en/04-supporting-analysis.md#41-rollout-readiness).

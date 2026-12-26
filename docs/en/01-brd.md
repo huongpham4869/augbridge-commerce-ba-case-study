@@ -4,11 +4,11 @@
 
 ## 1.1 Project Overview
 
-AugBridge Commerce is an independent case study on improving order handling for a business that sells Standard and personalized products on Etsy. The project focuses on automating order intake, validation, supplier assignment and order tracking, so the team does less manual work and has better control over day-to-day operations.
+AugBridge Commerce is an independent case study on improving order handling for a business that sells personalized products on Etsy. The project focuses on automating order intake, validation, supplier assignment and order tracking, so the team does less manual work and has better control over day-to-day operations.
 
 ## 1.2 Business Context
 
-AugBridge Commerce sells Standard and personalized products through 6 Etsy shops and works with 3 external suppliers for production and shipping. The business usually handles about 400 orders a week, but in peak season this can rise to 2,800 orders a week. The current process uses many separate tools: Etsy, supplier systems, spreadsheets, chat and an internal task website.
+AugBridge Commerce sells personalized products through 6 Etsy shops and works with 3 external suppliers for production and shipping. The business usually handles about 400 orders a week, but in peak season this can rise to 2,800 orders a week. The current process uses many separate tools: Etsy, supplier systems, spreadsheets, chat and an internal task website.
 
 Product Development has trouble managing product data and Supplier Mapping. Customer Support has to choose the supplier, re-enter order details, check status and update tracking by hand across several systems.
 
@@ -28,7 +28,7 @@ The number of open exceptions per day is used to track workload, not as a succes
 
 | In Scope | Out of Scope |
 | --- | --- |
-| • Standardize how orders are managed and handled, from intake to completion.<br>• Centralize product data and the rules for choosing a supplier.<br>• Standardize how artwork is prepared for personalized orders before they are sent to the supplier.<br>• Automate the exchange of orders, status updates and tracking with Etsy and the suppliers.<br>• Set up a way to track progress and to detect and handle exceptions.<br>• Define the responsibilities of Product Development, Customer Support, Designer and Team Lead in the new process. | • Dashboards and periodic reports.<br>• Changes to the suppliers' systems or internal processes.<br>• Payments and refunds on Etsy.<br>• Product research, Design Task management and creating Etsy listings.<br>• Creating, editing, versioning and storing artwork files.<br>• Changes to the team structure and staffing. |
+| • Standardize how orders are managed and handled, from intake to completion.<br>• Centralize product data and the rules for choosing a supplier.<br>• Standardize how artwork is prepared for personalized orders before they are sent to the supplier.<br>• Automate the exchange of orders, status updates and tracking with Etsy and the suppliers.<br>• Set up a way to track progress and to detect and handle exceptions.<br>• Define the responsibilities of Product Development, Customer Support, Designer and Team Lead in the new process. | • Dashboards and periodic reports.<br>• Changes to the suppliers' systems or internal processes.<br>• Payments and refunds on Etsy.<br>• Customer requests to change or cancel an order, return items or remake a product.<br>• Product research, Design Task management and creating Etsy listings.<br>• Creating, editing, versioning and storing artwork files.<br>• Changes to the team structure and staffing. |
 
 ## 1.6 Glossary and Abbreviations
 
@@ -103,7 +103,7 @@ The project identifies 8 stakeholder groups. Product Development, Customer Suppo
 
 | Role | Pain points |
 | --- | --- |
-| Customer Support (CS) | • Has to choose the supplier for each Order Line by hand<br>• Has to re-enter order details and artwork links in the supplier's system<br>• Has to log in to each supplier system to check status<br>• Has to copy tracking numbers to Etsy |
+| Customer Support (CS) | • Has to choose the supplier for each Order Line by hand<br>• Has to exchange personalization text and artwork links with the Designer by chat<br>• Has to re-enter order details and artwork links in the supplier's system<br>• Has to log in to each supplier system to check status<br>• Has to copy tracking numbers to Etsy |
 | Product Development (PD) | • Product data and Supplier Mapping are hard to manage<br>• Missing or invalid product data is hard to spot |
 | Team Lead | • Order, supplier and status information is spread across several systems<br>• Order Lines that are stalled or at risk of being late are found late |
 
@@ -138,7 +138,7 @@ The project identifies 8 stakeholder groups. Product Development, Customer Suppo
 
 # 3. Business Process Analysis
 
-Order handling today depends on many separate systems and 4 manual steps done by Customer Support. Without connected systems, central data and clear criteria for which Order Lines need action, it is hard to follow orders and spot problems.
+Order handling today depends on many separate systems and 4 manual steps done by Customer Support, not counting the artwork exchange with the Designer for personalized orders. Without connected systems, central data and clear criteria for which Order Lines need action, it is hard to follow orders and spot problems.
 
 ## 3.1 As-Is Process
 
@@ -151,9 +151,10 @@ Handling one order today takes these steps:
 1. The internal task website creates the SKU. After Product Development writes the product description, they set the Product Type and the shop. This SKU is used on the Etsy listing and carried on the Order Line when an order comes in.
 2. The customer orders on Etsy.
 3. Customer Support chooses a supplier for each Order Line by hand.
-4. Customer Support re-enters the order details and artwork link in the supplier's system. If information is missing, Customer Support contacts the people involved by chat.
-5. Customer Support checks production and shipping status by logging in to each supplier system.
-6. When the supplier provides a tracking number, Customer Support copies it to Etsy.
+4. For personalized orders, Customer Support sends the customer's text to the Designer by chat. The Designer creates the artwork and sends the file link back.
+5. Customer Support re-enters the order details and artwork link in the supplier's system. If information is missing, Customer Support contacts the people involved by chat.
+6. Customer Support checks production and shipping status by logging in to each supplier system.
+7. When the supplier provides a tracking number, Customer Support copies it to Etsy.
 
 Throughout the process, order data and status are spread across many systems, so there is no single place to follow them. Stalled Order Lines are often only found when the customer complains.
 
@@ -167,6 +168,7 @@ Throughout the process, order data and status are spread across many systems, so
 | PP-04 | Customer Support has to check status by hand in each supplier system. | Following up on orders takes effort and stalled orders are hard to spot. |
 | PP-05 | Tracking numbers have to be copied by hand from the supplier to Etsy. | Customers may get tracking updates late. |
 | PP-06 | Stalled Order Lines, or ones at risk of missing the ship-by date, are often found late, sometimes only after the customer complains. | Higher risk of not acting before the ship-by date. |
+| PP-07 | Personalization text and artwork links are exchanged between Customer Support and the Designer by chat. | Hard to know which Order Lines are still waiting for artwork; orders may be missed or sent to the supplier late. |
 
 ## 3.3 Root Cause Analysis
 
@@ -176,7 +178,7 @@ Order Lines that are stalled or at risk are often found late because CS checks s
 | --- | --- |
 | No way to assign suppliers automatically by Product Type. | Supplier Mapping and automatic Supplier Assignment. |
 | No integration to exchange order data, status and tracking between systems. | Integration for order intake, order submission, status updates and tracking sync. |
-| No central place for Order Line information. | A shared Workspace to manage and follow orders. |
+| No central place for Order Line information and personalized artwork. | A shared Workspace to manage and follow orders. |
 | No criteria to identify Order Lines that need action. | Exception rules and an Exception Queue. |
 
 Hypothesis to validate: the lack of connected systems may be the reason for the manual data entry and status checks. Integration with Etsy and the suppliers still needs to be confirmed in Discovery, including API access and whether the APIs can meet the business requirements.

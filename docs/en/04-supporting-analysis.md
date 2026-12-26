@@ -35,13 +35,16 @@ This analysis is the basis for [BRD section 3.4](01-brd.md#34-supporting-data-su
 
 **Lark Base is recommended for further evaluation** because it can meet most of the business requirements without building the whole system from scratch.
 
-## 2.3 Risks and capacity
+## 2.3 Lark Base capacity estimate
 
-| ID | Item to confirm | Owner |
-| --- | --- | --- |
-| R-1 | Does the Etsy API access support connecting and syncing data for all 6 shops? | Developer |
-| R-2 | Do the access, API limits and data formats of the 3 suppliers meet the integration needs? | Developer, CS |
-| R-3 | Can Lark Base handle the storage and automation needed for about 2,800 orders a week? | Developer, Management |
+The table below uses the order volumes in section 1 to compare the need with the limits of the Lark Pro plan.
+
+| Item | Pro plan limit | 1 shop | 6 shops |
+| --- | --- | --- | --- |
+| Status History rows after 12 weeks | 20,000 rows per table | About 7,400 (37%) | About 42,700 (214%) |
+| Automation runs in the 4 peak weeks | 50,000 runs per month | About 9,200 (18%) | About 50,700 (101%) |
+
+**Assumptions:** 1 shop means the shop with the most orders. Each Order has 1 Order Line, writes 4 history rows and uses 7 automation runs, plus 1 check run every hour. The limits come from [Lark's support page](https://larksuite.com/hc/en-US/articles/843573886007).
 
 **Conclusion:** By estimate, Lark Base can support a one-shop scenario, but it may exceed its limits when expanded to 6 shops. Storage capacity and automation runs need to be checked again before a platform is chosen.
 
@@ -49,16 +52,16 @@ This analysis is the basis for [BRD section 3.4](01-brd.md#34-supporting-data-su
 
 | ID | User story | Role | Related FR | UAT test cases |
 | --- | --- | --- | --- | --- |
-| US-01 | Receive Orders from the 6 Etsy shops in the Workspace automatically. | CS | FR-04 | TC-03 |
-| US-02 | Classify Order Lines as Standard or Personalized by the Personalization Details from Etsy, and check the data before sending to the supplier. | CS | FR-05 | TC-04, TC-05, TC-16, TC-19 |
-| US-03 | Manage Supplier Mapping by effective date. | PD | FR-02, FR-03 | TC-01 |
-| US-04 | Assign suppliers to valid Order Lines automatically from the active mapping. | CS | FR-06 | TC-01, TC-02, TC-03 |
-| US-05 | Send Order Lines to the assigned supplier automatically. | CS | FR-09 | TC-06, TC-09, TC-11 |
-| US-06 | See exceptions by priority and take them for handling. | CS | FR-07, FR-12 | TC-09, TC-10, TC-12, TC-17 |
-| US-07 | Sync the first tracking number of an Order to Etsy automatically. | CS | FR-14 | TC-07, TC-08 |
-| US-08 | Detect Order Lines that are stalled or at risk of being late. | CS | FR-11 | TC-12, TC-13, TC-14 |
-| US-09 | Get a notification when a High exception has had no one handling it for more than 2 business hours. | Team Lead | FR-13 | TC-15 |
-| US-10 | Update the Artwork URL on an Order Line so its Artwork Ready status can be checked. | Designer | FR-15 | TC-18, TC-19 |
+| US-01 | As a CS agent, I want new Orders from the 6 Etsy shops to come into the Workspace automatically and be searchable by Etsy Order ID, so that I do not have to open each shop. | CS | FR-01, FR-04 | TC-03 |
+| US-02 | As a CS agent, I want Order Lines to be classified as Standard or Personalized and checked before they are sent, so that orders with missing or wrong details do not reach the supplier. | CS | FR-05 | TC-04, TC-05, TC-16, TC-19 |
+| US-03 | As a PD member, I want to change Supplier Mapping by effective date, so that new Order Lines go to the right supplier without affecting orders in progress. | PD | FR-02, FR-03 | TC-01 |
+| US-04 | As a CS agent, I want valid Order Lines to be assigned to a supplier automatically from the active mapping, so that I do not have to choose suppliers by hand. | CS | FR-06 | TC-01, TC-02, TC-03 |
+| US-05 | As a CS agent, I want Order Lines to be sent to the supplier automatically and status and tracking to update in the Workspace, so that I do not have to re-enter orders and check each supplier system. | CS | FR-09, FR-10 | TC-06, TC-09, TC-11 |
+| US-06 | As a CS agent, I want to see exceptions by priority and reassign the supplier or move the Order Line to Manual Review when a supplier rejects it, so that urgent orders are handled first. | CS | FR-07, FR-08, FR-12 | TC-09, TC-10, TC-12, TC-17 |
+| US-07 | As a CS agent, I want the first tracking number of an Order to sync to Etsy automatically, so that I do not have to copy it by hand and customers get it sooner. | CS | FR-14 | TC-07, TC-08 |
+| US-08 | As a CS agent, I want to be alerted when an Order Line is stalled or at risk of being late, so that I can act before the ship-by date. | CS | FR-11 | TC-12, TC-13, TC-14 |
+| US-09 | As a Team Lead, I want a notification when a High exception has had no one handling it for more than 2 business hours, so that I can assign someone in time. | Team Lead | FR-13 | TC-15 |
+| US-10 | As a Designer, I want to update the Artwork URL on an Order Line and see whether the artwork is Ready, so that I do not have to send file links by chat. | Designer | FR-15 | TC-18, TC-19 |
 
 # 4. Rollout Plan and Evaluation
 
