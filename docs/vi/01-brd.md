@@ -14,11 +14,11 @@ Product Development gặp khó khăn trong việc quản lý dữ liệu sản p
 
 ## 1.3 Vấn đề cần giải quyết
 
-Việc thiếu kết nối giữa các hệ thống và phụ thuộc vào thao tác thủ công khiến thông tin đơn hàng bị phân tán, gây khó khăn cho việc theo dõi Order Line xuyên suốt quy trình. Đặc biệt, các đơn bị đình trệ hoặc có nguy cơ trễ ship-by date khó được phát hiện kịp thời để xử lý.
+Việc thiếu kết nối giữa các hệ thống và phụ thuộc vào thao tác thủ công khiến thông tin đơn hàng bị phân tán, gây khó khăn cho việc theo dõi Order Line xuyên suốt quy trình. Đặc biệt, các đơn bị treo hoặc có nguy cơ trễ ship-by date khó được phát hiện kịp thời để xử lý.
 
 ## 1.4 Mục tiêu kinh doanh và cách đo lường
 
-Dự án tập trung vào hai mục tiêu chính: phát hiện sớm các Order Line bị đình trệ hoặc có nguy cơ trễ ship-by date, và giảm thao tác thủ công trong quá trình xử lý đơn hàng.
+Dự án tập trung vào hai mục tiêu chính: phát hiện sớm các Order Line bị treo hoặc có nguy cơ trễ ship-by date, và giảm thao tác thủ công trong quá trình xử lý đơn hàng.
 
 Hiệu quả được đánh giá thông qua tỷ lệ đơn giao trễ được cảnh báo trước ship-by date, thời gian thao tác thủ công trên mỗi đơn và thời gian cập nhật tracking lên Etsy sau khi supplier cung cấp thông tin giao hàng. Các chỉ số sẽ được đo trên quy trình hiện tại trong 2 tuần trước pilot (baseline) và đo lại trong pilot để so sánh.
 
@@ -113,7 +113,7 @@ Dự án xác định 8 nhóm stakeholder, trong đó Product Development, Custo
 | Xử lý Order Line thiếu thông tin đơn hàng hoặc Personalization (X1). | – | R/A | – | – | – | – | – |
 | Tạo và cập nhật Personalized Artwork cho Order Line cần cá nhân hóa. | C | C | R/A | – | – | I | C |
 | Chuyển Order Line sang supplier khác khi supplier ban đầu từ chối, hoặc đưa vào Manual Review khi không còn supplier phù hợp. | I | R/A | – | I | – | C | – |
-| Xử lý Order Line bị đình trệ hoặc có nguy cơ trễ hạn (X2, X3). | – | R/A | – | I | – | C | – |
+| Xử lý Order Line bị treo hoặc có nguy cơ trễ hạn (X2, X3). | – | R/A | – | I | – | C | – |
 | Xử lý lỗi đồng bộ tracking (X4) | – | R/A | – | – | – | – | I |
 | Tiếp nhận và xử lý escalation đối với exception High chưa có người phụ trách. | – | C | – | R/A | – | – | – |
 | Theo dõi và khắc phục lỗi tích hợp hệ thống. | – | I | – | I | – | C | R/A |
@@ -146,7 +146,7 @@ Quy trình xử lý một đơn hàng hiện tại gồm các bước sau:
 
 6. Khi supplier cung cấp tracking number, Customer Support sao chép thông tin này lên Etsy.
 
-Trong suốt quy trình, dữ liệu đơn hàng và trạng thái xử lý nằm phân tán trên nhiều hệ thống, gây khó khăn cho việc theo dõi tập trung. Các Order Line bị đình trệ thường chỉ được phát hiện khi khách hàng phản ánh.
+Trong suốt quy trình, dữ liệu đơn hàng và trạng thái xử lý nằm phân tán trên nhiều hệ thống, gây khó khăn cho việc theo dõi tập trung. Các Order Line bị treo thường chỉ được phát hiện khi khách hàng phản ánh.
 
 ## 3.2 Các vấn đề hiện tại (Pain Points)
 
@@ -155,13 +155,13 @@ Trong suốt quy trình, dữ liệu đơn hàng và trạng thái xử lý nằ
 | PP-01 | Thông tin đơn hàng, supplier và trạng thái được lưu trên nhiều hệ thống riêng biệt. | Khó theo dõi tập trung các Order Line cần xử lý. |
 | PP-02 | Customer Support phải chọn supplier thủ công cho từng Order Line. | Tốn thời gian và có nguy cơ chọn sai supplier. |
 | PP-03 | Thông tin đơn hàng và artwork phải nhập lại vào hệ thống supplier; thông tin thiếu được xác nhận qua chat. | Tăng thao tác thủ công và nguy cơ sai sót dữ liệu. |
-| PP-04 | Customer Support phải kiểm tra trạng thái thủ công trên từng hệ thống supplier. | Tốn công theo dõi và khó phát hiện đơn bị đình trệ. |
+| PP-04 | Customer Support phải kiểm tra trạng thái thủ công trên từng hệ thống supplier. | Tốn công theo dõi và khó phát hiện đơn bị treo. |
 | PP-05 | Tracking number phải được sao chép thủ công từ supplier lên Etsy. | Tracking có thể được cập nhật chậm cho khách hàng. |
-| PP-06 | Order Line bị đình trệ hoặc có nguy cơ trễ ship-by date thường được phát hiện muộn, đôi khi chỉ sau khi khách hàng phản ánh. | Tăng nguy cơ không kịp xử lý trước ship-by date. |
+| PP-06 | Order Line bị treo hoặc có nguy cơ trễ ship-by date thường được phát hiện muộn, đôi khi chỉ sau khi khách hàng phản ánh. | Tăng nguy cơ không kịp xử lý trước ship-by date. |
 
 ## 3.3 Phân tích nguyên nhân gốc
 
-Order Line bị đình trệ hoặc có nguy cơ trễ thường được phát hiện muộn vì Customer Support phải kiểm tra trạng thái thủ công trên từng hệ thống. Các hệ thống chưa được kết nối nên không có thông tin tập trung để theo dõi. Bên cạnh đó, chưa có tiêu chí thống nhất để xác định Order Line bị đình trệ hoặc có nguy cơ trễ ship-by date.
+Order Line bị treo hoặc có nguy cơ trễ thường được phát hiện muộn vì Customer Support phải kiểm tra trạng thái thủ công trên từng hệ thống. Các hệ thống chưa được kết nối nên không có thông tin tập trung để theo dõi. Bên cạnh đó, chưa có tiêu chí thống nhất để xác định Order Line bị treo hoặc có nguy cơ trễ ship-by date.
 
 | Nguyên nhân | Hướng giải quyết |
 | --- | --- |

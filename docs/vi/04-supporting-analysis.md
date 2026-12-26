@@ -97,7 +97,7 @@ Phần này trình bày lại 9 yêu cầu cốt lõi dưới dạng user story.
 | US-05 Gửi đơn cho supplier | Là CS agent, tôi muốn Order Line ở Ready to send được tự động gửi cho supplier đã gán, để đơn đến supplier nhanh và không bị gửi trùng. | FR-09 | AC-09.1, AC-09.2, AC-09.3, AC-09.5 | TC-06, TC-09, TC-11 |
 | US-06 Xử lý exception | Là CS agent, tôi muốn xem exception đang mở trong một queue sắp theo mức khẩn cấp và nhận xử lý, để đơn gấp nhất được xử lý trước. | FR-12, FR-07 | AC-12.2, AC-12.3, AC-07.1 | TC-09, TC-10, TC-12 |
 | US-07 Đồng bộ tracking lên Etsy | Là CS agent, tôi muốn tracking đầu tiên của mỗi Order được tự động đồng bộ lên Etsy, để khách nhận cập nhật giao hàng mà không cần copy thủ công. | FR-14 | AC-14.1, AC-14.2, AC-14.3, AC-14.4 | TC-07, TC-08 |
-| US-08 Phát hiện Order Line đình trệ hoặc có nguy cơ trễ hạn | Là CS agent, tôi muốn hệ thống kiểm tra hằng giờ và tạo exception cho Order Line bị đình trệ hoặc có nguy cơ trễ hạn, để kịp xử lý trước ship-by date. | FR-11 | AC-11.1, AC-11.2, AC-11.4, AC-11.6 | TC-12, TC-13, TC-14 |
+| US-08 Phát hiện Order Line treo hoặc có nguy cơ trễ hạn | Là CS agent, tôi muốn hệ thống kiểm tra hằng giờ và tạo exception cho Order Line bị treo hoặc có nguy cơ trễ hạn, để kịp xử lý trước ship-by date. | FR-11 | AC-11.1, AC-11.2, AC-11.4, AC-11.6 | TC-12, TC-13, TC-14 |
 | US-09 Escalation khi exception chưa có người nhận | Là Team Lead, tôi muốn được thông báo khi exception High chưa có người nhận quá 2 giờ làm việc, để kịp phân công người xử lý. | FR-13 | AC-13.1, AC-13.2 | TC-15 |
 
 # 4. Kế hoạch và đánh giá pilot

@@ -10,7 +10,7 @@ IT Business Analyst case study: thay quy trình xử lý từng đơn thủ côn
 
 |  |  |
 |---|---|
-| **Vấn đề** | 6 shop Etsy, 3 supplier, khoảng 400 đơn/tuần (tối đa 2.800 đơn/tuần vào mùa cao điểm). CS phải chọn supplier, nhập lại đơn, kiểm tra trạng thái và sao chép tracking thủ công trên nhiều hệ thống, nên các Order Line bị đình trệ hoặc có nguy cơ trễ hạn bị phát hiện muộn. |
+| **Vấn đề** | 6 shop Etsy, 3 supplier, khoảng 400 đơn/tuần (tối đa 2.800 đơn/tuần vào mùa cao điểm). CS phải chọn supplier, nhập lại đơn, kiểm tra trạng thái và sao chép tracking thủ công trên nhiều hệ thống, nên các Order Line bị treo hoặc có nguy cơ trễ hạn bị phát hiện muộn. |
 | **Cách tiếp cận** | Phân tích quy trình As-Is và pain point, phân tích nguyên nhân gốc, phân tích bộ dữ liệu đơn hàng 12 tuần bằng SQL, so sánh 3 phương án giải pháp, thiết kế quy trình To-Be, đặc tả yêu cầu, thiết kế UAT, lập kế hoạch pilot |
 | **Giải pháp đề xuất** | Một workspace tập trung trên nền tảng low-code (chưa chọn nền tảng cụ thể) kết nối với Etsy và supplier qua API: tự động gán supplier theo Product Type, tự động gửi đơn, cập nhật trạng thái và tracking, cùng Exception Queue (X1–X4) để nhân viên chỉ xử lý các Order Line cần can thiệp |
 | **Tài liệu** | BRD · SRS (14 FR, 7 NFR, 15 business rule, 3 use case, RTM) · 16 test case UAT · phân tích bổ trợ (SQL, phương án, rủi ro, user story, kế hoạch pilot) |
@@ -40,11 +40,11 @@ Lộ trình đọc khoảng 10 phút:
 
 AugBridge Commerce là doanh nghiệp kinh doanh sản phẩm cá nhân hóa theo yêu cầu, thông qua 6 cửa hàng trên Etsy, chủ yếu phục vụ khách hàng tại Bắc Mỹ và châu Âu. Doanh nghiệp hợp tác với 3 nhà cung cấp bên ngoài để sản xuất và giao hàng. Số lượng đơn hàng trung bình khoảng 400 đơn/tuần trong giai đoạn bình thường và có thể tăng lên khoảng 2.800 đơn/tuần vào mùa cao điểm.
 
-Trong mùa cao điểm, team Chăm sóc khách hàng (CS) phải thực hiện nhiều công việc thủ công trên các hệ thống khác nhau, bao gồm: lựa chọn nhà cung cấp, nhập lại thông tin đơn hàng, kiểm tra tiến độ xử lý và cập nhật mã vận đơn lên Etsy. Khi phải theo dõi đơn hàng từ 6 cửa hàng, team CS gặp khó khăn trong việc nắm bắt tiến độ và phát hiện kịp thời những dòng sản phẩm bị đình trệ hoặc có nguy cơ không kịp ngày gửi hàng theo quy định của Etsy.
+Trong mùa cao điểm, team Chăm sóc khách hàng (CS) phải thực hiện nhiều công việc thủ công trên các hệ thống khác nhau, bao gồm: lựa chọn nhà cung cấp, nhập lại thông tin đơn hàng, kiểm tra tiến độ xử lý và cập nhật mã vận đơn lên Etsy. Khi phải theo dõi đơn hàng từ 6 cửa hàng, team CS gặp khó khăn trong việc nắm bắt tiến độ và phát hiện kịp thời những dòng sản phẩm bị treo hoặc có nguy cơ không kịp ngày gửi hàng theo quy định của Etsy.
 
 **Mục tiêu dự án**
 
-- **Tăng khả năng theo dõi đơn hàng:** phát hiện sớm các dòng sản phẩm bị đình trệ hoặc có nguy cơ trễ hạn gửi hàng để đội CS kịp thời xử lý.
+- **Tăng khả năng theo dõi đơn hàng:** phát hiện sớm các dòng sản phẩm bị treo hoặc có nguy cơ trễ hạn gửi hàng để đội CS kịp thời xử lý.
 - **Giảm thao tác thủ công:** hạn chế công việc lặp lại trong 4 bước: lựa chọn nhà cung cấp, gửi đơn hàng, kiểm tra trạng thái và cập nhật mã vận đơn.
 
 Nguyên nhân gốc ([BRD mục 3.3](docs/vi/01-brd.md#33-phân-tích-nguyên-nhân-gốc)): CS kiểm tra trạng thái thủ công trên từng hệ thống, các hệ thống chưa được kết nối và chưa có tiêu chí thống nhất để xác định Order Line cần xử lý.
@@ -63,7 +63,7 @@ Dự án xác định 4 nhóm ngoại lệ, mỗi ngoại lệ được chuyển
 | Loại | Khi nào |
 |---|---|
 | **X1 – Lỗi dữ liệu và nhà cung cấp** | Thông tin không hợp lệ, lỗi ánh xạ dữ liệu hoặc nhà cung cấp từ chối đơn hàng (7 reason code) |
-| **X2 – Đơn hàng bị đình trệ (Stalled)** | Đơn hàng không có tiến triển xử lý như dự kiến |
+| **X2 – Đơn hàng bị treo (Stalled)** | Đơn hàng không có tiến triển xử lý như dự kiến |
 | **X3 – Đơn hàng có nguy cơ trễ hạn (At-risk)** | Đơn hàng chưa có đủ tiến độ xử lý và đang tiến gần đến hạn gửi hàng |
 | **X4 – Lỗi đồng bộ mã vận đơn** | Không thể cập nhật mã vận đơn lên Etsy |
 
