@@ -1,5 +1,7 @@
 # AugBridge Commerce – 04 Phân tích bổ trợ
 
+Tài liệu này bổ sung cho [BRD](01-brd.md) và [SRS](02-srs.md), gồm phân tích dữ liệu đơn hàng, so sánh phương án giải pháp, User Story, kế hoạch triển khai và KPI. Bối cảnh, phạm vi và yêu cầu chi tiết xem trong BRD và SRS.
+
 # 1. Phân tích dữ liệu bằng SQL
 
 Phần phân tích này cung cấp cơ sở cho nội dung tại [BRD mục 3.4](01-brd.md#34-tóm-tắt-dữ-liệu-hỗ-trợ).

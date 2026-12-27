@@ -1,5 +1,7 @@
 # AugBridge Commerce – 04 Supporting Analysis
 
+This document supports the [BRD](01-brd.md) and [SRS](02-srs.md). It covers the order data analysis, the comparison of solution options, user stories, the rollout plan and KPIs. For the background, scope and detailed requirements, see the BRD and SRS.
+
 # 1. SQL Data Analysis
 
 This analysis is the basis for [BRD section 3.4](01-brd.md#34-supporting-data-summary).
