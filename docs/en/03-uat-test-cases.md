@@ -1,12 +1,12 @@
 # AugBridge Commerce – 03 UAT Test Cases
 
-**Objective and scope:** This document has 20 test cases for CS, PD, the Designer and the Team Lead to check order handling against the BRD and SRS. The Initial Rollout covers only 1 Etsy shop that sells Standard products. Personalized products and orders are not part of the Initial Rollout, but they stay in the project scope.
+## UAT Overview
 
-**Status:** The system has not been built, so the test cases have not been run. UAT is planned with 1 Etsy test shop and simulated API responses, because the real integration with the suppliers has not been tested.
+**Objective and scope:** The UAT set has 20 test cases that check the business processes against the BRD and SRS. The Initial Rollout covers 1 Etsy shop that sells Standard products; Personalized products are rolled out in a later phase.
 
-**Not covered yet:** FR-07 AC2 (reassigning the supplier when the Order Line has no X1 SUPPLIER_CANNOT_FULFILL), FR-09 AC4 (the supplier confirms it did not receive the order after a send error), FR-10 AC2–AC4, FR-11 AC5, and closing X2/X3 automatically when an Order Line is no longer Stalled or At-risk (FR-11 AC6). The Developer checks the real API connections in Integration Testing.
+**Status:** The system has not been built, so the test cases have not been run. The scenarios and API responses in this document are for test design and simulation.
 
-**Conventions:** Scope = the rollout phase that the test case must pass before. Rollout Expansion (the remaining Etsy shops) has no test cases of its own, but it needs the KPIs to be met, a review of open defects and risks, and stakeholder approval. Dependency = must be confirmed before running. Assumption = a value used for UAT, not yet an approved rule.
+**Testing limits:** Real API integration is tested by the Developer in Integration Testing. Some requirements without their own test case are recorded in the SRS and are outside the test scope of this document.
 
 ## Test case list
 

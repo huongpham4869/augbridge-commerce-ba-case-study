@@ -1,12 +1,12 @@
 # AugBridge Commerce – 03 Test case UAT
 
-**Mục tiêu và phạm vi:** Tài liệu gồm 20 Test Case để CS, PD, Designer và Team Lead kiểm tra quy trình xử lý đơn theo BRD và SRS. Initial Rollout chỉ áp dụng cho 1 Etsy shop kinh doanh sản phẩm Standard. Sản phẩm và đơn Personalized chưa thuộc Initial Rollout nhưng vẫn thuộc phạm vi dự án.
+## UAT Overview
 
-**Trạng thái:** Hệ thống chưa được xây dựng nên các Test Case chưa được thực hiện. UAT dự kiến dùng 1 Etsy test shop và phản hồi API giả lập, vì tích hợp thực tế với Supplier chưa được kiểm thử.
+**Mục tiêu và phạm vi:** Bộ UAT gồm 20 Test Case nhằm kiểm tra các quy trình nghiệp vụ theo BRD và SRS. Initial Rollout áp dụng cho 1 Etsy shop kinh doanh sản phẩm Standard; sản phẩm Personalized được triển khai ở giai đoạn sau.
 
-**Chưa có Test Case:** FR-07 AC2 (gán lại Supplier khi Order Line không có X1 SUPPLIER_CANNOT_FULFILL), FR-09 AC4 (Supplier xác nhận chưa nhận đơn sau lỗi gửi), FR-10 AC2–AC4, FR-11 AC5, tự đóng X2/X3 khi Order Line hết Stalled hoặc At-risk (FR-11 AC6). Tích hợp API thực tế do Developer kiểm tra ở Integration Testing.
+**Trạng thái:** Hệ thống chưa được xây dựng nên các Test Case chưa được thực thi. Các tình huống và phản hồi API trong tài liệu phục vụ mục đích thiết kế và mô phỏng kiểm thử.
 
-**Quy ước:** Phạm vi = giai đoạn triển khai mà Test Case phải Pass trước. Rollout Expansion (các Etsy shop còn lại) không có Test Case riêng, nhưng cần đạt KPI, rà soát defect và rủi ro còn mở, và được stakeholder phê duyệt. Phụ thuộc = cần xác nhận trước khi chạy. Giả định = giá trị dùng cho UAT, chưa phải rule đã duyệt.
+**Giới hạn kiểm thử:** Kiểm thử tích hợp API thực tế thuộc phạm vi Integration Testing do Developer thực hiện. Một số yêu cầu chưa có Test Case riêng được ghi nhận trong SRS và không thuộc phạm vi kiểm thử của tài liệu này.
 
 ## Danh sách test case
 
