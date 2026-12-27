@@ -4,7 +4,7 @@
 
 ## 1.1 Mục đích tài liệu
 
-Tài liệu này đặc tả yêu cầu phần mềm cho hệ thống AugBridge Commerce, bao gồm quản lý đơn hàng, phân công supplier, theo dõi trạng thái, xử lý exception và đồng bộ tracking. Tài liệu là cơ sở để Developer thiết kế, xây dựng hệ thống và để chuẩn bị test case, kiểm tra các yêu cầu trước khi triển khai.
+Tài liệu này đặc tả yêu cầu phần mềm cho hệ thống AugBridge Commerce, bao gồm quản lý đơn hàng, phân công Supplier, theo dõi trạng thái, xử lý Exception và đồng bộ tracking. Tài liệu là cơ sở để Developer thiết kế, xây dựng hệ thống và để chuẩn bị Test Case, kiểm tra các yêu cầu trước khi triển khai.
 
 ## 1.2 Phạm vi
 
@@ -27,20 +27,19 @@ Mục này bổ sung từ viết tắt và thuật ngữ dùng trong SRS.
 | --- | --- |
 | Webhook | Cơ chế tự động gửi dữ liệu khi có sự kiện mới. |
 | Polling | Cơ chế định kỳ kiểm tra và lấy dữ liệu mới. |
-| Reason Code | Mã xác định nguyên nhân của exception loại X1. |
-| Owner | Người chịu trách nhiệm xử lý exception. |
-| Needs Action | Danh sách exception đang chờ hoặc đang được xử lý. |
-| Supplier Expected Ship Date | Ngày dự kiến supplier bàn giao đơn hàng cho đơn vị vận chuyển. |
+| Reason Code | Mã xác định nguyên nhân của Exception loại X1. |
+| Owner | Người chịu trách nhiệm xử lý Exception. |
+| Needs Action | Danh sách Exception đang chờ hoặc đang được xử lý. |
+| Supplier Expected Ship Date | Ngày dự kiến Supplier bàn giao đơn hàng cho đơn vị vận chuyển. |
 | Assigned Supplier | Supplier thực tế được giao xử lý Order Line. |
 | Ngày hiệu lực của Supplier Mapping | Ngày Supplier Mapping mới bắt đầu được áp dụng. |
 | Product Data | Thông tin sản phẩm do PD quản lý, gồm SKU, Product Type và Standard Artwork. |
 | Status History | Nhật ký ghi nhận trạng thái, người thực hiện và thời điểm thay đổi. |
 | Ngày làm việc / Giờ làm việc | Thời gian dùng để tính ngưỡng xử lý và thời hạn trong hệ thống. |
-| Assumption | Giả định chưa được xác minh, cần kiểm tra trong Discovery. |
 
 ## 1.4 Quy ước trong tài liệu
 
-- **Mã định danh:** FR-xx (functional requirement), NFR-xx (non-functional requirement), BIZ-xx (business requirement), BR-xx (business rule), A-xx (assumption), X1–X4 (exception), UC-xx (use case), I-x (integration), EIR-xx (external interface requirement), API-xx (API, mục 10), ACx (acceptance criteria), OI-xx (open issues), TC-xx (test cases).
+- **Mã định danh:** FR-xx (functional requirement), NFR-xx (non-functional requirement), BIZ-xx (business requirement), BR-xx (business rule), A-xx (assumption), X1–X4 (Exception), UC-xx (use case), I-x (integration), EIR-xx (external interface requirement), API-xx (API, mục 10), ACx (acceptance criteria), OI-xx (open issues), TC-xx (test cases).
 - **Độ ưu tiên:** MoSCoW – Must / Should / Could / Won't (cho release này).
 - **Từ khóa:** “Phải” thể hiện yêu cầu bắt buộc; “nên” thể hiện yêu cầu khuyến nghị.
 - **Thời gian:** Sử dụng định dạng 24 giờ; các mốc thời gian được hiểu theo múi giờ Asia/Ho_Chi_Minh (GMT+7). Ngày làm việc là Thứ Hai–Thứ Sáu, trừ ngày lễ; giờ làm việc từ 08:00 đến 17:00.
@@ -57,11 +56,11 @@ Mục này bổ sung từ viết tắt và thuật ngữ dùng trong SRS.
 
 ## 2.1 Bối cảnh sản phẩm
 
-Dự án đề xuất một hệ thống quản lý tập trung và tự động hóa việc xử lý đơn hàng từ Etsy đến supplier. Mô hình dự kiến gồm ba thành phần chính:
+Dự án đề xuất một hệ thống quản lý tập trung và tự động hóa việc xử lý đơn hàng từ Etsy đến Supplier. Mô hình dự kiến gồm ba thành phần chính:
 
 - **Workspace:** Quản lý tập trung Order, Order Line, SKU, Product Type, Supplier Mapping và Exception. Product Development (PD) quản lý dữ liệu sản phẩm; Customer Support (CS) theo dõi và xử lý đơn hàng; Team Lead giám sát hoạt động vận hành.
-- **Integration Component:** Trao đổi dữ liệu giữa Workspace, Etsy và 3 supplier, gồm nhận đơn, gửi đơn, nhận trạng thái và tracking. Developer phụ trách cấu hình và quản lý thành phần này.
-- **Hệ thống bên ngoài:** Etsy (6 shop) là nơi khách đặt hàng. Ba supplier nhận và xử lý đơn trên hệ thống riêng, sau đó trả trạng thái và tracking qua API.
+- **Integration Component:** Trao đổi dữ liệu giữa Workspace, Etsy và 3 Supplier, gồm nhận đơn, gửi đơn, nhận trạng thái và tracking. Developer phụ trách cấu hình và quản lý thành phần này.
+- **Hệ thống bên ngoài:** Etsy (6 shop) là nơi khách đặt hàng. Ba Supplier nhận và xử lý đơn trên hệ thống riêng, sau đó trả trạng thái và tracking qua API.
 
 ![System Context Diagram](../../assets/vi/system-context.png)
 
@@ -73,8 +72,8 @@ Dự án đề xuất một hệ thống quản lý tập trung và tự động
 | --- | --- |
 | Quản lý dữ liệu sản phẩm | Quản lý SKU, Product Type, Standard Artwork và Supplier Mapping. |
 | Tiếp nhận và kiểm tra đơn hàng | Tiếp nhận đơn từ Etsy, phân loại Standard hoặc Personalized Order Line, kiểm tra thông tin Order Line và Personalized Artwork (nếu cần) trước khi xử lý. |
-| Gán supplier | Tự động gán supplier theo Supplier Mapping và hỗ trợ CS gán lại khi cần. |
-| Theo dõi trạng thái đơn hàng | Cập nhật trạng thái từ supplier và theo dõi tiến độ xử lý Order Line. |
+| Gán Supplier | Tự động gán Supplier theo Supplier Mapping và hỗ trợ CS gán lại khi Supplier từ chối. |
+| Theo dõi trạng thái đơn hàng | Cập nhật trạng thái từ Supplier và theo dõi tiến độ xử lý Order Line. |
 | Quản lý Exception | Phát hiện, phân loại, ưu tiên và hỗ trợ xử lý các Order Line cần can thiệp. |
 | Đồng bộ tracking | Đồng bộ tracking number đầu tiên của Order lên Etsy và ghi nhận lỗi đồng bộ. |
 
@@ -88,31 +87,31 @@ Mục này xác định quyền truy cập Workspace theo từng vai trò.
 | Xem Exception Queue và Status History | Xem | Xem |  | Xem | Xem |  |
 | Cập nhật thông tin Order Line | Sửa |  |  |  |  |  |
 | Quản lý dữ liệu sản phẩm và Supplier Mapping | Xem | Tạo/Sửa |  | Xem |  |  |
-| Xử lý lỗi dữ liệu sản phẩm |  | Sửa |  |  |  |  |
+| Nhận và xử lý Exception thuộc trách nhiệm | Sửa | Sửa |  |  |  |  |
 | Cập nhật Personalized Artwork URL | Xem |  | Tạo/Sửa |  |  |  |
-| Gán lại supplier / chuyển Manual Review | Sửa |  |  |  |  |  |
+| Gán lại Supplier / chuyển Manual Review | Sửa |  |  |  |  |  |
 | Xem Integration Logs |  |  |  |  |  | Admin |
 | Cấu hình Integration |  |  |  |  |  | Admin |
 
 ## 2.4 Môi trường vận hành
 
-Hệ thống dự kiến vận hành trên nền tảng Workspace cloud-based; nền tảng cụ thể chưa được chọn. Người dùng truy cập qua trình duyệt web trên desktop. Hệ thống kết nối với Etsy (6 shop) và 3 supplier qua API. Khối lượng dự kiến lên đến 2.800 đơn/tuần trong mùa cao điểm.
+Hệ thống dự kiến vận hành trên nền tảng Workspace cloud-based; nền tảng cụ thể chưa được chọn. Người dùng truy cập qua trình duyệt web trên desktop. Hệ thống kết nối với Etsy (6 shop) và 3 Supplier qua API. Khối lượng dự kiến lên đến 2.800 đơn/tuần trong mùa cao điểm.
 
 ## 2.5 Ràng buộc thiết kế và triển khai
 
-- Việc tích hợp với Etsy và các supplier phụ thuộc vào API và quyền truy cập được cấp.
+- Việc tích hợp với Etsy và các Supplier phụ thuộc vào API và quyền truy cập được cấp.
 - Nền tảng Workspace phải đáp ứng yêu cầu lưu trữ dữ liệu và hỗ trợ quy trình vận hành.
-- Workspace chỉ lưu và gửi Personalized Artwork URL; file do Designer lưu trên Google Drive. Khả năng supplier nhận URL qua API và truy cập file cần được xác minh trước khi triển khai.
+- Workspace chỉ lưu và gửi Personalized Artwork URL; file do Designer lưu trên Google Drive. Khả năng Supplier nhận URL qua API và truy cập file cần được xác minh trước khi triển khai.
 
 ## 2.6 Giả định và phụ thuộc
 
 | ID | Giả định/phụ thuộc |
 | --- | --- |
 | A-01 | Hệ thống có thể nhận đơn hàng từ 6 shop Etsy qua API hoặc webhook. Nếu không có webhook, hệ thống kiểm tra đơn mới mỗi 15 phút. |
-| A-02 | Cả 3 supplier đều hỗ trợ API. Giả định API có thể nhận đơn hàng, cập nhật trạng thái và tracking. Khả năng nhận Artwork URL qua API và truy cập file Google Drive cần được xác nhận. |
+| A-02 | Cả 3 Supplier đều hỗ trợ API. Giả định API có thể nhận đơn hàng, cập nhật trạng thái và tracking. Khả năng nhận Artwork URL qua API và truy cập file Google Drive cần được xác nhận. |
 | A-03 | PD tạo SKU trên Workspace trước khi đăng sản phẩm lên Etsy. SKU trên Etsy phải khớp với SKU trên Workspace. Mỗi size/màu có SKU riêng. |
 | A-04 | Personalization Details do khách nhập được gửi cùng đơn Etsy dưới dạng văn bản và được dùng để phân loại Order Line. Designer sử dụng thông tin này để tạo Personalized Artwork cho Order Line cần file này. |
-| A-05 | Mỗi supplier cung cấp thời gian sản xuất tiêu chuẩn, tính đến khi bàn giao đơn hàng cho đơn vị vận chuyển. |
+| A-05 | Mỗi Supplier cung cấp thời gian sản xuất tiêu chuẩn, tính đến khi bàn giao đơn hàng cho đơn vị vận chuyển. |
 | A-06 | Hệ thống kiểm tra trạng thái đơn hàng mỗi giờ. Exception mức High chưa có người xử lý sau 2 giờ làm việc sẽ được thông báo cho Team Lead. |
 | A-07 | Nền tảng Workspace được chọn phải đáp ứng nhu cầu lưu trữ và xử lý đơn hàng trong mùa cao điểm. |
 
@@ -124,46 +123,46 @@ Mỗi yêu cầu mô tả một hành vi có thể kiểm tra được của h�
 
 | ID | Nội dung | Mô tả yêu cầu | Tiêu chí chấp nhận | Ưu tiên | Liên quan |
 | --- | --- | --- | --- | --- | --- |
-| FR-01 | Xem và tìm Order Line | Hệ thống phải hiển thị thông tin Order Line và exception liên quan, đồng thời cho phép tìm kiếm theo Etsy Order ID. | **AC1:** Tìm theo Etsy Order ID → hiển thị tất cả Order Line thuộc Order, gồm SKU, Product Type, supplier, trạng thái, tracking và exception đang mở. | Must | BR-01, UC-01 |
-| FR-02 | Phân quyền | Hệ thống phải giới hạn thao tác theo vai trò: PD quản lý dữ liệu sản phẩm và Supplier Mapping; CS xử lý exception và gán lại supplier; Team Lead chỉ xem và nhận thông báo escalation; Designer cập nhật Personalized Artwork URL trên Order Line. | **AC1:** CS hoặc Team Lead sửa SKU/Supplier Mapping, hoặc PD gán lại supplier cho Order Line → hệ thống từ chối thao tác.<br><br>**AC2:** Người dùng thực hiện thao tác ngoài quyền được cấp → hệ thống từ chối và dữ liệu không thay đổi. | Must | BR-02, BR-04, BR-08, BR-13 |
+| FR-01 | Xem và tìm Order Line | Hệ thống phải hiển thị thông tin Order Line và Exception liên quan, đồng thời cho phép tìm kiếm theo Etsy Order ID. | **AC1:** Tìm theo Etsy Order ID → hiển thị tất cả Order Line thuộc Order, gồm SKU, Product Type, Supplier, trạng thái, tracking và Exception đang mở. | Must | BR-01, UC-01 |
+| FR-02 | Phân quyền | Hệ thống phải giới hạn thao tác theo vai trò: PD quản lý dữ liệu sản phẩm và Supplier Mapping; CS xử lý Exception và gán lại Supplier; Team Lead chỉ xem và nhận thông báo escalation; Designer cập nhật Personalized Artwork URL trên Order Line. | **AC1:** CS hoặc Team Lead sửa SKU/Supplier Mapping, hoặc PD gán lại Supplier cho Order Line → hệ thống từ chối thao tác.<br><br>**AC2:** Người dùng thực hiện thao tác ngoài quyền được cấp → hệ thống từ chối và dữ liệu không thay đổi. | Must | BR-02, BR-04, BR-08, BR-13 |
 
 ## 3.2 Dữ liệu sản phẩm và Supplier Mapping
 
 | ID | Nội dung | Mô tả yêu cầu | Tiêu chí chấp nhận | Ưu tiên | Liên quan |
 | --- | --- | --- | --- | --- | --- |
-| FR-03 | Quản lý dữ liệu sản phẩm và Supplier Mapping | Hệ thống phải cho phép PD tạo, cập nhật SKU, Product Type và Supplier Mapping; đồng thời lưu lịch sử thay đổi. | **AC1:** PD tạo hoặc cập nhật SKU → hệ thống lưu Product Type và link Standard Artwork.<br><br>**AC2:** PD thay đổi Supplier Mapping → kết thúc mapping cũ, tạo mapping mới theo ngày hiệu lực và lưu người thực hiện, thời điểm thay đổi. Order Line đã được gán supplier không bị ảnh hưởng. | Must | BR-04, BR-05, BR-06, UC-02 |
-| FR-06 | Gán supplier tự động | Hệ thống phải tự động gán supplier theo Product Type và Supplier Mapping đang hiệu lực tại thời điểm Order Line đạt validation và chuyển sang Ready to send. | **AC1:** Order Line đạt validation và Product Type có mapping đang hiệu lực → gán supplier theo mapping đó và chuyển sang Ready to send. Order Line còn ở New chưa được gán supplier; nếu Supplier Mapping thay đổi trước thời điểm gán, áp dụng mapping mới nhất đang hiệu lực. Sau khi đã gán, supplier không thay đổi khi mapping được cập nhật.<br><br>**AC2:** Product Type không có mapping đang hiệu lực → tạo X1 `NO_ACTIVE_SUPPLIER_MAPPING` cho PD. Sau khi PD bổ sung mapping, hệ thống kiểm tra lại Order Line và tiếp tục xử lý nếu các điều kiện khác đạt. | Must | BR-01, BR-05, BR-06, BR-12 |
-| FR-07 | Gán lại supplier | Hệ thống phải cho phép CS đổi supplier khi supplier hiện tại từ chối Order Line. Supplier mới và lý do thay đổi phải được lưu; Supplier Mapping không thay đổi. | **AC1:** CS gán lại supplier cho Order Line có X1 `SUPPLIER_CANNOT_FULFILL` → CS phải chọn supplier khác và nhập lý do. Hệ thống cập nhật `assigned_supplier_id`, giữ nguyên `supplier_mapping_id`, xóa `submitted_at` và lưu giá trị cũ vào lịch sử.<br><br>**AC2:** Order Line không có X1 `SUPPLIER_CANNOT_FULFILL` hoặc chọn lại supplier đã từ chối → hệ thống từ chối thao tác. | Must | BR-02, BR-07, BR-15, UC-03 |
-| FR-08 | Manual Review | Hệ thống cho phép CS chuyển Order Line sang Manual Review khi không còn supplier phù hợp. | **AC1:** CS chuyển Order Line sang Manual Review → phải nhập ghi chú; Order Line chuyển trạng thái Manual Review và X1 tiếp tục mở với CS là owner.<br><br>**AC2:** Order Line ở Manual Review → không được gửi sang supplier và không tạo X2/X3 trong quá trình kiểm tra hằng giờ. Order Line chỉ tiếp tục khi CS gán supplier phù hợp; hệ thống kiểm tra lại trước khi gửi. | Should | BR-08, BR-12, UC-03 |
+| FR-03 | Quản lý dữ liệu sản phẩm và Supplier Mapping | Hệ thống phải cho phép PD tạo, cập nhật SKU, Product Type và Supplier Mapping; đồng thời lưu lịch sử thay đổi. | **AC1:** PD tạo hoặc cập nhật SKU → hệ thống lưu Product Type và link Standard Artwork.<br><br>**AC2:** PD thay đổi Supplier Mapping → kết thúc mapping cũ, tạo mapping mới theo ngày hiệu lực và lưu người thực hiện, thời điểm thay đổi. Order Line đã được gán Supplier không bị ảnh hưởng. | Must | BR-04, BR-05, BR-06, UC-02 |
+| FR-06 | Gán Supplier tự động | Hệ thống phải tự động gán Supplier theo Product Type và Supplier Mapping đang hiệu lực tại thời điểm Order Line đạt validation và chuyển sang Ready to send. | **AC1:** Order Line đạt validation và Product Type có mapping đang hiệu lực → gán Supplier theo mapping đó và chuyển sang Ready to send. Order Line còn ở New chưa được gán Supplier; nếu Supplier Mapping thay đổi trước thời điểm gán, áp dụng mapping mới nhất đang hiệu lực. Sau khi đã gán, Supplier không thay đổi khi mapping được cập nhật.<br><br>**AC2:** Product Type không có mapping đang hiệu lực → tạo X1 `NO_ACTIVE_SUPPLIER_MAPPING` cho PD. Sau khi PD bổ sung mapping, hệ thống kiểm tra lại Order Line và tiếp tục xử lý nếu các điều kiện khác đạt. | Must | BR-01, BR-05, BR-06, BR-12 |
+| FR-07 | Gán lại Supplier | Hệ thống phải cho phép CS đổi Supplier khi Supplier hiện tại từ chối Order Line. Supplier mới và lý do thay đổi phải được lưu; Supplier Mapping không thay đổi. | **AC1:** CS gán lại Supplier cho Order Line có X1 `SUPPLIER_CANNOT_FULFILL` → CS phải chọn Supplier khác và nhập lý do. Hệ thống cập nhật `assigned_supplier_id`, giữ nguyên `supplier_mapping_id`, xóa `submitted_at` và lưu giá trị cũ vào lịch sử.<br><br>**AC2:** Order Line không có X1 `SUPPLIER_CANNOT_FULFILL` hoặc chọn lại Supplier đã từ chối → hệ thống từ chối thao tác. | Must | BR-02, BR-07, BR-15, UC-03 |
+| FR-08 | Manual Review | Hệ thống cho phép CS chuyển Order Line sang Manual Review khi không còn Supplier phù hợp. | **AC1:** CS chuyển Order Line sang Manual Review → phải nhập ghi chú; Order Line chuyển trạng thái Manual Review và X1 tiếp tục mở với CS là owner.<br><br>**AC2:** Order Line ở Manual Review → không được gửi sang Supplier và không tạo X2/X3 trong quá trình kiểm tra hằng giờ. Order Line chỉ tiếp tục khi CS gán Supplier phù hợp; hệ thống kiểm tra lại trước khi gửi. | Should | BR-08, BR-12, UC-03 |
 
 ## 3.3 Xử lý đơn hàng
 
 | ID | Nội dung | Mô tả yêu cầu | Tiêu chí chấp nhận | Ưu tiên | Liên quan |
 | --- | --- | --- | --- | --- | --- |
 | FR-04 | Nhận đơn Etsy | Hệ thống phải tiếp nhận Order và Order Line từ 6 shop Etsy qua webhook hoặc polling định kỳ. Không tạo trùng Order khi nhận lại dữ liệu. Chỉ nhận Order đã thanh toán và chưa giao. | **AC1:** Etsy có Order mới → tạo Order và các Order Line tương ứng trên Workspace trong vòng 15 phút (Assumption); lưu Etsy Order ID, shop, ship-by date và thông tin từng Order Line.<br><br>**AC2:** Nhận lại cùng Etsy Order ID → không tạo Order hoặc Order Line trùng.<br><br>**AC3:** Etsy cập nhật ship-by date của Order đã tồn tại → cập nhật Order hiện tại, không tạo Order mới. | Must | I-1, A-01 |
-| FR-05 | Kiểm tra Order Line | Hệ thống phải phân loại Order Line theo Personalization Details từ đơn Etsy, sau đó kiểm tra thông tin đơn, SKU, Personalization và artwork tương ứng (Standard Artwork hoặc Personalized Artwork). Khi Order Line có lỗi, hệ thống phải tạo X1 tương ứng và không gửi sang supplier. | **AC1:** Thiếu địa chỉ giao hàng hoặc số lượng không hợp lệ → tạo X1 `MISSING_ORDER_DETAILS` cho CS.<br><br>**AC2:** SKU không tồn tại → tạo X1 `INVALID_SKU` cho PD. Standard Order Line có SKU chưa có link Standard Artwork → tạo X1 `MISSING_ARTWORK` cho PD (Proposed).<br><br>**AC3:** Order Line có Personalization Details hợp lệ từ đơn Etsy → phân loại Personalized. Không có Personalization Details → phân loại Standard và không tạo X1 vì thiếu thông tin này. Đơn có yêu cầu Personalization nhưng nội dung thiếu hoặc không hợp lệ → không phân loại là Standard, tạo X1 `MISSING_PERSONALIZATION` cho CS. Khi CS bổ sung nội dung hợp lệ, Order Line được phân loại Personalized.<br><br>**AC4:** Order Line có nhiều lỗi với reason code khác nhau → tạo một X1 cho mỗi reason code; không tạo trùng cùng reason code khi exception tương ứng còn mở.<br><br>**AC5:** Dữ liệu được sửa và kiểm tra lại đạt → đóng X1 tương ứng. Order Line chỉ được tiếp tục xử lý khi không còn X1 đang mở.<br><br>**AC6:** Personalized Order Line có `artwork_status` chưa là Ready → giữ New, không gửi supplier, không dùng Standard Artwork thay thế và không tạo X1. Khi artwork chuyển sang Ready, hệ thống kiểm tra lại. | Must | BR-06, BR-07, BR-12, BR-13, BR-16, UC-01, UC-03 |
-| FR-15 | Quản lý Personalized Artwork URL | Hệ thống phải cho phép Designer cập nhật Personalized Artwork URL trên Order Line, lưu URL và cập nhật `artwork_status` theo kết quả kiểm tra điều kiện kỹ thuật. | **AC1:** Personalized Order Line chưa có Artwork URL → `artwork_status` là Pending.<br><br>**AC2:** Designer lưu hoặc thay URL trước khi gửi supplier → hệ thống lưu `personalized_artwork_url`, `artwork_updated_at`, `artwork_updated_by`. Sau đó, hệ thống kiểm tra URL có đúng định dạng và truy cập được theo quyền chia sẻ đã thống nhất hay không.<br><br>**AC3:** URL đạt đủ điều kiện → Ready; không đạt một điều kiện bất kỳ → Pending.<br><br>**AC4:** Standard Order Line → không kiểm tra `artwork_status`, dùng Standard Artwork của SKU. | Must | FR-02, BR-06, BR-07, BR-16, UC-01, I-2 |
+| FR-05 | Kiểm tra Order Line | Hệ thống phải phân loại Order Line theo Personalization Details từ đơn Etsy, sau đó kiểm tra thông tin đơn, SKU, Personalization và Artwork tương ứng (Standard Artwork hoặc Personalized Artwork). Khi Order Line có lỗi, hệ thống phải tạo X1 tương ứng và không gửi sang Supplier. | **AC1:** Thiếu địa chỉ giao hàng hoặc số lượng không hợp lệ → tạo X1 `MISSING_ORDER_DETAILS` cho CS.<br><br>**AC2:** SKU không tồn tại → tạo X1 `INVALID_SKU` cho PD. Standard Order Line có SKU chưa có link Standard Artwork → tạo X1 `MISSING_ARTWORK` cho PD.<br><br>**AC3:** Order Line có Personalization Details hợp lệ từ đơn Etsy → phân loại Personalized. Không có Personalization Details → phân loại Standard và không tạo X1 vì thiếu thông tin này. Đơn có yêu cầu Personalization nhưng nội dung thiếu hoặc không hợp lệ → không phân loại là Standard, tạo X1 `MISSING_PERSONALIZATION` cho CS. Khi CS bổ sung nội dung hợp lệ, Order Line được phân loại Personalized.<br><br>**AC4:** Order Line có nhiều lỗi với reason code khác nhau → tạo một X1 cho mỗi reason code; không tạo trùng cùng reason code khi Exception tương ứng còn mở.<br><br>**AC5:** Dữ liệu được sửa và kiểm tra lại đạt → đóng X1 tương ứng. Order Line chỉ được tiếp tục xử lý khi không còn X1 đang mở.<br><br>**AC6:** Personalized Order Line có `artwork_status` chưa là Ready → giữ New, không gửi Supplier, không dùng Standard Artwork thay thế và không tạo X1. Khi Artwork chuyển sang Ready, hệ thống kiểm tra lại. | Must | BR-06, BR-07, BR-12, BR-13, BR-16, UC-01, UC-03 |
+| FR-15 | Quản lý Personalized Artwork URL | Hệ thống phải cho phép Designer cập nhật Personalized Artwork URL trên Order Line, lưu URL và cập nhật `artwork_status` theo kết quả kiểm tra điều kiện kỹ thuật. | **AC1:** Personalized Order Line chưa có Artwork URL → `artwork_status` là Pending.<br><br>**AC2:** Designer lưu hoặc thay URL trước khi gửi Supplier → hệ thống lưu `personalized_artwork_url`, `artwork_updated_at`, `artwork_updated_by`. Sau đó, hệ thống kiểm tra URL có đúng định dạng và truy cập được theo quyền chia sẻ đã thống nhất hay không.<br><br>**AC3:** URL đạt đủ điều kiện → Ready; không đạt một điều kiện bất kỳ → Pending.<br><br>**AC4:** Standard Order Line → không kiểm tra `artwork_status`, dùng Standard Artwork của SKU. | Must | FR-02, BR-06, BR-07, BR-16, UC-01, I-2 |
 
 ## 3.4 Tích hợp với Supplier
 
 | ID | Nội dung | Mô tả yêu cầu | Tiêu chí chấp nhận | Ưu tiên | Liên quan |
 | --- | --- | --- | --- | --- | --- |
-| FR-09 | Gửi Order Line sang supplier | Hệ thống phải gửi Order Line đủ điều kiện qua API, lưu kết quả supplier nhận và chấp nhận đơn, đồng thời xử lý lỗi gửi theo Business Rules. | **AC1:** Order Line ở Ready to send, không có X1 đang mở và chưa có `submitted_at` → được gửi sang supplier. Personalized Order Line phải có artwork Ready và được gửi kèm Personalized Artwork URL (khả năng nhận URL cần xác nhận với supplier).<br><br>**AC2:** Supplier xác nhận đã nhận đơn (RECEIVED) → lưu `submitted_at`, giữ Ready to send và chờ chấp nhận. Supplier chấp nhận (ACCEPTED) trong phản hồi gửi đơn hoặc qua API nhận cập nhật từ supplier → lưu `sent_to_supplier_at` (và `submitted_at` nếu chưa có), chuyển Order Line sang Sent to supplier.<br><br>**AC3:** Supplier từ chối đơn → tạo X1 `SUPPLIER_CANNOT_FULFILL`; không tự gửi lại. Nếu cùng Order Line có X2/X3 đang mở thì đóng các exception này.<br><br>**AC4:** Supplier xác nhận chưa nhận hoặc chưa tạo đơn sau lỗi gửi → ghi log, không tạo X1; chỉ gửi lại sau khi lỗi được xử lý.<br><br>**AC5:** Không xác định được supplier đã nhận đơn hay chưa → ghi log, tạo X1 `SUBMISSION_RESULT_UNKNOWN` và không tự gửi lại. Sau khi CS xác minh:<br>- Supplier đã nhận nhưng chưa chấp nhận → đóng X1, lưu `submitted_at`, giữ Ready to send và chờ phản hồi.<br>- Supplier đã nhận và chấp nhận → đóng X1, lưu `submitted_at` và `sent_to_supplier_at`, chuyển Sent to supplier.<br>- Supplier chưa nhận → đóng X1, không lưu `submitted_at` và cho phép gửi lại. | Must | BR-07, BR-12, BR-15, BR-16, I-2 |
-| FR-10 | Nhận trạng thái và tracking | Hệ thống phải nhận trạng thái, tracking và các mốc ngày từ supplier để cập nhật Order Line. | **AC1:** Supplier cập nhật trạng thái hoặc tracking hợp lệ → cập nhật Order Line và các mốc thời gian tương ứng, gồm `shipped_at` khi chuyển sang Shipped; lưu lịch sử thay đổi.<br><br>**AC2:** Supplier gửi dữ liệu không hợp lệ, hoặc gửi REJECTED sau khi Order Line đã ACCEPTED → ghi log, giữ nguyên dữ liệu và trạng thái hiện tại; không tạo exception và không gán lại supplier.<br><br>**AC3:** Supplier gửi lại trạng thái trùng với trạng thái hiện tại → không cập nhật dữ liệu và không tạo thêm bản ghi Status History.<br><br>**AC4:** Supplier gửi sự kiện có thời điểm cũ hơn trạng thái hiện tại → ghi log, không ghi đè trạng thái mới hơn. | Must | I-3, UC-01 |
+| FR-09 | Gửi Order Line sang Supplier | Hệ thống phải gửi Order Line đủ điều kiện qua API, lưu kết quả Supplier nhận và chấp nhận đơn, đồng thời xử lý lỗi gửi theo Business Rules. | **AC1:** Order Line ở Ready to send, không có X1 đang mở và chưa có `submitted_at` → được gửi sang Supplier. Personalized Order Line phải có Artwork Ready và được gửi kèm Personalized Artwork URL (khả năng nhận URL cần xác nhận với Supplier).<br><br>**AC2:** Supplier xác nhận đã nhận đơn (RECEIVED) → lưu `submitted_at`, giữ Ready to send và chờ chấp nhận. Supplier chấp nhận (ACCEPTED) trong phản hồi gửi đơn hoặc qua API nhận cập nhật từ Supplier → lưu `sent_to_supplier_at` (và `submitted_at` nếu chưa có), chuyển Order Line sang Sent to Supplier.<br><br>**AC3:** Supplier từ chối đơn trước khi chấp nhận → tạo X1 `SUPPLIER_CANNOT_FULFILL`; không tự gửi lại. Nếu cùng Order Line có X2/X3 đang mở thì đóng các Exception này.<br><br>**AC4:** Supplier xác nhận chưa nhận hoặc chưa tạo đơn sau lỗi gửi → ghi log, không tạo X1; chỉ gửi lại sau khi lỗi được xử lý.<br><br>**AC5:** Không xác định được Supplier đã nhận đơn hay chưa → ghi log, tạo X1 `SUBMISSION_RESULT_UNKNOWN` và không tự gửi lại. Sau khi CS xác minh:<br>- Supplier đã nhận nhưng chưa chấp nhận → đóng X1, lưu `submitted_at`, giữ Ready to send và chờ phản hồi.<br>- Supplier đã nhận và chấp nhận → đóng X1, lưu `submitted_at` và `sent_to_supplier_at`, chuyển Sent to Supplier.<br>- Supplier chưa nhận → đóng X1, không lưu `submitted_at` và cho phép gửi lại. | Must | BR-07, BR-12, BR-15, BR-16, I-2 |
+| FR-10 | Nhận trạng thái và tracking | Hệ thống phải nhận trạng thái, tracking và các mốc ngày từ Supplier để cập nhật Order Line. | **AC1:** Supplier cập nhật trạng thái hoặc tracking hợp lệ → cập nhật Order Line và các mốc thời gian tương ứng, gồm `shipped_at` khi chuyển sang Shipped; lưu lịch sử thay đổi.<br><br>**AC2:** Supplier gửi dữ liệu không hợp lệ, hoặc gửi REJECTED sau khi Order Line đã ACCEPTED → ghi log, giữ nguyên dữ liệu và trạng thái hiện tại; không tạo Exception và không gán lại Supplier. Nếu Supplier từ chối sau khi đã ACCEPTED, CS phối hợp với Supplier ngoài Workspace (giới hạn đã biết, xem [tài liệu 04 mục 4.3](04-supporting-analysis.md#43-rủi-ro-và-giới-hạn)).<br><br>**AC3:** Supplier gửi lại trạng thái trùng với trạng thái hiện tại → không cập nhật dữ liệu và không tạo thêm bản ghi Status History.<br><br>**AC4:** Supplier gửi sự kiện có thời điểm cũ hơn trạng thái hiện tại → ghi log, không ghi đè trạng thái mới hơn. | Must | I-3, UC-01 |
 
-## 3.5 Theo dõi đơn hàng và xử lý exception
+## 3.5 Theo dõi đơn hàng và xử lý Exception
 
 | ID | Nội dung | Mô tả yêu cầu | Tiêu chí chấp nhận | Ưu tiên | Liên quan |
 | --- | --- | --- | --- | --- | --- |
-| FR-11 | Theo dõi Stalled và At-risk | Hệ thống phải tự động kiểm tra hằng giờ các Order Line chưa Shipped hoặc Delivered; tạo, cập nhật, chuyển đổi và đóng X2/X3 theo Business Rules. | **AC1:** Order Line vượt thời gian xử lý dự kiến của trạng thái hiện tại (Stalled) → tạo X2 nếu chưa có exception phù hợp. Order Line đã trễ hoặc có nguy cơ trễ ship-by date (At-risk) → tạo X3 nếu chưa có exception phù hợp.<br><br>**AC2:** Order Line vừa Stalled vừa At-risk → chỉ tạo X2. Priority được xác định theo ship-by date.<br><br>**AC3:** Order Line có X1 đang mở → không tạo X2/X3 trên cùng Order Line; cập nhật Priority của exception đang mở theo ship-by date.<br><br>**AC4:** X2 vẫn được giữ khi Order Line còn Stalled, kể cả khi trở thành At-risk. Nếu Order Line không còn Stalled nhưng vẫn At-risk → chuyển X2 thành X3, giữ nguyên owner, trạng thái, lịch sử và escalation timer.<br><br>**AC5:** X1 được đóng nhưng Order Line vẫn Stalled hoặc At-risk → kiểm tra lại ở lần chạy hằng giờ tiếp theo và tạo X2/X3 nếu điều kiện còn tồn tại.<br><br>**AC6:** Order Line không còn Stalled và không At-risk → đóng X2. Order Line không còn At-risk → đóng X3. Order Line chuyển sang Shipped → đóng X2/X3 đang mở và lưu lịch sử, không chuyển X2 thành X3 (cơ chế kích hoạt cần Developer xác nhận). | Must | BR-09, BR-10, BR-11, BR-12, BR-15 |
-| FR-12 | Exception Queue | Hệ thống phải hiển thị exception Open và In Progress, sắp xếp theo Priority và ship-by date. PD và CS xem và xử lý theo quyền. | **AC1:** Mở Needs Action → hiển thị exception Open và In Progress của mọi vai trò; mỗi vai trò chỉ nhận xử lý exception thuộc trách nhiệm của mình.<br><br>**AC2:** Có exception High và Normal → High hiển thị trước; cùng Priority thì sắp theo ship-by date sớm nhất.<br><br>**AC3:** Người dùng đúng vai trò nhận xử lý exception → chuyển sang In Progress và lưu owner. Exception đáp ứng điều kiện đóng → chuyển sang Resolved và rời khỏi queue. | Must | BR-11, BR-13, BR-15 |
-| FR-13 | Escalation | Hệ thống tự động thông báo Team Lead khi exception có Priority High, trạng thái Open và chưa có owner quá 2 giờ làm việc. | **AC1:** Exception có Priority High, trạng thái Open và chưa có owner quá 2 giờ làm việc → thông báo Team Lead một lần. Thời gian được tính từ khi cả ba điều kiện cùng thỏa mãn.<br><br>**AC2:** Exception đã có owner hoặc đã gửi thông báo escalation → không gửi lại. Khi X2 chuyển thành X3, escalation timer được giữ nguyên. | Should | BR-14 |
+| FR-11 | Theo dõi Stalled và At-risk | Hệ thống phải tự động kiểm tra hằng giờ các Order Line chưa Shipped hoặc Delivered; tạo, cập nhật, chuyển đổi và đóng X2/X3 theo Business Rules. | **AC1:** Order Line vượt thời gian xử lý dự kiến của trạng thái hiện tại (Stalled) → tạo X2 nếu chưa có Exception phù hợp. Order Line đã trễ hoặc có nguy cơ trễ ship-by date (At-risk) → tạo X3 nếu chưa có Exception phù hợp.<br><br>**AC2:** Order Line vừa Stalled vừa At-risk → chỉ tạo X2. Priority được xác định theo ship-by date.<br><br>**AC3:** Order Line có X1 đang mở → không tạo X2/X3 trên cùng Order Line; cập nhật Priority của Exception đang mở theo ship-by date.<br><br>**AC4:** X2 vẫn được giữ khi Order Line còn Stalled, kể cả khi trở thành At-risk. Nếu Order Line không còn Stalled nhưng vẫn At-risk → chuyển X2 thành X3, giữ nguyên owner, trạng thái, lịch sử và escalation timer.<br><br>**AC5:** X1 được đóng nhưng Order Line vẫn Stalled hoặc At-risk → kiểm tra lại ở lần chạy hằng giờ tiếp theo và tạo X2/X3 nếu điều kiện còn tồn tại.<br><br>**AC6:** Order Line không còn Stalled và không At-risk → đóng X2. Order Line không còn At-risk → đóng X3. Order Line chuyển sang Shipped → đóng X2/X3 đang mở và lưu lịch sử, không chuyển X2 thành X3 (cơ chế kích hoạt cần Developer xác nhận). | Must | BR-09, BR-10, BR-11, BR-12, BR-15 |
+| FR-12 | Exception Queue | Hệ thống phải hiển thị Exception Open và In Progress, sắp xếp theo Priority và ship-by date. PD và CS xem và xử lý theo quyền. | **AC1:** Mở Needs Action → hiển thị Exception Open và In Progress của mọi vai trò; mỗi vai trò chỉ nhận xử lý Exception thuộc trách nhiệm của mình.<br><br>**AC2:** Có Exception High và Normal → High hiển thị trước; cùng Priority thì sắp theo ship-by date sớm nhất.<br><br>**AC3:** Người dùng đúng vai trò nhận xử lý Exception → chuyển sang In Progress và lưu owner. Exception đáp ứng điều kiện đóng → chuyển sang Resolved và rời khỏi queue. | Must | BR-11, BR-13, BR-15 |
+| FR-13 | Escalation | Hệ thống tự động thông báo Team Lead khi Exception có Priority High, trạng thái Open và chưa có owner quá 2 giờ làm việc. | **AC1:** Exception có Priority High, trạng thái Open và chưa có owner quá 2 giờ làm việc → thông báo Team Lead một lần. Thời gian được tính từ khi cả ba điều kiện cùng thỏa mãn.<br><br>**AC2:** Exception đã có owner hoặc đã gửi thông báo escalation → không gửi lại. Khi X2 chuyển thành X3, escalation timer được giữ nguyên. | Should | BR-14 |
 
 ## 3.6 Đồng bộ tracking
 
 | ID | Nội dung | Mô tả yêu cầu | Tiêu chí chấp nhận | Ưu tiên | Liên quan |
 | --- | --- | --- | --- | --- | --- |
-| FR-14 | Đồng bộ tracking sang Etsy | Hệ thống phải đồng bộ tracking đầu tiên của mỗi Order lên Etsy; các tracking tiếp theo chỉ được lưu trên Workspace. Tạo X4 khi đồng bộ thất bại. | **AC1:** Order Line đầu tiên nhận tracking → lưu `first_tracking_line_id` trên Order. Tracking của Order Line này được chọn để đồng bộ lên Etsy.<br><br>**AC2:** Tracking đầu tiên đồng bộ thành công → lưu `tracking_synced_at`. Khi Order đã có `tracking_synced_at`, tracking của các Order Line tiếp theo chỉ được lưu trên Workspace, không đồng bộ lên Etsy.<br><br>**AC3:** Đồng bộ tracking đầu tiên thất bại → tạo X4; mỗi Order chỉ có tối đa một X4 đang mở. Với HTTP 429, chỉ tính là thất bại khi đã chờ theo `retry-after` và thử lại vẫn không thành công. Nếu áp dụng Integration retry (cần xác nhận), retry thất bại không tạo X4 trùng; retry thành công vẫn giữ X4 mở cho đến khi CS xác minh.<br><br>**AC4:** CS kiểm tra tracking trên Etsy, thêm thủ công nếu cần và xác nhận kèm ghi chú → đóng X4 và lưu `tracking_synced_at` nếu chưa có. | Must | BR-03, BR-12, BR-15, I-4 |
+| FR-14 | Đồng bộ tracking sang Etsy | Hệ thống phải đồng bộ tracking đầu tiên của mỗi Order lên Etsy; các tracking tiếp theo chỉ được lưu trên Workspace. Tạo X4 khi đồng bộ thất bại. | **AC1:** Order Line đầu tiên nhận tracking → lưu `first_tracking_line_id` trên Order. Tracking của Order Line này được chọn để đồng bộ lên Etsy.<br><br>**AC2:** Tracking đầu tiên đồng bộ thành công → lưu `tracking_synced_at`. Khi Order đã có `tracking_synced_at`, tracking của các Order Line tiếp theo chỉ được lưu trên Workspace, không đồng bộ lên Etsy.<br><br>**AC3:** Đồng bộ tracking đầu tiên thất bại → tạo X4; mỗi Order chỉ có tối đa một X4 đang mở. Việc tự động thử lại trước khi tạo X4 cần Developer xác nhận (mục 9.3, I-4).<br><br>**AC4:** CS kiểm tra tracking trên Etsy, thêm thủ công nếu cần và xác nhận kèm ghi chú → đóng X4 và lưu `tracking_synced_at` nếu chưa có. | Must | BR-03, BR-12, BR-15, I-4 |
 
 # 4. Quy tắc nghiệp vụ
 
@@ -171,7 +170,7 @@ Mỗi yêu cầu mô tả một hành vi có thể kiểm tra được của h�
 
 | ID | Quy tắc nghiệp vụ | Áp dụng cho |
 | --- | --- | --- |
-| BR-01 | Mỗi Order Line chỉ được gán cho một Supplier. Các Order Line trong cùng Order có thể thuộc các Supplier khác nhau. | FR-01, FR-06 |
+| BR-01 | Mỗi Order Line chỉ được gán cho một Supplier tại một thời điểm. Các Order Line trong cùng Order có thể thuộc các Supplier khác nhau. | FR-01, FR-06 |
 | BR-02 | Chỉ CS được gán lại Supplier khi Supplier từ chối Order Line (`SUPPLIER_CANNOT_FULFILL`). CS phải chọn Supplier thay thế và nhập lý do. Supplier Mapping không thay đổi. | FR-02, FR-07 |
 | BR-03 | Mỗi Order chỉ đồng bộ tracking đầu tiên lên Etsy, dựa trên Order Line nhận tracking sớm nhất. Các tracking tiếp theo chỉ lưu trên Workspace. Khi `tracking_synced_at` đã có giá trị, không đồng bộ thêm tracking cho Order đó. | FR-14 |
 | BR-04 | Mỗi Product Type chỉ có một Supplier Mapping hiệu lực. Chỉ PD được phép thay đổi Mapping. | FR-02, FR-03 |
@@ -188,15 +187,15 @@ Mỗi yêu cầu mô tả một hành vi có thể kiểm tra được của h�
 | BR-15 | Điều kiện đóng Exception: X1 – lỗi được khắc phục và kiểm tra lại thành công; X2 – Order Line không còn Stalled và At-risk; X3 – Order Line không còn At-risk; X4 – CS xác nhận tracking trên Etsy và nhập ghi chú. X2/X3 cũng đóng khi Order Line chuyển sang Shipped hoặc phát sinh X1. X4 không tự động đóng. | FR-07, FR-09, FR-11, FR-12, FR-14 |
 | BR-16 | Hệ thống phân loại Order Line theo Personalization Details từ đơn Etsy: có Personalization Details hợp lệ là Personalized Order Line và cần Personalized Artwork; không có là Standard Order Line. Nếu đơn có yêu cầu Personalization nhưng nội dung thiếu hoặc không hợp lệ, không phân loại là Standard mà xử lý theo X1 `MISSING_PERSONALIZATION`. Artwork chỉ Ready khi có URL đúng định dạng và truy cập được theo quyền chia sẻ đã thống nhất. Ready không đồng nghĩa với việc Artwork đã đạt yêu cầu về nội dung hoặc chất lượng. | FR-05, FR-09, FR-15 |
 
-## 4.2 Tạo exception và chống trùng lặp
+## 4.2 Tạo Exception và chống trùng lặp
 
-Hệ thống tạo exception theo sự kiện hoặc kiểm tra định kỳ, đồng thời ngăn tạo trùng exception đang mở.
+Hệ thống tạo Exception theo sự kiện hoặc kiểm tra định kỳ, đồng thời ngăn tạo trùng Exception đang mở.
 
 ### 4.2.1 Exception tạo theo sự kiện
 
 | Exception | Khi nào tạo | Không tạo khi | Đóng khi |
 | --- | --- | --- | --- |
-| **X1** | Validation không đạt, supplier từ chối hoặc không xác định được kết quả gửi đơn. | Đã có X1 cùng reason code đang mở trên Order Line. | Lỗi được khắc phục và kiểm tra đạt. Supplier từ chối: đóng sau khi CS gán lại supplier; X1 tiếp tục mở khi Order Line ở Manual Review. Riêng `SUBMISSION_RESULT_UNKNOWN`, CS xác minh và ghi nhận kết quả trước khi đóng X1. |
+| **X1** | Validation không đạt, Supplier từ chối hoặc không xác định được kết quả gửi đơn. | Đã có X1 cùng reason code đang mở trên Order Line. | Lỗi được khắc phục và kiểm tra đạt. Supplier từ chối: đóng sau khi CS gán lại Supplier; X1 tiếp tục mở khi Order Line ở Manual Review. Riêng `SUBMISSION_RESULT_UNKNOWN`, CS xác minh và ghi nhận kết quả trước khi đóng X1. |
 | **X4** | Đồng bộ tracking đầu tiên của Order lên Etsy thất bại. | Order đã có X4 đang mở hoặc đã có `tracking_synced_at`. | CS xác nhận tracking đã có trên Etsy và nhập ghi chú. Hệ thống lưu `tracking_synced_at` nếu chưa có. |
 
 Khi tạo X1, hệ thống đóng các X2/X3 đang mở trên cùng Order Line và lưu lịch sử.
@@ -205,19 +204,19 @@ Khi tạo X1, hệ thống đóng các X2/X3 đang mở trên cùng Order Line v
 
 Hệ thống kiểm tra mỗi giờ các Order Line chưa Shipped hoặc Delivered để tạo, cập nhật, chuyển đổi và đóng X2 (Stalled) và X3 (At-risk). Quy tắc chi tiết xem mục 3.5 và 4.1.
 
-Hình 2 mô tả các trạng thái xử lý chung của exception X1–X4.
+Hình 2 mô tả các trạng thái xử lý chung của Exception X1–X4.
 
 ![Exception State Diagram](../../assets/common/exception-state.png)
 
 *Hình 2. Exception State Diagram*
 
-## 4.3 Loại exception và reason code
+## 4.3 Loại Exception và reason code
 
-### 4.3.1 Loại exception
+### 4.3.1 Loại Exception
 
 | Mã | Tên | Khi nào được tạo | Người xử lý |
 | --- | --- | --- | --- |
-| **X1** | Validation, Mapping hoặc Supplier Error | Order Line không đạt validation, thiếu Supplier Mapping, supplier từ chối hoặc không xác định được kết quả gửi đơn. | PD hoặc CS theo reason code. |
+| **X1** | Validation, Mapping hoặc Supplier Error | Order Line không đạt validation, thiếu Supplier Mapping, Supplier từ chối hoặc không xác định được kết quả gửi đơn. | PD hoặc CS theo reason code. |
 | **X2** | Stalled Order Line | Order Line vượt thời gian xử lý dự kiến của trạng thái hiện tại. | CS |
 | **X3** | At-risk Order Line | Order Line chưa Shipped và đã trễ hoặc có nguy cơ trễ ship-by date. | CS |
 | **X4** | Tracking Synchronization Failure | Đồng bộ tracking đầu tiên của Order lên Etsy thất bại. | CS |
@@ -231,15 +230,15 @@ Hình 2 mô tả các trạng thái xử lý chung của exception X1–X4.
 | `INVALID_SKU` | SKU trên đơn hàng không tồn tại trên Workspace. | PD | Kiểm tra listing Etsy và tạo hoặc sửa dữ liệu SKU trên Workspace. Nếu listing ghi sai SKU: CS xử lý thủ công ngoài Workspace sau khi PD xác nhận SKU đúng. | SKU hợp lệ khi kiểm tra lại. |
 | `MISSING_ARTWORK` | SKU của Standard Order Line chưa có link Standard Artwork. | PD | Bổ sung link Standard Artwork trên Workspace. | SKU có link Standard Artwork. |
 | `NO_ACTIVE_SUPPLIER_MAPPING` | Product Type chưa có Supplier Mapping hiệu lực. | PD | Bổ sung Supplier Mapping trên Workspace. | Product Type có mapping hiệu lực. |
-| `SUPPLIER_CANNOT_FULFILL` | Supplier từ chối Order Line. | CS | Gán supplier khác hoặc chuyển Order Line sang Manual Review. | Gán supplier mới và Order Line đáp ứng điều kiện Ready to send. Nếu vẫn ở Manual Review, X1 tiếp tục mở. |
-| `SUBMISSION_RESULT_UNKNOWN` | Không nhận được phản hồi sau khi gửi Order Line, không rõ supplier đã nhận đơn hay chưa. | CS | Xác minh với supplier, ghi chú và chọn một trong ba kết quả bên dưới. | CS xác minh và ghi nhận kết quả; hệ thống xử lý theo quy tắc tương ứng. |
+| `SUPPLIER_CANNOT_FULFILL` | Supplier từ chối Order Line trước khi chấp nhận đơn. | CS | Gán Supplier khác hoặc chuyển Order Line sang Manual Review. | Gán Supplier mới và Order Line đáp ứng điều kiện Ready to send. Nếu vẫn ở Manual Review, X1 tiếp tục mở. |
+| `SUBMISSION_RESULT_UNKNOWN` | Không nhận được phản hồi sau khi gửi Order Line, không rõ Supplier đã nhận đơn hay chưa. | CS | Xác minh với Supplier, ghi chú và chọn một trong ba kết quả bên dưới. | CS xác minh và ghi nhận kết quả; hệ thống xử lý theo quy tắc tương ứng. |
 
 **Xử lý** `SUBMISSION_RESULT_UNKNOWN`
 
 | Kết quả xác minh | Hệ thống xử lý | X1 |
 | --- | --- | --- |
 | Supplier đã nhận nhưng chưa chấp nhận | Lưu `submitted_at`, giữ Ready to send và không gửi lại. | Đóng |
-| Supplier đã nhận và chấp nhận | Lưu `submitted_at`, `sent_to_supplier_at` và chuyển sang Sent to supplier. | Đóng |
+| Supplier đã nhận và chấp nhận | Lưu `submitted_at`, `sent_to_supplier_at` và chuyển sang Sent to Supplier. | Đóng |
 | Supplier chưa nhận | Cho phép gửi lại, không lưu `submitted_at`. | Đóng |
 
 ### 4.3.3 Phân quyền và dữ liệu liên quan
@@ -251,13 +250,13 @@ Hình 2 mô tả các trạng thái xử lý chung của exception X1–X4.
 | --- | --- | --- | --- | --- |
 | Standard Artwork | File thiết kế chuẩn gắn với SKU. | SKU trên Workspace | PD | `MISSING_ARTWORK`, chỉ áp dụng cho Standard Order Line. |
 | Personalization | Nội dung riêng khách nhập khi đặt đơn. | Order Line | CS | `MISSING_PERSONALIZATION`, khi đơn có yêu cầu Personalization nhưng nội dung thiếu hoặc không hợp lệ. |
-| Personalized Artwork | File thiết kế riêng cho Personalized Order Line. | File trên Google Drive; URL trên Order Line | Designer | Không tạo X1; Order Line giữ New đến khi artwork Ready. |
+| Personalized Artwork | File thiết kế riêng cho Personalized Order Line. | File trên Google Drive; URL trên Order Line | Designer | Không tạo X1; Order Line giữ New đến khi Artwork Ready. |
 
 Việc phân loại Standard hoặc Personalized Order Line dựa trên Personalization Details từ đơn Etsy (BR-16), không dùng cấu hình ở cấp SKU.
 
 # 5. Use Case
 
-Các use case được mô tả theo Order Line, vì mỗi Order Line có supplier và trạng thái riêng.
+Các use case được mô tả theo Order Line, vì mỗi Order Line có Supplier và trạng thái riêng.
 
 ## 5.1 Tổng quan Use Case
 
@@ -271,13 +270,13 @@ Các use case được mô tả theo Order Line, vì mỗi Order Line có suppli
 | --- | --- |
 | **Actor chính** | Etsy (kích hoạt), hệ thống thực hiện xử lý tự động. |
 | **Actor phụ** | Supplier, Designer. |
-| **Mô tả** | Hệ thống tiếp nhận Order từ Etsy, kiểm tra thông tin, gán supplier, gửi đơn và cập nhật trạng thái, tracking từ supplier. |
+| **Mô tả** | Hệ thống tiếp nhận Order từ Etsy, kiểm tra thông tin, gán Supplier, gửi đơn và cập nhật trạng thái, tracking từ Supplier. |
 | **Trigger** | Khách đặt đơn trên Etsy. |
-| **Tiền điều kiện** | • SKU đã được PD tạo trên Workspace, có Product Type và Standard Artwork (với Standard Order Line).<br>• Product Type có Supplier Mapping đang hiệu lực. |
-| **Hậu điều kiện** | **Thành công:** Order Line được cập nhật đến Shipped hoặc Delivered. Tracking đầu tiên của Order được xác nhận trên Etsy và lưu thời điểm đồng bộ.<br>**Chưa hoàn tất:** Order Line giữ trạng thái phù hợp và exception được tạo nếu cần. |
-| **Luồng chính** | 1. Hệ thống nhận Order và tạo Order, Order Line.<br>2. Đọc Personalization Details từ đơn Etsy, phân loại Order Line là Standard hoặc Personalized, sau đó kiểm tra thông tin.<br>3. Gán supplier theo Supplier Mapping và chuyển sang Ready to send.<br>4. Gửi Order Line kèm Artwork URL qua API. Khi supplier xác nhận nhận đơn, lưu thời điểm gửi; khi supplier chấp nhận, chuyển sang Sent to supplier.<br>5. Nhận trạng thái sản xuất, giao hàng và tracking từ supplier.<br>6. Đồng bộ tracking đầu tiên của Order lên Etsy. |
-| **Luồng thay thế** | **2a.** Thiếu hoặc sai thông tin đơn, Personalization, SKU hoặc Standard Artwork → tạo X1. CS hoặc PD xử lý, sau đó hệ thống kiểm tra lại.<br>**2b.** Personalized Order Line có artwork chưa Ready → giữ New và chờ Designer cập nhật Artwork URL; không dùng Standard Artwork thay thế.<br>**3a.** Không có Supplier Mapping → tạo X1. PD bổ sung mapping, sau đó hệ thống kiểm tra lại.<br>**4a.** Supplier từ chối → tạo X1 để CS xử lý và gán lại supplier. |
-| **Luồng ngoại lệ** | **4b.** Gửi thất bại và supplier xác nhận chưa nhận đơn → ghi log; chỉ gửi lại sau khi lỗi được xử lý.<br>**4c.** Không xác định được kết quả gửi → không tự động gửi lại, tạo X1 `SUBMISSION_RESULT_UNKNOWN` để CS xác minh.<br>**4d.** Supplier chưa phản hồi sau ngưỡng thời gian quy định → tạo X2.<br>**6a.** Đồng bộ tracking thất bại → tạo X4 để CS xử lý. |
+| **Tiền điều kiện** | • Etsy shop đã kết nối với Workspace.<br>• Order đã thanh toán và chưa giao. |
+| **Hậu điều kiện** | **Thành công:** Order Line được cập nhật đến Shipped hoặc Delivered. Tracking đầu tiên của Order được xác nhận trên Etsy và lưu thời điểm đồng bộ.<br>**Chưa hoàn tất:** Order Line giữ trạng thái phù hợp và Exception được tạo nếu cần. |
+| **Luồng chính** | 1. Hệ thống nhận Order và tạo Order, Order Line.<br>2. Đọc Personalization Details từ đơn Etsy, phân loại Order Line là Standard hoặc Personalized, sau đó kiểm tra thông tin.<br>3. Gán Supplier theo Supplier Mapping và chuyển sang Ready to send.<br>4. Gửi Order Line kèm Artwork URL qua API. Khi Supplier xác nhận nhận đơn, lưu thời điểm gửi; khi Supplier chấp nhận, chuyển sang Sent to Supplier.<br>5. Nhận trạng thái sản xuất, giao hàng và tracking từ Supplier.<br>6. Đồng bộ tracking đầu tiên của Order lên Etsy. |
+| **Luồng thay thế** | **2a.** Thiếu hoặc sai thông tin đơn, Personalization, SKU hoặc Standard Artwork → tạo X1. CS hoặc PD xử lý, sau đó hệ thống kiểm tra lại.<br>**2b.** Personalized Order Line có Artwork chưa Ready → giữ New và chờ Designer cập nhật Artwork URL; không dùng Standard Artwork thay thế.<br>**3a.** Không có Supplier Mapping → tạo X1. PD bổ sung mapping, sau đó hệ thống kiểm tra lại.<br>**4a.** Supplier từ chối → tạo X1 để CS xử lý và gán lại Supplier. |
+| **Luồng ngoại lệ** | **4b.** Gửi thất bại và Supplier xác nhận chưa nhận đơn → ghi log; chỉ gửi lại sau khi lỗi được xử lý.<br>**4c.** Không xác định được kết quả gửi → không tự động gửi lại, tạo X1 `SUBMISSION_RESULT_UNKNOWN` để CS xác minh.<br>**4d.** Supplier chưa phản hồi sau ngưỡng thời gian quy định → tạo X2.<br>**6a.** Đồng bộ tracking thất bại → tạo X4 để CS xử lý. |
 
 ### 5.1.2 UC-02 – Quản lý Supplier Mapping
 
@@ -285,11 +284,11 @@ Các use case được mô tả theo Order Line, vì mỗi Order Line có suppli
 | --- | --- |
 | **Actor chính** | Product Development (PD). |
 | **Actor phụ** | Hệ thống. |
-| **Mô tả** | PD tạo hoặc thay đổi supplier được áp dụng cho từng Product Type. |
+| **Mô tả** | PD tạo hoặc thay đổi Supplier được áp dụng cho từng Product Type. |
 | **Trigger** | PD mở chức năng Supplier Mapping. |
-| **Tiền điều kiện** | • PD đã đăng nhập.<br>• PD có quyền quản lý Supplier Mapping. |
-| **Hậu điều kiện** | Mapping mới được lưu cùng người thực hiện và thời điểm thay đổi. Order Line được gán từ ngày hiệu lực sử dụng mapping mới; Order Line từ Ready to send trở đi giữ nguyên supplier đã gán. |
-| **Luồng chính** | 1. PD mở Supplier Mapping và chọn Product Type.<br>2. Chọn supplier và ngày bắt đầu áp dụng.<br>3. Hệ thống kết thúc mapping cũ và lưu mapping mới. |
+| **Tiền điều kiện** | • Người dùng đã đăng nhập Workspace. |
+| **Hậu điều kiện** | Mapping mới được lưu cùng người thực hiện và thời điểm thay đổi. Order Line được gán từ ngày hiệu lực sử dụng mapping mới; Order Line từ Ready to send trở đi giữ nguyên Supplier đã gán. |
+| **Luồng chính** | 1. PD mở Supplier Mapping và chọn Product Type.<br>2. Chọn Supplier và ngày bắt đầu áp dụng.<br>3. Hệ thống kết thúc mapping cũ và lưu mapping mới. |
 | **Luồng thay thế** | **2a.** Người dùng không có quyền PD → hệ thống từ chối thao tác.<br>**3a.** Có Order Line đang chờ do thiếu mapping → hệ thống kiểm tra lại các Order Line này sau khi mapping mới được tạo. |
 
 ### 5.1.3 UC-03 – Xử lý Exception
@@ -298,12 +297,12 @@ Các use case được mô tả theo Order Line, vì mỗi Order Line có suppli
 | --- | --- |
 | **Actor chính** | Customer Support (CS), Product Development (PD). |
 | **Actor phụ** | Team Lead, Supplier. |
-| **Mô tả** | CS và PD tiếp nhận, xử lý exception theo trách nhiệm. Team Lead nhận thông báo khi cần escalation; supplier phối hợp xác minh khi cần. |
-| **Trigger** | Hệ thống tạo exception từ sự kiện phát sinh (X1, X4) hoặc kiểm tra định kỳ (X2, X3). |
+| **Mô tả** | CS và PD tiếp nhận, xử lý Exception theo trách nhiệm. Team Lead nhận thông báo khi cần escalation; Supplier phối hợp xác minh khi cần. |
+| **Trigger** | Hệ thống tạo Exception từ sự kiện phát sinh (X1, X4) hoặc kiểm tra định kỳ (X2, X3). |
 | **Tiền điều kiện** | Exception được tạo ở trạng thái Open trong Exception Queue. |
-| **Hậu điều kiện** | **Thành công:** Exception chuyển sang Resolved và rời khỏi danh sách cần xử lý.<br>**Chưa hoàn tất:** Exception tiếp tục ở In Progress. Nếu không có supplier phù hợp, Order Line được chuyển sang Manual Review. |
-| **Luồng chính** | 1. Người dùng mở danh sách Needs Action.<br>2. Nhận exception phù hợp với vai trò; exception chuyển sang In Progress.<br>3. Xử lý theo loại exception:<br>- Lỗi thông tin đơn hoặc Personalization: CS cập nhật thông tin.<br>- Lỗi SKU, Standard Artwork hoặc Mapping: PD cập nhật trên Workspace.<br>- X2, X3: CS liên hệ supplier hoặc khách hàng nếu cần.<br>- X4: CS kiểm tra tracking trên Etsy, bổ sung thủ công nếu cần và xác nhận.<br>- `SUBMISSION_RESULT_UNKNOWN`: CS xác minh với supplier và ghi nhận kết quả.<br>4. Hệ thống đóng exception khi đáp ứng điều kiện xử lý. |
-| **Luồng thay thế** | **3a.** Supplier từ chối nhưng còn supplier phù hợp → CS gán supplier khác. Order Line quay lại bước gửi supplier của UC-01.<br>**3b.** Không còn supplier phù hợp → CS chuyển Order Line sang Manual Review và ghi chú lý do. X1 tiếp tục ở trạng thái In Progress. |
+| **Hậu điều kiện** | **Thành công:** Exception chuyển sang Resolved và rời khỏi danh sách cần xử lý.<br>**Chưa hoàn tất:** Exception tiếp tục ở In Progress. Nếu không có Supplier phù hợp, Order Line được chuyển sang Manual Review. |
+| **Luồng chính** | 1. Người dùng mở danh sách Needs Action.<br>2. Nhận Exception phù hợp với vai trò; Exception chuyển sang In Progress.<br>3. Xử lý theo loại Exception:<br>- Lỗi thông tin đơn hoặc Personalization: CS cập nhật thông tin.<br>- Lỗi SKU, Standard Artwork hoặc Mapping: PD cập nhật trên Workspace.<br>- X2, X3: CS liên hệ Supplier hoặc khách hàng nếu cần.<br>- X4: CS kiểm tra tracking trên Etsy, bổ sung thủ công nếu cần và xác nhận.<br>- `SUBMISSION_RESULT_UNKNOWN`: CS xác minh với Supplier và ghi nhận kết quả.<br>4. Hệ thống đóng Exception khi đáp ứng điều kiện xử lý. |
+| **Luồng thay thế** | **3a.** Supplier từ chối nhưng còn Supplier phù hợp → CS gán Supplier khác. Order Line quay lại bước gửi Supplier của UC-01.<br>**3b.** Không còn Supplier phù hợp → CS chuyển Order Line sang Manual Review và ghi chú lý do. X1 tiếp tục ở trạng thái In Progress. |
 | **Luồng ngoại lệ** | **2a.** Exception mức High chưa có người xử lý quá 2 giờ làm việc → hệ thống thông báo Team Lead một lần. |
 
 ## 5.2 Vòng đời Order Line
@@ -311,21 +310,21 @@ Các use case được mô tả theo Order Line, vì mỗi Order Line có suppli
 | Trạng thái | Ý nghĩa | Được thiết lập bởi | Thời gian kỳ vọng |
 | --- | --- | --- | --- |
 | New | Vừa nhận từ Etsy, đang chờ kiểm tra, xử lý lỗi X1 hoặc chờ Personalized Artwork ở trạng thái Ready. | Hệ thống | Chờ kiểm tra: 15 phút *(Assumption)*. Chờ Personalized Artwork: chưa có ngưỡng; không tạo X2. |
-| Ready to send | Đã qua kiểm tra và được gán supplier. Đang chờ gửi đơn, supplier phản hồi hoặc CS xử lý X1. | Hệ thống | Chưa gửi thành công: chưa có ngưỡng; không tạo X2. Đã gửi, chờ supplier chấp nhận: 1 ngày làm việc kể từ `submitted_at`. |
-| Sent to supplier | Supplier đã chấp nhận đơn nhưng chưa xác nhận bắt đầu sản xuất. | Hệ thống | Chưa có ngưỡng; không tạo X2. |
-| In production | Supplier xác nhận đang sản xuất. | Supplier API | Theo thời gian sản xuất tiêu chuẩn của supplier. |
+| Ready to send | Đã qua kiểm tra và được gán Supplier. Đang chờ gửi đơn, Supplier phản hồi hoặc CS xử lý X1. | Hệ thống | Chưa gửi thành công: chưa có ngưỡng; không tạo X2. Đã gửi, chờ Supplier chấp nhận: 1 ngày làm việc kể từ `submitted_at`. |
+| Sent to Supplier | Supplier đã chấp nhận đơn nhưng chưa xác nhận bắt đầu sản xuất. | Hệ thống | Chưa có ngưỡng; không tạo X2. |
+| In production | Supplier xác nhận đang sản xuất. | Supplier API | Theo thời gian sản xuất tiêu chuẩn của Supplier. |
 | Shipped | Supplier đã bàn giao đơn cho đơn vị vận chuyển và cung cấp tracking. | Supplier API | Không áp dụng. |
-| Delivered | Đơn hàng đã được giao đến khách, nếu supplier cung cấp trạng thái này. | Supplier API | Không áp dụng. |
-| Manual Review | Không còn supplier phù hợp. Order Line dừng ở trạng thái này và chỉ tiếp tục khi CS gán lại supplier. | CS | Không áp dụng. X1 tiếp tục mở trong thời gian chờ xử lý. |
+| Delivered | Đơn hàng đã được giao đến khách, nếu Supplier cung cấp trạng thái này. | Supplier API | Không áp dụng. |
+| Manual Review | Không còn Supplier phù hợp. Order Line dừng ở trạng thái này và chỉ tiếp tục khi CS gán lại Supplier. | CS | Không áp dụng. X1 tiếp tục mở trong thời gian chờ xử lý. |
 
 # 6. Yêu cầu giao diện người dùng
 
 ## 6.1 Quy tắc chung
 
-- Giao diện gồm các màn hình quản lý Order, exception, dữ liệu sản phẩm (Product Data) và Supplier Mapping.
+- Giao diện gồm các màn hình quản lý Order, Exception, dữ liệu sản phẩm (Product Data) và Supplier Mapping.
 - Người dùng chỉ được xem và thao tác theo quyền của vai trò tại mục 2.3.
 - Các thao tác và điều kiện xử lý tuân theo Functional Requirements và Business Rules.
-- Wireframe là bản low-fidelity, chỉ mô tả bố cục và thành phần chức năng, chưa phải thiết kế giao diện cuối cùng.
+- Wireframe là bản low-fidelity, chỉ mô tả bố cục và thành phần chức năng, chưa phải thiết kế giao diện cuối cùng. Dữ liệu trong hình chỉ là ví dụ.
 - Nền tảng triển khai giao diện chưa được xác nhận.
 
 ## 6.2 Danh sách màn hình
@@ -333,34 +332,34 @@ Các use case được mô tả theo Order Line, vì mỗi Order Line có suppli
 | Màn hình | Người dùng chính | Mục đích |
 | --- | --- | --- |
 | Screen 1 · Order Management | CS, PD, Designer, Team Lead, Management | Tra cứu Order, xem thông tin Order Line và theo dõi trạng thái xử lý. Team Lead và Management chỉ xem. |
-| Screen 2a · Exception Queue | CS, PD, Team Lead, Management | Theo dõi, lọc và nhận các exception cần xử lý. Team Lead và Management chỉ xem. |
-| Screen 2b · Exception Details | CS, PD | Xem chi tiết exception và thực hiện thao tác xử lý theo quyền. |
+| Screen 2a · Exception Queue | CS, PD, Team Lead, Management | Theo dõi, lọc và nhận các Exception cần xử lý. Team Lead và Management chỉ xem. |
+| Screen 2b · Exception Details | CS, PD | Xem chi tiết Exception và thực hiện thao tác xử lý theo quyền. |
 | Screen 3 · Supplier Mapping | PD, CS, Team Lead | Xem, cập nhật và theo dõi lịch sử Supplier Mapping. PD được cập nhật; CS và Team Lead chỉ xem. |
-| Screen 4 · Product Data | PD, CS, Team Lead | Xem và cập nhật SKU, Product Type và Standard Artwork; xem supplier theo Supplier Mapping của Product Type. PD được thêm và sửa; CS và Team Lead chỉ xem. |
+| Screen 4 · Product Data | PD, CS, Team Lead | Xem và cập nhật SKU, Product Type và Standard Artwork; xem Supplier theo Supplier Mapping của Product Type. PD được thêm và sửa; CS và Team Lead chỉ xem. |
 
 **Màn hình và thành phần hỗ trợ**
 
 - **Order Line Details:** Xem thông tin chi tiết Order Line, trạng thái, tracking và lịch sử xử lý; Designer cập nhật Personalized Artwork URL và xem trạng thái Pending hoặc Ready.
-- **Submission Result Modal:** Ghi nhận kết quả xác minh khi không rõ supplier đã nhận đơn hay chưa.
-- **Supplier Reassignment Modal:** Chọn supplier thay thế và nhập lý do khi supplier từ chối Order Line.
+- **Submission Result Modal:** Ghi nhận kết quả xác minh khi không rõ Supplier đã nhận đơn hay chưa.
+- **Supplier Reassignment Modal:** Chọn Supplier thay thế và nhập lý do khi Supplier từ chối Order Line.
 
 ## 6.3 Wireframes
 
 ![Screen 1 · Order Management](../../assets/vi/wireframe-1-order-management.png)
 
-*Hình 4. Wireframe – Screen 1 · Order Management*
+*Hình 4. Wireframe – Screen 1: Order Management*
 
 ![Screen 2 · Exception Queue và Exception Details](../../assets/vi/wireframe-2-exception-details.png)
 
-*Hình 5. Wireframe – Screen 2 · Exception Queue và Exception Details*
+*Hình 5. Wireframe – Screen 2: Exception Queue và Exception Details*
 
 ![Screen 3 · Supplier Mapping](../../assets/vi/wireframe-3-supplier-mapping.png)
 
-*Hình 6. Wireframe – Screen 3 · Supplier Mapping*
+*Hình 6. Wireframe – Screen 3: Supplier Mapping*
 
 ![Screen 4 · Product Data](../../assets/vi/wireframe-4-product-data.png)
 
-*Hình 7. Wireframe – Screen 4 · Product Data*
+*Hình 7. Wireframe – Screen 4: Product Data*
 
 # 7. Yêu cầu dữ liệu
 
@@ -370,11 +369,11 @@ Các use case được mô tả theo Order Line, vì mỗi Order Line có suppli
 | --- | --- | --- |
 | Shop | Shop bán hàng trên Etsy. | shop_id, shop_name |
 | Order | Đơn hàng nhận từ Etsy. | order_id, etsy_order_id (duy nhất), shop_id, ship_by_date, customer_name, shipping_address, first_tracking_line_id, tracking_synced_at |
-| Order Line | Mỗi sản phẩm trong Order là một Order Line, được gán supplier riêng. | Xem mục 7.3 |
+| Order Line | Mỗi sản phẩm trong Order là một Order Line, được gán Supplier riêng. | Xem mục 7.3 |
 | SKU | Mã sản phẩm do PD quản lý trên Workspace. | sku_id, product_type_id, shop_id, standard_artwork_link |
-| Product Type | Loại sản phẩm dùng để gán supplier. | product_type_id, product_type_name |
+| Product Type | Loại sản phẩm dùng để gán Supplier. | product_type_id, product_type_name |
 | Supplier | Nhà cung cấp sản xuất và giao hàng. | supplier_id, supplier_name, standard_production_days |
-| Supplier Mapping | Liên kết Product Type với supplier theo thời gian hiệu lực. | mapping_id, product_type_id, supplier_id, start_date, end_date, created_by, created_at |
+| Supplier Mapping | Liên kết Product Type với Supplier theo thời gian hiệu lực. | mapping_id, product_type_id, supplier_id, start_date, end_date, created_by, created_at |
 | Exception | Vấn đề cần xử lý, gắn với một Order Line. X4 gắn với Order Line có tracking đầu tiên của Order. | Xem mục 7.3 |
 | Status History | Lịch sử thay đổi của Order Line và Exception, phân biệt qua `record_type` và `record_id`. | history_id, record_type, record_id, field, old_value, new_value, changed_by, changed_at |
 
@@ -403,36 +402,36 @@ Các use case được mô tả theo Order Line, vì mỗi Order Line có suppli
 | `line_id` | ID của Order Line trên Workspace. | Có | Hệ thống tự sinh. |
 | `order_id` | Order chứa Order Line. | Có | Liên kết với Order tương ứng. |
 | `etsy_transaction_id` | Mã transaction của Order Line trên Etsy. | Có | Duy nhất. Dùng để không tạo trùng Order Line khi nhận lại đơn (mục 9.1). |
-| `sku_id` | SKU được đặt. | Có | Phải tồn tại trên Workspace. |
+| `sku_id` | SKU được đặt. | Có | Phải tồn tại trên Workspace; nếu không, tạo X1 `INVALID_SKU`. |
 | `quantity` | Số lượng sản phẩm. | Có | Từ 1 trở lên. |
-| `personalization` | Nội dung khách nhập. | Có điều kiện | Dùng để phân loại Order Line (BR-16). Gửi nguyên nội dung cho supplier. Chỉ lấy nội dung khách nhập ở trường Personalization của Etsy. |
+| `personalization` | Nội dung khách nhập. | Có điều kiện | Dùng để phân loại Order Line (BR-16). Gửi nguyên nội dung cho Supplier. Chỉ lấy nội dung khách nhập ở trường Personalization của Etsy. |
 | `personalized_artwork_url` | URL file Personalized Artwork trên Google Drive. | Với Personalized Order Line | Designer cập nhật. Không thay bằng Standard Artwork. Workspace chỉ lưu URL, không lưu file. |
 | `artwork_status` | Trạng thái Personalized Artwork: Pending hoặc Ready. | Với Personalized Order Line | Hệ thống cập nhật theo kết quả kiểm tra Artwork URL. Để trống với Standard Order Line. |
 | `artwork_updated_at` | Thời điểm cập nhật Artwork URL gần nhất. | Khi có Artwork URL | Hệ thống tự ghi khi lưu URL. |
 | `artwork_updated_by` | Người cập nhật Artwork URL gần nhất. | Khi có Artwork URL | Hệ thống tự ghi theo tài khoản Designer. |
-| `supplier_mapping_id` | Supplier Mapping dùng để chọn supplier ban đầu. | Từ Ready to send | Không thay đổi khi CS gán lại supplier. |
-| `assigned_supplier_id` | Supplier hiện được gán cho Order Line. | Từ Ready to send | Ban đầu lấy từ mapping; thay đổi khi CS gán lại supplier. |
-| `reassignment_reason` | Lý do thay đổi supplier. | Khi gán lại | `OUT_OF_STOCK`, `DESTINATION_NOT_SUPPORTED` hoặc `OTHER`. |
-| `status`, `status_since` | Trạng thái và thời điểm bắt đầu trạng thái. | Có | Theo vòng đời Order Line ở mục 5.2. Dùng để xác định thời gian Stalled và ngày dự kiến bàn giao khi In production (BR-09); riêng thời gian chờ supplier chấp nhận tính từ `submitted_at`. |
-| `submitted_at` | Thời điểm supplier xác nhận đã nhận đơn. | Khi đã gửi thành công | Dùng tính thời gian chờ supplier chấp nhận. Xóa khi CS gán lại supplier; lịch sử cũ được lưu. |
-| `sent_to_supplier_at` | Thời điểm supplier chấp nhận đơn. | Từ Sent to supplier | Lưu để truy vết, không dùng để tính `supplier_expected_ship_date`. |
-| `supplier_expected_ship_date` | Ngày supplier dự kiến bàn giao hàng cho đơn vị vận chuyển. | Khi xác định được supplier | Tính theo BR-09, cập nhật mỗi giờ khi Order Line chưa In production. Khác `Order.ship_by_date` (hạn gửi hàng theo Etsy). |
-| `tracking_number`, `shipped_at` | Mã vận đơn và thời điểm bàn giao cho đơn vị vận chuyển. | Khi Shipped | Nhận từ supplier. |
-| `carrier_name` | Đơn vị vận chuyển do supplier trả về. | Khi Shipped | Nhận từ supplier; dùng khi đồng bộ tracking lên Etsy. |
+| `supplier_mapping_id` | Supplier Mapping dùng để chọn Supplier ban đầu. | Từ Ready to send | Không thay đổi khi CS gán lại Supplier. |
+| `assigned_supplier_id` | Supplier hiện được gán cho Order Line. | Từ Ready to send | Ban đầu lấy từ mapping; thay đổi khi CS gán lại Supplier. |
+| `reassignment_reason` | Lý do thay đổi Supplier. | Khi gán lại | `OUT_OF_STOCK`, `DESTINATION_NOT_SUPPORTED` hoặc `OTHER`. |
+| `status`, `status_since` | Trạng thái và thời điểm bắt đầu trạng thái. | Có | Theo vòng đời Order Line ở mục 5.2. Dùng để xác định thời gian Stalled và ngày dự kiến bàn giao khi In production (BR-09); riêng thời gian chờ Supplier chấp nhận tính từ `submitted_at`. |
+| `submitted_at` | Thời điểm Supplier xác nhận đã nhận đơn. | Khi đã gửi thành công | Dùng tính thời gian chờ Supplier chấp nhận. Xóa khi CS gán lại Supplier; lịch sử cũ được lưu. |
+| `sent_to_supplier_at` | Thời điểm Supplier chấp nhận đơn. | Từ Sent to Supplier | Lưu để truy vết, không dùng để tính `supplier_expected_ship_date`. |
+| `supplier_expected_ship_date` | Ngày Supplier dự kiến bàn giao hàng cho đơn vị vận chuyển. | Khi xác định được Supplier | Tính theo BR-09, cập nhật mỗi giờ khi Order Line chưa In production. Khác `Order.ship_by_date` (hạn gửi hàng theo Etsy). |
+| `tracking_number`, `shipped_at` | Mã vận đơn và thời điểm bàn giao cho đơn vị vận chuyển. | Khi Shipped | Nhận từ Supplier. |
+| `carrier_name` | Đơn vị vận chuyển do Supplier trả về. | Khi Shipped | Nhận từ Supplier; dùng khi đồng bộ tracking lên Etsy. |
 
 **Exception**
 
 | Trường | Mô tả | Bắt buộc | Quy tắc |
 | --- | --- | --- | --- |
-| `exception_id` | ID duy nhất của exception. | Có | Hệ thống tự sinh. |
+| `exception_id` | ID duy nhất của Exception. | Có | Hệ thống tự sinh. |
 | `line_id` | Order Line liên quan. | Có | Liên kết với Order Line tương ứng. X4 gắn với Order Line có tracking đầu tiên (Order.first_tracking_line_id). |
-| `type` | Loại exception. | Có | X1, X2, X3, X4. X2 có thể chuyển thành X3. |
+| `type` | Loại Exception. | Có | X1, X2, X3, X4. X2 có thể chuyển thành X3. |
 | `reason_code` | Lý do cụ thể của X1. | Khi là X1 | Theo danh sách reason code tại mục 4.3. |
-| `responsible_role` | Vai trò chịu trách nhiệm xử lý. | Có | CS hoặc PD, xác định theo loại exception và reason code (mục 4.3.2). |
+| `responsible_role` | Vai trò chịu trách nhiệm xử lý. | Có | CS hoặc PD, xác định theo loại Exception và reason code (mục 4.3.2). |
 | `priority` | Mức độ ưu tiên. | Có | High hoặc Normal. |
 | `exception_status` | Trạng thái xử lý. | Có | Open, In Progress hoặc Resolved. |
 | `owner` | Người tiếp nhận xử lý. | Khi In Progress | Phải thuộc vai trò chịu trách nhiệm. Giữ lịch sử người xử lý. |
-| `raised_at`, `resolved_at` | Thời điểm tạo và đóng exception. | `raised_at` có | `resolved_at` được ghi khi chuyển sang Resolved. |
+| `raised_at`, `resolved_at` | Thời điểm tạo và đóng Exception. | `raised_at` có | `resolved_at` được ghi khi chuyển sang Resolved. |
 | `note` | Ghi chú xử lý và kết quả. | Có điều kiện | Bắt buộc khi chuyển Manual Review, đóng X4 hoặc xác minh X1 `SUBMISSION_RESULT_UNKNOWN`. |
 
 # 8. Yêu cầu giao diện ngoài
@@ -461,7 +460,7 @@ Mục này mô tả cách AugBridge tương tác với người dùng và các h
 **Yêu cầu chung:**
 
 - **EIR-12:** Mỗi kết nối sử dụng tài khoản hoặc ứng dụng được cấp quyền riêng. Etsy Open API v3 sử dụng OAuth 2.0. API key và token không được lưu trong các bảng dữ liệu nghiệp vụ.
-- **EIR-13:** Khi gửi Order Line, hệ thống cung cấp Etsy Order ID và Order Line ID làm mã tham chiếu. Khả năng chống gửi trùng của supplier cần xác nhận trong Discovery. Khi chưa rõ kết quả gửi, hệ thống không tự gửi lại.
+- **EIR-13:** Khi gửi Order Line, hệ thống cung cấp Etsy Order ID và Order Line ID làm mã tham chiếu. Khả năng chống gửi trùng của Supplier cần xác nhận trong Discovery. Khi chưa rõ kết quả gửi, hệ thống không tự gửi lại.
 - **EIR-14:** Lỗi tích hợp được ghi vào Integration Logs, gồm thời điểm, hệ thống liên quan, Order/Order Line và thông tin lỗi cần thiết. Không ghi API key hoặc access token.
 
 ## 8.3 Giao diện truyền thông
@@ -481,8 +480,8 @@ Mục này mô tả cách AugBridge tương tác với người dùng và các h
 | ID | Nguồn → Đích | Dữ liệu chính | Trigger / thời điểm | Kết quả mong đợi | Khi xảy ra lỗi |
 | --- | --- | --- | --- | --- | --- |
 | I-1 | Etsy → Workspace | Order ID, shop, ship-by date, thông tin khách hàng, SKU, số lượng và Personalization. | Khi Etsy có đơn mới; nhận qua webhook hoặc kiểm tra định kỳ 15 phút/lần (Assumption). | Tạo Order và các Order Line tương ứng. Không tạo trùng Order đã tồn tại; chỉ cập nhật ship-by date nếu có thay đổi. | Ghi log, thông báo Developer và lấy lại đơn ở lần kiểm tra tiếp theo. Đối chiếu số đơn theo từng shop hằng ngày để phát hiện đơn bị thiếu. |
-| I-2 | Workspace → Supplier | Order ID, Order Line, mã sản phẩm của supplier, số lượng, Personalization, Artwork URL (Standard hoặc Personalized) và địa chỉ giao hàng. | Khi Order Line đủ điều kiện gửi supplier. | Supplier xác nhận nhận đơn, sau đó chấp nhận hoặc từ chối kèm lý do. | • Supplier từ chối: tạo X1.<br>• Supplier xác nhận chưa tạo đơn: ghi log; chỉ gửi lại sau khi lỗi được xử lý.<br>• Supplier báo đơn đã tồn tại: nếu đúng Order Line đã gửi thì không gửi lại và chờ cập nhật trạng thái.<br>• Không xác định được kết quả: tạo X1 `SUBMISSION_RESULT_UNKNOWN`, không tự gửi lại.<br>• Quá thời gian chờ: tạo X2. |
-| I-3 | Supplier → Workspace | Trạng thái đơn, tracking number, đơn vị vận chuyển và các mốc thời gian. | Khi supplier cập nhật trạng thái. | Cập nhật trạng thái và tracking tương ứng cho Order Line. | Ghi log lỗi; giữ nguyên dữ liệu hiện tại của Order Line. |
+| I-2 | Workspace → Supplier | Order ID, Order Line, mã sản phẩm của Supplier, số lượng, Personalization, Artwork URL (Standard hoặc Personalized) và địa chỉ giao hàng. | Khi Order Line đủ điều kiện gửi Supplier. | Supplier xác nhận nhận đơn, sau đó chấp nhận hoặc từ chối kèm lý do. | • Supplier từ chối: tạo X1.<br>• Supplier xác nhận chưa tạo đơn: ghi log; chỉ gửi lại sau khi lỗi được xử lý.<br>• Supplier báo đơn đã tồn tại: nếu đúng Order Line đã gửi thì không gửi lại và chờ cập nhật trạng thái.<br>• Không xác định được kết quả: tạo X1 `SUBMISSION_RESULT_UNKNOWN`, không tự gửi lại.<br>• Quá thời gian chờ: tạo X2. |
+| I-3 | Supplier → Workspace | Trạng thái đơn, tracking number, đơn vị vận chuyển và các mốc thời gian. | Khi Supplier cập nhật trạng thái. | Cập nhật trạng thái và tracking tương ứng cho Order Line. | Ghi log lỗi; giữ nguyên dữ liệu hiện tại của Order Line. |
 | I-4 | Workspace → Etsy | Tracking number đầu tiên của Order và đơn vị vận chuyển. | Khi Order Line đầu tiên trong Order nhận tracking. | Đồng bộ tracking thành công và lưu thời điểm xác nhận trên Etsy (`tracking_synced_at`). | Tạo X4. CS kiểm tra Etsy, thêm tracking thủ công nếu cần và đóng X4 sau khi xác nhận. |
 
 **Mapping dữ liệu Etsy → Workspace**
@@ -504,26 +503,26 @@ Bảng sau xác định dữ liệu lấy từ đơn Etsy (Etsy Open API v3), tr
 
 ## 9.2 Nguyên tắc tích hợp
 
-- Cả 3 supplier kết nối với Workspace qua API.
+- Cả 3 Supplier kết nối với Workspace qua API.
 - PD nhập và quản lý dữ liệu sản phẩm trực tiếp trên Workspace. Dữ liệu SKU hiện có cần được nhập trước khi hệ thống vận hành.
 - File Personalized Artwork nằm trên Google Drive. Workspace chỉ lưu và gửi URL, không giả định có tích hợp trực tiếp với Google Drive.
 - Không còn tích hợp với website tạo task nội bộ trong quy trình To-Be.
-- Developer xác định cách ánh xạ dữ liệu, API endpoint, xác thực và trạng thái của từng supplier sau giai đoạn Discovery.
+- Developer xác định cách ánh xạ dữ liệu, API endpoint, xác thực và trạng thái của từng Supplier sau giai đoạn Discovery.
 
 ## 9.3 Các nội dung cần xác nhận
 
 | Luồng | Nội dung cần xác nhận |
 | --- | --- |
 | I-1 – Etsy → Workspace | • Quyền truy cập API cho cả 6 shop.<br>• Nhận đơn qua webhook hay kiểm tra định kỳ; thời gian 15 phút là giả định.<br>• Etsy có hỗ trợ thông báo khi ship-by date thay đổi và cách nhận thông báo đó.<br>• `expected_ship_date` của Etsy có đúng là hạn gửi hàng không; nếu các Order Line có ngày khác nhau, có lấy ngày sớm nhất không.<br>• Giới hạn gọi API của Etsy, nhất là mùa cao điểm.<br>• Ứng dụng có được đọc địa chỉ người nhận không: ở một số khu vực, Etsy chỉ cho đọc khi có preferred partnership.<br>• Cách lưu Personalization khi một Order Line có nhiều câu hỏi, kể cả câu hỏi tải file (Etsy trả về link file).<br>• Etsy trả về dữ liệu thế nào khi khách bỏ trống Personalization, để phân biệt với đơn không có Personalization; tiêu chí xác định nội dung không hợp lệ. |
-| I-2 – Workspace → Supplier | • Quyền truy cập API của từng supplier.<br>• Mã sản phẩm và cách gửi Personalization.<br>• Supplier phản hồi chấp nhận đơn ngay hay sau đó.<br>• Supplier có hỗ trợ mã tham chiếu Order Line, kiểm tra đơn trùng và tra cứu kết quả gửi hay không (OI-02).<br>• Giới hạn gọi API của từng supplier.<br>• API có nhận Artwork URL và supplier có truy cập được file Google Drive không; quyền chia sẻ, cách kiểm tra URL và cách xử lý khi artwork thay đổi sau khi gửi. |
-| I-3 – Supplier → Workspace | • Supplier chủ động gửi cập nhật hay Workspace phải kiểm tra định kỳ.<br>• Supplier có thể hủy đơn sau khi đã nhận hay không. |
+| I-2 – Workspace → Supplier | • Quyền truy cập API của từng Supplier.<br>• Mã sản phẩm và cách gửi Personalization.<br>• Supplier phản hồi chấp nhận đơn ngay hay sau đó.<br>• Supplier có hỗ trợ mã tham chiếu Order Line, kiểm tra đơn trùng và tra cứu kết quả gửi hay không (OI-02).<br>• Giới hạn gọi API của từng Supplier.<br>• API có nhận Artwork URL và Supplier có truy cập được file Google Drive không; quyền chia sẻ, cách kiểm tra URL và cách xử lý khi Artwork thay đổi sau khi gửi. |
+| I-3 – Supplier → Workspace | • Supplier chủ động gửi cập nhật hay Workspace phải kiểm tra định kỳ.<br>• Supplier có thể từ chối hoặc hủy đơn sau khi đã chấp nhận hay không; nếu có, hệ thống hiện chỉ ghi log (FR-10 AC2). |
 | I-4 – Workspace → Etsy | • Quyền cập nhật tracking cho cả 6 shop.<br>• Etsy phản hồi thế nào khi đồng bộ thất bại hoặc Order có thêm tracking.<br>• Có tự động thử lại khi đồng bộ thất bại hay không.<br>• Supplier có trả `carrier_name` không; có dùng “other” khi Etsy không hỗ trợ đơn vị vận chuyển đó không. |
 
 ## 9.4 Xử lý khi API không khả dụng
 
-Nếu integration với supplier tạm thời bị gián đoạn, CS có thể gửi đơn trực tiếp qua hệ thống của supplier và cập nhật trạng thái, tracking trên Workspace.
+Nếu integration với Supplier tạm thời bị gián đoạn, CS có thể gửi đơn trực tiếp qua hệ thống của Supplier và cập nhật trạng thái, tracking trên Workspace.
 
-Cách xử lý này vẫn sử dụng các loại exception, reason code và vai trò hiện có. Đây là phương án đề xuất, cần được xác nhận trước khi triển khai.
+Cách xử lý này vẫn sử dụng các loại Exception, reason code và vai trò hiện có. Đây là phương án đề xuất, cần được xác nhận trước khi triển khai.
 
 # 10. Tóm tắt API
 
@@ -533,20 +532,20 @@ Danh sách API dùng để định hướng và truy vết. Request/response, m�
 | --- | --- | --- | --- | --- | --- |
 | API-01 | Lấy đơn từ Etsy | Etsy | `GET /v3/application/shops/{shop_id}/receipts` | Có đơn mới qua Webhook hoặc Polling mỗi 15 phút | I-1, FR-04 |
 | API-02 | Đồng bộ tracking | Etsy | `POST /v3/application/shops/{shop_id}/receipts/{receipt_id}/tracking` | Order Line đầu tiên có tracking, Order chưa được đồng bộ | I-4, FR-14 |
-| API-03 | Gửi Order Line | Supplier 1, 2, 3 | Theo API của từng supplier | Order Line đủ điều kiện gửi | I-2, FR-09 |
-| API-04 | Nhận cập nhật từ supplier | Supplier 1, 2, 3 | Webhook hoặc Polling theo API của từng supplier | Supplier cập nhật trạng thái hoặc tracking | I-2, I-3, FR-09, FR-10 |
+| API-03 | Gửi Order Line | Supplier 1, 2, 3 | Theo API của từng Supplier | Order Line đủ điều kiện gửi | I-2, FR-09 |
+| API-04 | Nhận cập nhật từ Supplier | Supplier 1, 2, 3 | Webhook hoặc Polling theo API của từng Supplier | Supplier cập nhật trạng thái hoặc tracking | I-2, I-3, FR-09, FR-10 |
 
 # 11. Yêu cầu phi chức năng
 
 | ID | Nhóm | Yêu cầu | Tiêu chí đo / mô tả |
 | --- | --- | --- | --- |
-| NFR-01 | Hiệu năng | Đồng bộ đơn hàng và kiểm tra exception | Đơn hàng mới xuất hiện trên Workspace trong vòng 15 phút (Assumption). Hệ thống kiểm tra exception mỗi giờ. |
-| NFR-02 | Độ tin cậy | Ghi nhận lỗi integration | Ghi log lỗi API và đồng bộ, đồng thời thông báo Developer. Chỉ tạo exception khi không xác định được kết quả gửi đơn hoặc đồng bộ tracking đầu tiên thất bại. |
-| NFR-03 | Độ tin cậy | Bảo toàn dữ liệu | Không mất hoặc xử lý trùng dữ liệu khi hệ thống gián đoạn. Không tự gửi lại đơn cho supplier nếu chưa xác định kết quả lần gửi trước. Thời gian phục hồi 4 giờ làm việc và sao lưu hằng ngày cần xác nhận. |
+| NFR-01 | Hiệu năng | Đồng bộ đơn hàng và kiểm tra Exception | Đơn hàng mới xuất hiện trên Workspace trong vòng 15 phút (Assumption). Hệ thống kiểm tra Exception mỗi giờ. |
+| NFR-02 | Độ tin cậy | Ghi nhận lỗi integration | Ghi log lỗi API và đồng bộ, đồng thời thông báo Developer. Chỉ tạo Exception khi không xác định được kết quả gửi đơn hoặc đồng bộ tracking đầu tiên thất bại. |
+| NFR-03 | Độ tin cậy | Bảo toàn dữ liệu | Không mất hoặc xử lý trùng dữ liệu khi hệ thống gián đoạn. Không tự gửi lại đơn cho Supplier nếu chưa xác định kết quả lần gửi trước. Thời gian phục hồi 4 giờ làm việc và sao lưu hằng ngày cần xác nhận. |
 | NFR-04 | Bảo mật và truy vết | Ghi nhận lịch sử thay đổi | Lưu người thực hiện và thời điểm của mọi thay đổi. Mỗi người dùng phải sử dụng tài khoản Workspace cá nhân. |
 | NFR-05 | Quyền riêng tư và lưu trữ dữ liệu | Bảo vệ dữ liệu khách hàng | Chỉ lưu dữ liệu cần thiết. Xác định nơi lưu và thời hạn lưu trữ trước khi vận hành (Cần xác nhận). Dữ liệu và bản ghi đã đóng phải có thể tra cứu trong thời hạn này. |
-| NFR-06 | Khả năng mở rộng | Đáp ứng khối lượng mùa cao điểm | Xử lý khoảng 2.800 Order/tuần và số Order Line tương ứng, không làm ảnh hưởng đến thời gian đồng bộ và tính toàn vẹn dữ liệu. Trước khi triển khai, Developer xác nhận giới hạn của nền tảng Workspace, Etsy và supplier. Chạy thử với dữ liệu mô phỏng ở quy mô này để kiểm tra không mất hoặc trùng đơn. |
-| NFR-07 | Khả năng tương tác | Dễ sử dụng | CS có thể mở Order Line và tiếp nhận exception từ queue trong một thao tác. Người mới có thể sử dụng sau tối đa 1 giờ hướng dẫn. |
+| NFR-06 | Khả năng mở rộng | Đáp ứng khối lượng mùa cao điểm | Xử lý khoảng 2.800 Order/tuần và số Order Line tương ứng, không làm ảnh hưởng đến thời gian đồng bộ và tính toàn vẹn dữ liệu. Trước khi triển khai, Developer xác nhận giới hạn của nền tảng Workspace, Etsy và Supplier. Chạy thử với dữ liệu mô phỏng ở quy mô này để kiểm tra không mất hoặc trùng đơn. |
+| NFR-07 | Khả năng tương tác | Dễ sử dụng | CS có thể mở Order Line và tiếp nhận Exception từ queue trong một thao tác. Người mới có thể sử dụng sau tối đa 1 giờ hướng dẫn. |
 
 # Phụ lục A. Ma trận truy vết yêu cầu (RTM)
 
@@ -557,10 +556,10 @@ Danh sách API dùng để định hướng và truy vết. Request/response, m�
 | BIZ-02 | FR-03 | Quản lý dữ liệu sản phẩm và Supplier Mapping | BR-04–BR-06 | TC-01, TC-05 |
 | BIZ-03 | FR-04 | Nhận đơn Etsy | – | TC-03 |
 | BIZ-03 | FR-05 | Kiểm tra Order Line | BR-06, BR-07, BR-12, BR-13, BR-16 | TC-03, TC-04, TC-05, TC-16, TC-18, TC-19 |
-| BIZ-02 | FR-06 | Gán supplier tự động | BR-01, BR-05, BR-06, BR-12 | TC-01, TC-02, TC-03, TC-16 |
-| BIZ-02 | FR-07 | Gán lại supplier | BR-02, BR-07, BR-15 | TC-09, TC-10 |
+| BIZ-02 | FR-06 | Gán Supplier tự động | BR-01, BR-05, BR-06, BR-12 | TC-01, TC-02, TC-03, TC-16 |
+| BIZ-02 | FR-07 | Gán lại Supplier | BR-02, BR-07, BR-15 | TC-09, TC-10 |
 | BIZ-02 | FR-08 | Manual Review | BR-08, BR-12 | TC-10 |
-| BIZ-03 | FR-09 | Gửi Order Line sang supplier | BR-07, BR-12, BR-15, BR-16 | TC-02, TC-06, TC-09, TC-11, TC-16, TC-20 |
+| BIZ-03 | FR-09 | Gửi Order Line sang Supplier | BR-07, BR-12, BR-15, BR-16 | TC-02, TC-06, TC-09, TC-11, TC-16, TC-20 |
 | BIZ-04 | FR-10 | Nhận trạng thái và tracking | – | TC-06, TC-07, TC-14 |
 | BIZ-04 | FR-11 | Theo dõi Stalled và At-risk | BR-09–BR-12, BR-15 | TC-10, TC-12, TC-13, TC-14 |
 | BIZ-04 | FR-12 | Exception Queue | BR-11, BR-13, BR-15 | TC-02, TC-08, TC-10, TC-11, TC-12, TC-13, TC-14, TC-17 |

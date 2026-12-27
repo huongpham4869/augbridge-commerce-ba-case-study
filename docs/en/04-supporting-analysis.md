@@ -94,7 +94,7 @@ These conditions need to be met before the Workspace goes into operation. Manage
 
 | Issue | How it is handled | Owner |
 | --- | --- | --- |
-| The Workspace does not support editing the SKU directly | PD confirms the correct SKU; CS handles the order outside the Workspace and records it in the Manual Handling Log. The X1 stays open because the system cannot confirm work done outside it. | PD, CS |
+| The Workspace does not support changing the SKU on an Order Line when the listing has the wrong SKU | PD confirms the correct SKU; CS handles the order outside the Workspace and records it in the Manual Handling Log. The X1 stays open because the system cannot confirm work done outside it. | PD, CS |
 | A listing has no SKU in the Workspace | PD creates the SKU before publishing the listing on Etsy. | PD |
 | Personalized Order Lines | Identified by the Personalization Details from the Etsy order. Not part of the Initial Rollout. They are rolled out only after the open items are closed and TC-16, TC-18, TC-19 and TC-20 pass. | PD, CS, Designer |
 
@@ -104,7 +104,7 @@ The KPIs below are proposed to evaluate operations after the rollout. KPIs 1–3
 
 | KPI | Purpose | Formula | Data source |
 | --- | --- | --- | --- |
-| 1. Share of late Order Lines flagged before the deadline | Shows how early late orders are spotted. | Late Order Lines flagged before the ship-by date / all late Order Lines. | Exception, `raised_at`, `ship_by_date`, `shipped_at` |
+| 1. Share of late Order Lines flagged before the deadline | Shows how early late orders are spotted. | Late Order Lines flagged before the ship-by date / all late Order Lines (Shipped after the ship-by date). | Exception, `raised_at`, `ship_by_date`, `shipped_at` |
 | 2. Average manual handling time | Shows how much manual work is reduced. | Total manual handling time / total Orders recorded. | CS time log |
 | 3. Time to sync tracking to Etsy | Shows how fast tracking is updated. | Time tracking is confirmed on Etsy − time the supplier provides tracking. | Supplier tracking timestamp, `tracking_synced_at` |
 | 4. Share of Order Lines completed on time | Shows the result of order handling. | Order Lines moved to Shipped on or before the ship-by date / all Order Lines due in the period. | Status History, `ship_by_date` |
@@ -127,6 +127,7 @@ The KPIs below are proposed to evaluate operations after the rollout. KPIs 1–3
 | Load capacity | The estimate of about 2,800 orders a week does not prove that the Workspace can handle the real peak-season load. | Run load testing and check the storage and automation limits before go-live. |
 | Causes of late delivery | Late delivery can be affected by suppliers, shipping and many other factors, not only by the process in the Workspace. | Combine exception data with the causes to evaluate it. |
 | Manual handling | Some cases, such as a listing with the wrong SKU, still have to be handled outside the Workspace, which limits central tracking. | Keep the Manual Handling Log and reconcile it regularly. |
+| Supplier rejects after accepting the order | The system only logs it and keeps the Order Line status; it does not create an exception or reassign the supplier (SRS FR-10 AC2). | CS works with the supplier outside the Workspace and records the case in the Manual Handling Log. |
 | Operating thresholds | The Stalled, At-risk and escalation thresholds may need to change when real data is available. | Monitor after the rollout; the Team Lead and Management review changes based on operating results. |
 
 **Conclusion:** The Workspace needs to be evaluated with real operating data: how much manual work it removes, how well it helps control exceptions, and whether it handles the order volume. The limits on integration, capacity and manual handling need to be tracked during the rollout.

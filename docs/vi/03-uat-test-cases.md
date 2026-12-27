@@ -1,14 +1,12 @@
 # AugBridge Commerce – 03 Test case UAT
 
-## UAT Overview
-
 **Mục tiêu và phạm vi:** Bộ UAT gồm 20 Test Case nhằm kiểm tra các quy trình nghiệp vụ theo BRD và SRS. Initial Rollout áp dụng cho 1 Etsy shop kinh doanh sản phẩm Standard; sản phẩm Personalized được triển khai ở giai đoạn sau.
 
 **Trạng thái:** Hệ thống chưa được xây dựng nên các Test Case chưa được thực thi. Các tình huống và phản hồi API trong tài liệu phục vụ mục đích thiết kế và mô phỏng kiểm thử.
 
-**Giới hạn kiểm thử:** Kiểm thử tích hợp API thực tế thuộc phạm vi Integration Testing do Developer thực hiện. Một số yêu cầu chưa có Test Case riêng được ghi nhận trong SRS và không thuộc phạm vi kiểm thử của tài liệu này.
+**Giới hạn kiểm thử:** Kiểm thử tích hợp API thực tế thuộc phạm vi Integration Testing do Developer thực hiện. Một số tiêu chí chấp nhận trong [SRS](02-srs.md#3-yêu-cầu-chức-năng) chưa có Test Case riêng và không thuộc phạm vi kiểm thử của tài liệu này.
 
-## Danh sách test case
+## Danh sách Test Case
 
 | ID | Kịch bản test | Module / Quy trình | Ưu tiên | Phạm vi |
 |---|---|---|---|---|
@@ -33,7 +31,7 @@
 | [TC-19](#tc-19) | Phân loại Order Line theo Personalization Details, kiểm tra Artwork Ready và quyền cập nhật Personalized Artwork URL | Order Intake & Validation | P1 | Personalized (triển khai sau) |
 | [TC-20](#tc-20) | Gửi Personalized Order Line có Artwork Ready và kiểm tra Supplier truy cập được file | Supplier Submission & Tracking | P1 | Personalized (triển khai sau) |
 
-## Chi tiết test case
+## Chi tiết Test Case
 
 ### TC-01
 
@@ -46,7 +44,7 @@
 | Phạm vi | Initial Rollout |
 | Điều kiện trước | • MUG-11OZ đang map với Supplier 1.<br>• Sau khi chạy: PD đổi lại mapping về Supplier 1. |
 | Các bước test | 1. CS và Team Lead thử sửa Supplier Mapping và dữ liệu SKU-B.<br>2. PD đổi mapping của MUG-11OZ sang Supplier 2, hiệu lực từ hôm nay.<br>3. Tạo Order 10405. Xem Supplier của ba Order Line. |
-| Dữ liệu test | • Order 10401 – SKU-B: Ready to send, Supplier 1.<br>• Order 10402 – SKU-B: Sent to supplier, Supplier 1.<br>• Order 10405 – SKU-B: đủ thông tin. |
+| Dữ liệu test | • Order 10401 – SKU-B: Ready to send, Supplier 1.<br>• Order 10402 – SKU-B: Sent to Supplier, Supplier 1.<br>• Order 10405 – SKU-B: đủ thông tin. |
 | Kết quả mong đợi | 1. Hệ thống từ chối thao tác. Dữ liệu không thay đổi.<br>2. Mapping cũ kết thúc. Mapping mới được lưu kèm người thực hiện và thời điểm.<br>3. Order 10405 được gán Supplier 2. Order 10401 và 10402 vẫn giữ Supplier 1. |
 
 [↑ Về danh sách](#danh-sách-test-case)
@@ -63,7 +61,7 @@
 | Điều kiện trước | POSTER-A3 chưa có Supplier Mapping. |
 | Các bước test | 1. Tạo Order 10406.<br>2. CS thử nhận X1 của Order Line. Sau đó PD nhận X1.<br>3. PD tạo mapping POSTER-A3 → Supplier 3.<br>4. Hệ thống gửi đơn. Supplier 3 chấp nhận đơn. |
 | Dữ liệu test | Order 10406 – SKU-D (POSTER-A3): đủ thông tin. |
-| Kết quả mong đợi | 1. Có X1 NO_ACTIVE_SUPPLIER_MAPPING cho PD. Order Line giữ New và không được gửi.<br>2. Hệ thống từ chối CS vì X1 thuộc trách nhiệm của PD. Khi PD nhận, X1 chuyển sang In Progress.<br>3. X1 chuyển sang Resolved. Order Line được gán Supplier 3 và chuyển sang Ready to send.<br>4. Order Line chuyển sang Sent to supplier. |
+| Kết quả mong đợi | 1. Có X1 NO_ACTIVE_SUPPLIER_MAPPING cho PD. Order Line giữ New và không được gửi.<br>2. Hệ thống từ chối CS vì X1 thuộc trách nhiệm của PD. Khi PD nhận, X1 chuyển sang In Progress.<br>3. X1 chuyển sang Resolved. Order Line được gán Supplier 3 và chuyển sang Ready to send.<br>4. Order Line chuyển sang Sent to Supplier. |
 
 [↑ Về danh sách](#danh-sách-test-case)
 
@@ -92,7 +90,7 @@
 | Module / Quy trình | Order Intake & Validation |
 | Ưu tiên | P1 |
 | Phạm vi | Initial Rollout |
-| Điều kiện trước | Dùng dữ liệu trong bảng Product Test Data. |
+| Điều kiện trước | Dùng dữ liệu ở bảng [Dữ liệu sản phẩm dùng cho test](#dữ-liệu-sản-phẩm-dùng-cho-test) bên dưới. |
 | Các bước test | 1. Tạo Order 10412, 10413 và 10416 theo dữ liệu test. |
 | Dữ liệu test | • Order 10412 – SKU-E: SKU chưa có trên Workspace.<br>• Order 10413 – SKU-F: không có Personalization Details, SKU chưa có Standard Artwork.<br>• Order 10416 – SKU-B: số lượng = 0.<br>• Các thông tin khác đều hợp lệ. |
 | Kết quả mong đợi | 1. Ba Order Line giữ New, không được gửi và có X1:<br>• Order 10412: INVALID_SKU (PD).<br>• Order 10413: MISSING_ARTWORK (PD).<br>• Order 10416: MISSING_ORDER_DETAILS (CS). |
@@ -127,7 +125,7 @@
 | Điều kiện trước | Chạy sau TC-03. Hai Order Line của Order 10482 ở Ready to send, không có X1. |
 | Các bước test | 1. Hệ thống gửi hai Order Line cho Supplier.<br>2. Supplier 1 chấp nhận đơn, sau đó báo đang sản xuất.<br>3. Supplier 2 gửi Shipped kèm tracking. |
 | Dữ liệu test | Order 10482, gửi kèm link Standard Artwork:<br>• SKU-B: Supplier 1 xác nhận đã nhận đơn.<br>• SKU-C: Supplier 2 chấp nhận đơn ngay. |
-| Kết quả mong đợi | 1. SKU-B giữ Ready to send để chờ chấp nhận. SKU-C chuyển sang Sent to supplier.<br>2. SKU-B chuyển sang Sent to supplier, sau đó sang In production.<br>3. SKU-C chuyển sang Shipped, có tracking và đơn vị vận chuyển. |
+| Kết quả mong đợi | 1. SKU-B giữ Ready to send để chờ chấp nhận. SKU-C chuyển sang Sent to Supplier.<br>2. SKU-B chuyển sang Sent to Supplier, sau đó sang In production.<br>3. SKU-C chuyển sang Shipped, có tracking và đơn vị vận chuyển. |
 
 [↑ Về danh sách](#danh-sách-test-case)
 
@@ -175,7 +173,7 @@
 | Điều kiện trước | MUG-11OZ map với Supplier 1. Supplier 2 cũng sản xuất được. |
 | Các bước test | 1. Hệ thống gửi Order 10421 cho Supplier 1. Supplier 1 từ chối.<br>2. PD thử gán lại Supplier. CS thử chọn lại Supplier 1.<br>3. CS gán Supplier 2 và nhập lý do.<br>4. Hệ thống gửi đơn cho Supplier 2. Supplier 2 chấp nhận. |
 | Dữ liệu test | • Order 10421 – SKU-B: Ready to send, Supplier 1.<br>• Lý do gán lại: OUT_OF_STOCK. |
-| Kết quả mong đợi | 1. Có X1 SUPPLIER_CANNOT_FULFILL cho CS. Hệ thống không tự gửi lại.<br>2. Hệ thống từ chối cả hai thao tác.<br>3. X1 chuyển sang Resolved. Order Line được gán Supplier 2 kèm lý do. Thời điểm gửi cũ được xóa để gửi lại. Supplier Mapping không đổi.<br>4. Order Line chuyển sang Sent to supplier. |
+| Kết quả mong đợi | 1. Có X1 SUPPLIER_CANNOT_FULFILL cho CS. Hệ thống không tự gửi lại.<br>2. Hệ thống từ chối cả hai thao tác.<br>3. X1 chuyển sang Resolved. Order Line được gán Supplier 2 kèm lý do. Thời điểm gửi cũ được xóa để gửi lại. Supplier Mapping không đổi.<br>4. Order Line chuyển sang Sent to Supplier. |
 | Ghi chú | Có ví dụ ghi nhận defect ở phần dưới. |
 
 [↑ Về danh sách](#danh-sách-test-case)
@@ -208,7 +206,7 @@
 | Điều kiện trước | Developer giả lập Supplier 1 không phản hồi khi nhận đơn. |
 | Các bước test | 1. Hệ thống gửi ba Order Line cho Supplier 1.<br>2. CS nhận X1, xác minh với Supplier 1 và ghi nhận kết quả kèm ghi chú. |
 | Dữ liệu test | Ba đơn SKU-B, Ready to send, Supplier 1. Kết quả xác minh:<br>• Order 10471: chưa nhận đơn.<br>• Order 10472: đã nhận, chưa chấp nhận.<br>• Order 10473: đã chấp nhận. |
-| Kết quả mong đợi | 1. Mỗi Order Line có một X1 SUBMISSION_RESULT_UNKNOWN cho CS. Hệ thống không tự gửi lại.<br>2. Ba X1 chuyển sang Resolved:<br>• Order 10471: được phép gửi lại.<br>• Order 10472: giữ Ready to send, không gửi lại.<br>• Order 10473: chuyển sang Sent to supplier. |
+| Kết quả mong đợi | 1. Mỗi Order Line có một X1 SUBMISSION_RESULT_UNKNOWN cho CS. Hệ thống không tự gửi lại.<br>2. Ba X1 chuyển sang Resolved:<br>• Order 10471: được phép gửi lại.<br>• Order 10472: giữ Ready to send, không gửi lại.<br>• Order 10473: chuyển sang Sent to Supplier. |
 | Ghi chú | OI-02 còn Open: chưa xác nhận Supplier API có hỗ trợ tra cứu kết quả gửi đơn và kiểm tra đơn trùng. Tạm thời CS xác minh trước khi gửi lại. |
 
 [↑ Về danh sách](#danh-sách-test-case)
@@ -241,7 +239,7 @@
 | Điều kiện trước | • Giờ làm việc như TC-12.<br>• Chờ Supplier chấp nhận quá 1 ngày làm việc là Stalled (BR-10). |
 | Các bước test | 1. Chạy kiểm tra hằng giờ hai lần.<br>2. CS nhận X2 của Order 10441. Supplier 1 chấp nhận đơn.<br>3. Chạy lại kiểm tra hằng giờ. |
 | Dữ liệu test | Cả hai đơn dùng SKU-B, còn 1 ngày làm việc đến ship-by date:<br>• Order 10441: Supplier 1 đã nhận đơn 2 ngày trước nhưng chưa chấp nhận.<br>• Order 10442: đang có X1 MISSING_ORDER_DETAILS. |
-| Kết quả mong đợi | 1. Không có Exception trùng:<br>• Order 10441: chỉ có một X2, Priority High.<br>• Order 10442: không có X2/X3 vì đang có X1. X1 có Priority High.<br>2. X2 chuyển sang In Progress. Order 10441 chuyển sang Sent to supplier.<br>3. Order 10441 hết Stalled nhưng vẫn At-risk nên X2 chuyển thành X3, owner vẫn là CS. Không tạo Exception mới. |
+| Kết quả mong đợi | 1. Không có Exception trùng:<br>• Order 10441: chỉ có một X2, Priority High.<br>• Order 10442: không có X2/X3 vì đang có X1. X1 có Priority High.<br>2. X2 chuyển sang In Progress. Order 10441 chuyển sang Sent to Supplier.<br>3. Order 10441 hết Stalled nhưng vẫn At-risk nên X2 chuyển thành X3, owner vẫn là CS. Không tạo Exception mới. |
 
 [↑ Về danh sách](#danh-sách-test-case)
 
@@ -366,7 +364,7 @@
 
 Ví dụ dưới đây minh họa cách ghi Fail, defect, Retest và Regression Test. Đây là tình huống giả định, không phải kết quả test thật.
 
-| ID | Kịch bản test | Kết quả UAT | Bước | Kết quả mong đợi | Kết quả thực tế (ví dụ) | Defect / Lý do | Xử lý tiếp theo |
+| ID | Kịch bản test | Kết quả (ví dụ) | Bước | Kết quả mong đợi | Kết quả thực tế (ví dụ) | Defect / Lý do | Xử lý tiếp theo |
 |---|---|---|---|---|---|---|---|
 | TC-09 | Gán lại Supplier khi bị từ chối | Pass | Bước 3 | Thời điểm gửi cũ được xóa để gửi lại đơn cho Supplier 2. | • Lần 1 (Fail): thời điểm gửi cũ không được xóa, Order Line kẹt ở Ready to send.<br>• Retest (Pass): thời điểm gửi cũ đã xóa, Order Line được gửi lại. | DEF-01: High (P1), Closed. Sai FR-07 AC1. | • Retest TC-09 bước 3–4 để xác nhận lỗi đã được sửa.<br>• Regression Test TC-10 bước 4 để kiểm tra chức năng liên quan không bị ảnh hưởng. |
 

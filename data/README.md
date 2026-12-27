@@ -1,6 +1,6 @@
 # Data
 
-The 12-week order dataset used for the SQL analysis in 04 Supporting Analysis, section 1 ([EN](../docs/en/04-supporting-analysis.md#1-sql-data-analysis) · [VI](../docs/vi/04-supporting-analysis.md#1-phân-tích-dữ-liệu-bằng-sql)). The queries and their output are in [`sql/analysis_queries.sql`](../sql/analysis_queries.sql).
+The simulated 12-week order dataset used for the SQL analysis in 04 Supporting Analysis, section 1 ([EN](../docs/en/04-supporting-analysis.md#1-sql-data-analysis) · [VI](../docs/vi/04-supporting-analysis.md#1-phân-tích-dữ-liệu-bằng-sql)). The queries and their output are in [`sql/analysis_queries.sql`](../sql/analysis_queries.sql). To rerun the analysis, open the database in any SQLite tool (for example DB Browser for SQLite) and run the queries.
 
 | File | What it is |
 |---|---|

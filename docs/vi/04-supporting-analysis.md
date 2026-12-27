@@ -94,7 +94,7 @@ Bảng dưới dùng số đơn ở mục 1 để so sánh nhu cầu với giớ
 
 | Vấn đề | Hướng xử lý | Phụ trách |
 | --- | --- | --- |
-| Chưa hỗ trợ sửa SKU trực tiếp trên Workspace | PD xác nhận SKU đúng; CS xử lý đơn ngoài Workspace và ghi nhận vào Manual Handling Log. X1 vẫn mở do hệ thống không xác nhận được việc xử lý bên ngoài. | PD, CS |
+| Chưa hỗ trợ sửa SKU trên Order Line khi listing ghi sai SKU | PD xác nhận SKU đúng; CS xử lý đơn ngoài Workspace và ghi nhận vào Manual Handling Log. X1 vẫn mở do hệ thống không xác nhận được việc xử lý bên ngoài. | PD, CS |
 | Listing chưa có SKU trên Workspace | PD tạo SKU trước khi đăng listing lên Etsy. | PD |
 | Personalized Order Line | Được nhận diện qua Personalization Details từ đơn Etsy. Chưa đưa vào phạm vi triển khai ban đầu. Chỉ triển khai sau khi hoàn tất các nội dung còn mở và TC-16, TC-18, TC-19, TC-20 đạt yêu cầu. | PD, CS, Designer |
 
@@ -104,7 +104,7 @@ Các KPI dưới đây được đề xuất để đánh giá hiệu quả vậ
 
 | KPI | Mục đích | Cách tính | Nguồn dữ liệu |
 | --- | --- | --- | --- |
-| 1. Tỷ lệ Order Line giao trễ được cảnh báo trước hạn | Đánh giá khả năng phát hiện sớm nguy cơ trễ. | Số Order Line giao trễ được cảnh báo trước ship-by date / Tổng Order Line giao trễ. | Exception, `raised_at`, `ship_by_date`, `shipped_at` |
+| 1. Tỷ lệ Order Line gửi trễ được cảnh báo trước hạn | Đánh giá khả năng phát hiện sớm nguy cơ trễ. | Số Order Line gửi trễ được cảnh báo trước ship-by date / Tổng Order Line gửi trễ (Shipped sau ship-by date). | Exception, `raised_at`, `ship_by_date`, `shipped_at` |
 | 2. Thời gian xử lý thủ công trung bình | Đánh giá mức độ giảm thao tác thủ công. | Tổng thời gian thao tác thủ công / Tổng số Order được ghi nhận. | CS time log |
 | 3. Thời gian đồng bộ tracking lên Etsy | Đánh giá tốc độ cập nhật tracking. | Thời điểm tracking được xác nhận trên Etsy − Thời điểm Supplier cung cấp tracking. | Supplier tracking timestamp, `tracking_synced_at` |
 | 4. Tỷ lệ Order Line hoàn tất đúng hạn | Đánh giá kết quả xử lý đơn hàng. | Số Order Line chuyển sang Shipped trước hoặc đúng ship-by date / Tổng Order Line đến hạn trong kỳ. | Status History, `ship_by_date` |
@@ -127,6 +127,7 @@ Các KPI dưới đây được đề xuất để đánh giá hiệu quả vậ
 | Khả năng đáp ứng tải | Ước tính khoảng 2.800 đơn/tuần chưa chứng minh Workspace đáp ứng được tải thực tế vào mùa cao điểm. | Thực hiện Load Testing và đánh giá giới hạn lưu trữ, automation trước Go-live. |
 | Nguyên nhân giao trễ | Giao trễ có thể chịu ảnh hưởng từ Supplier, vận chuyển và nhiều yếu tố khác, không chỉ từ quy trình xử lý trên Workspace. | Kết hợp dữ liệu Exception với nguyên nhân phát sinh để đánh giá. |
 | Xử lý thủ công | Một số trường hợp như listing ghi sai SKU vẫn cần xử lý ngoài Workspace, làm hạn chế khả năng theo dõi tập trung. | Duy trì Manual Handling Log và đối chiếu định kỳ. |
+| Supplier từ chối sau khi đã chấp nhận | Hệ thống chỉ ghi log và giữ nguyên trạng thái Order Line; không tạo Exception hoặc gán lại Supplier (SRS FR-10 AC2). | CS phối hợp với Supplier ngoài Workspace và ghi nhận vào Manual Handling Log. |
 | Ngưỡng vận hành | Các ngưỡng Stalled, At-risk và Escalation có thể cần điều chỉnh khi có dữ liệu thực tế. | Theo dõi sau triển khai; Team Lead và Management xem xét điều chỉnh dựa trên kết quả vận hành. |
 
 **Kết luận:** Hiệu quả của Workspace cần được đánh giá dựa trên dữ liệu vận hành thực tế, khả năng giảm thao tác thủ công, cải thiện kiểm soát Exception và đáp ứng khối lượng đơn hàng. Các giới hạn về tích hợp, dung lượng và quy trình xử lý thủ công cần được theo dõi trong quá trình triển khai.

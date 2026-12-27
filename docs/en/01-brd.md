@@ -20,7 +20,7 @@ Because the systems are not connected and much of the work is manual, order info
 
 The project has two main objectives: to spot early the Order Lines that are stalled or at risk of missing the ship-by date, and to reduce manual work in order handling.
 
-Success is measured by the share of late orders that were flagged before the ship-by date, the manual handling time per order, and the time it takes for tracking to appear on Etsy after the supplier provides it. These measures will be collected on the current process for 2 weeks before the Initial Rollout (baseline) and again during the Initial Rollout for comparison.
+Success is measured by the share of late Order Lines that were flagged before the ship-by date, the manual handling time per order, and the time it takes for tracking to appear on Etsy after the supplier provides it. These measures will be collected on the current process for 2 weeks before the Initial Rollout (baseline) and again during the Initial Rollout for comparison.
 
 The number of open exceptions per day is used to track workload, not as a success measure. Since there is no baseline data yet, targets will be set once this data is available.
 
@@ -91,7 +91,7 @@ The project identifies 8 stakeholder groups. Product Development, Customer Suppo
 | Stakeholder | Type | Responsibilities | Main needs |
 | --- | --- | --- | --- |
 | Product Development (PD) | Internal | Manages product information; updates SKUs, Standard Artwork and Supplier Mapping. | Update product information and Supplier Mapping easily; find missing or invalid data quickly. |
-| Customer Support (CS) | Internal | Tracks orders, handles issues and moves orders to another supplier when needed. | See order status easily, find orders that need action quickly and do less manual work. |
+| Customer Support (CS) | Internal | Tracks orders, handles issues and moves orders to another supplier when the current one rejects them. | See order status easily, find orders that need action quickly and do less manual work. |
 | Designer | Internal | Designs artwork for products. For Personalized Artwork, uploads the file to Google Drive and updates the Artwork URL on the Order Line. | Get clear information on which product needs a design or more artwork. |
 | Team Lead | Internal | Coordinates operations, monitors progress and receives escalations. | Know how orders are progressing and spot urgent cases in time. |
 | Management | Internal | Approves the solution, budget and key project decisions. | Understand cost, benefit and risk to make the right decision. |
@@ -121,7 +121,7 @@ The project identifies 8 stakeholder groups. Product Development, Customer Suppo
 | Receive and handle escalations for High exceptions with no owner. | – | C | – | R/A | – | – | – |
 | Monitor and fix integration errors. | – | I | – | I | – | C | R/A |
 | Approve changes to business rules, access rights and integrations. | C | C | – | C | R/A | – | C |
-| Run UAT and approve go-live. | R | R | R | R | A | – | C |
+| Run UAT and approve go-live. | R | R | C | R | A | – | C |
 
 *R = Responsible, A = Accountable, C = Consulted, I = Informed.*
 
@@ -196,7 +196,7 @@ The data shows that volume rises in peak season, but it is not enough to identif
 | ID | Requirement | Acceptance criteria |
 | --- | --- | --- |
 | BIZ-01 | Provide a Workspace that brings together Order, Order Line, supplier, status, tracking and exception information. | Customer Support can search by Etsy Order ID and see the Order Lines and related information in one place. |
-| BIZ-02 | Assign a supplier to each Order Line automatically from the Supplier Mapping, and let Customer Support change the supplier when needed. | An Order Line with a valid mapping gets a supplier automatically. When a supplier rejects an Order Line, Customer Support can choose another supplier without changing the original mapping. |
+| BIZ-02 | Assign a supplier to each Order Line automatically from the Supplier Mapping, and let Customer Support choose another supplier when the current one rejects the Order Line. | An Order Line with a valid mapping gets a supplier automatically. When a supplier rejects an Order Line, Customer Support can choose another supplier without changing the original mapping. |
 | BIZ-03 | Receive orders from Etsy, classify Order Lines as Standard or Personalized, validate them and send them to the supplier without manual re-entry. | Order Lines are classified by the Personalization Details from Etsy before the matching process applies. Order Lines with complete information are sent to the supplier. Order Lines with missing data are held for handling before they are sent. Personalized Order Lines are sent only when the artwork is Ready. |
 | BIZ-04 | Update status from the suppliers and collect the Order Lines that need action in an Exception Queue. | Order Lines that meet the exception rules go into the queue with a reason and a priority. |
 | BIZ-05 | Sync tracking to Etsy automatically and record errors for handling. | The first tracking number of an Order is synced to Etsy with no manual step. Sync errors are recorded for handling. |

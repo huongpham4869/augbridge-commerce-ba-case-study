@@ -36,7 +36,6 @@ This section adds the abbreviations and terms used in the SRS.
 | Product Data | Product information managed by PD: SKU, Product Type and Standard Artwork. |
 | Status History | A log of status changes, who made them and when. |
 | Business days / Business hours | The time used to calculate thresholds and deadlines in the system. |
-| Assumption | Something assumed to be true but not yet verified; it needs to be checked in Discovery. |
 
 ## 1.4 Document Conventions
 
@@ -73,7 +72,7 @@ The project proposes a system that centralizes and automates order handling from
 | --- | --- |
 | Product data management | Manage SKU, Product Type, Standard Artwork and Supplier Mapping. |
 | Order intake and validation | Receive orders from Etsy, classify Order Lines as Standard or Personalized, and check the Order Line information and Personalized Artwork (if needed) before processing. |
-| Supplier assignment | Assign the supplier automatically from the Supplier Mapping, and let CS reassign it when needed. |
+| Supplier assignment | Assign the supplier automatically from the Supplier Mapping, and let CS reassign it when the supplier rejects the Order Line. |
 | Order status tracking | Update status from the supplier and track the progress of each Order Line. |
 | Exception management | Detect, classify and prioritize the Order Lines that need action, and support handling them. |
 | Tracking sync | Sync the first tracking number of an Order to Etsy and record sync errors. |
@@ -88,7 +87,7 @@ This section defines Workspace access by role.
 | View Exception Queue and Status History | View | View |  | View | View |  |
 | Update Order Line information | Edit |  |  |  |  |  |
 | Manage product data and Supplier Mapping | View | Create/Edit |  | View |  |  |
-| Handle product data errors |  | Edit |  |  |  |  |
+| Take and handle the exceptions the role is responsible for | Edit | Edit |  |  |  |  |
 | Update the Personalized Artwork URL | View |  | Create/Edit |  |  |  |
 | Reassign supplier / move to Manual Review | Edit |  |  |  |  |  |
 | View Integration Logs |  |  |  |  |  | Admin |
@@ -141,15 +140,15 @@ Each requirement describes one testable system behavior. The acceptance criteria
 | ID | Name | Description | Acceptance criteria | Priority | Related |
 | --- | --- | --- | --- | --- | --- |
 | FR-04 | Receive Etsy orders | The system must receive Orders and Order Lines from the 6 Etsy shops via webhook or regular polling. It must not create duplicate Orders when the same data arrives again. Only paid, unshipped Orders are received. | **AC1:** Etsy has a new Order → create the Order and its Order Lines in the Workspace within 15 minutes (Assumption); save the Etsy Order ID, shop, ship-by date and the details of each Order Line.<br><br>**AC2:** The same Etsy Order ID arrives again → do not create a duplicate Order or Order Line.<br><br>**AC3:** Etsy updates the ship-by date of an existing Order → update that Order, do not create a new one. | Must | I-1, A-01 |
-| FR-05 | Validate Order Lines | The system must classify each Order Line by the Personalization Details from the Etsy order, then check the order details, SKU, Personalization and the matching artwork (Standard Artwork or Personalized Artwork). When an Order Line has an error, the system must create the matching X1 and not send it to the supplier. | **AC1:** Missing shipping address or invalid quantity → create X1 `MISSING_ORDER_DETAILS` for CS.<br><br>**AC2:** SKU does not exist → create X1 `INVALID_SKU` for PD. A Standard Order Line whose SKU has no Standard Artwork link → create X1 `MISSING_ARTWORK` for PD (Proposed).<br><br>**AC3:** Order Line has valid Personalization Details from the Etsy order → classify it as Personalized. No Personalization Details → classify it as Standard and do not create an X1 for this. The order asks for personalization but the content is missing or invalid → do not classify it as Standard; create X1 `MISSING_PERSONALIZATION` for CS. When CS adds valid content, the Order Line is classified as Personalized.<br><br>**AC4:** Order Line has several errors with different reason codes → create one X1 per reason code; do not create a duplicate for the same reason code while that exception is still open.<br><br>**AC5:** The data is fixed and passes the re-check → close the matching X1. The Order Line only continues when no X1 is open.<br><br>**AC6:** Personalized Order Line whose `artwork_status` is not Ready → keep it New, do not send it to the supplier, do not use Standard Artwork in its place and do not create an X1. When the artwork becomes Ready, the system re-checks it. | Must | BR-06, BR-07, BR-12, BR-13, BR-16, UC-01, UC-03 |
+| FR-05 | Validate Order Lines | The system must classify each Order Line by the Personalization Details from the Etsy order, then check the order details, SKU, Personalization and the matching artwork (Standard Artwork or Personalized Artwork). When an Order Line has an error, the system must create the matching X1 and not send it to the supplier. | **AC1:** Missing shipping address or invalid quantity → create X1 `MISSING_ORDER_DETAILS` for CS.<br><br>**AC2:** SKU does not exist → create X1 `INVALID_SKU` for PD. A Standard Order Line whose SKU has no Standard Artwork link → create X1 `MISSING_ARTWORK` for PD.<br><br>**AC3:** Order Line has valid Personalization Details from the Etsy order → classify it as Personalized. No Personalization Details → classify it as Standard and do not create an X1 for this. The order asks for personalization but the content is missing or invalid → do not classify it as Standard; create X1 `MISSING_PERSONALIZATION` for CS. When CS adds valid content, the Order Line is classified as Personalized.<br><br>**AC4:** Order Line has several errors with different reason codes → create one X1 per reason code; do not create a duplicate for the same reason code while that exception is still open.<br><br>**AC5:** The data is fixed and passes the re-check → close the matching X1. The Order Line only continues when no X1 is open.<br><br>**AC6:** Personalized Order Line whose `artwork_status` is not Ready → keep it New, do not send it to the supplier, do not use Standard Artwork in its place and do not create an X1. When the artwork becomes Ready, the system re-checks it. | Must | BR-06, BR-07, BR-12, BR-13, BR-16, UC-01, UC-03 |
 | FR-15 | Manage the Personalized Artwork URL | The system must let the Designer update the Personalized Artwork URL on an Order Line, save the URL and update `artwork_status` based on the technical check. | **AC1:** Personalized Order Line has no Artwork URL → `artwork_status` is Pending.<br><br>**AC2:** The Designer saves or replaces the URL before the order is sent to the supplier → the system saves `personalized_artwork_url`, `artwork_updated_at` and `artwork_updated_by`. It then checks whether the URL has the right format and can be opened with the agreed sharing rights.<br><br>**AC3:** The URL meets all conditions → Ready; it fails any condition → Pending.<br><br>**AC4:** Standard Order Line → `artwork_status` is not checked; the Standard Artwork of the SKU is used. | Must | FR-02, BR-06, BR-07, BR-16, UC-01, I-2 |
 
 ## 3.4 Supplier Integration
 
 | ID | Name | Description | Acceptance criteria | Priority | Related |
 | --- | --- | --- | --- | --- | --- |
-| FR-09 | Send Order Lines to the supplier | The system must send eligible Order Lines via API, save whether the supplier received and accepted the order, and handle send errors according to the Business Rules. | **AC1:** Order Line in Ready to send, with no open X1 and no `submitted_at` → it is sent to the supplier. A Personalized Order Line must have artwork Ready and is sent with the Personalized Artwork URL (whether suppliers can receive the URL needs to be confirmed).<br><br>**AC2:** Supplier confirms it received the order (RECEIVED) → save `submitted_at`, keep Ready to send and wait for acceptance. Supplier accepts (ACCEPTED) in the response to the submission or through the API that receives supplier updates → save `sent_to_supplier_at` (and `submitted_at` if not yet saved) and move the Order Line to Sent to supplier.<br><br>**AC3:** Supplier rejects the order → create X1 `SUPPLIER_CANNOT_FULFILL`; do not resend automatically. If the same Order Line has an open X2/X3, close it.<br><br>**AC4:** After a send error, the supplier confirms it did not receive or create the order → log it, do not create an X1; resend only after the error is handled.<br><br>**AC5:** It is unknown whether the supplier received the order → log it, create X1 `SUBMISSION_RESULT_UNKNOWN` and do not resend automatically. After CS verifies:<br>- Supplier received but has not accepted → close X1, save `submitted_at`, keep Ready to send and wait for a response.<br>- Supplier received and accepted → close X1, save `submitted_at` and `sent_to_supplier_at`, move to Sent to supplier.<br>- Supplier did not receive → close X1, do not save `submitted_at` and allow a resend. | Must | BR-07, BR-12, BR-15, BR-16, I-2 |
-| FR-10 | Receive status and tracking | The system must receive status, tracking and dates from the supplier to update the Order Line. | **AC1:** Supplier sends a valid status or tracking update → update the Order Line and the matching timestamps, including `shipped_at` when it moves to Shipped; save the change history.<br><br>**AC2:** Supplier sends invalid data, or sends REJECTED after the Order Line was ACCEPTED → log it, keep the current data and status; do not create an exception and do not reassign the supplier.<br><br>**AC3:** Supplier sends the same status as the current one → do not update the data and do not add a Status History record.<br><br>**AC4:** Supplier sends an event older than the current status → log it, do not overwrite the newer status. | Must | I-3, UC-01 |
+| FR-09 | Send Order Lines to the supplier | The system must send eligible Order Lines via API, save whether the supplier received and accepted the order, and handle send errors according to the Business Rules. | **AC1:** Order Line in Ready to send, with no open X1 and no `submitted_at` → it is sent to the supplier. A Personalized Order Line must have artwork Ready and is sent with the Personalized Artwork URL (whether suppliers can receive the URL needs to be confirmed).<br><br>**AC2:** Supplier confirms it received the order (RECEIVED) → save `submitted_at`, keep Ready to send and wait for acceptance. Supplier accepts (ACCEPTED) in the response to the submission or through the API that receives supplier updates → save `sent_to_supplier_at` (and `submitted_at` if not yet saved) and move the Order Line to Sent to supplier.<br><br>**AC3:** Supplier rejects the order before accepting it → create X1 `SUPPLIER_CANNOT_FULFILL`; do not resend automatically. If the same Order Line has an open X2/X3, close it.<br><br>**AC4:** After a send error, the supplier confirms it did not receive or create the order → log it, do not create an X1; resend only after the error is handled.<br><br>**AC5:** It is unknown whether the supplier received the order → log it, create X1 `SUBMISSION_RESULT_UNKNOWN` and do not resend automatically. After CS verifies:<br>- Supplier received but has not accepted → close X1, save `submitted_at`, keep Ready to send and wait for a response.<br>- Supplier received and accepted → close X1, save `submitted_at` and `sent_to_supplier_at`, move to Sent to supplier.<br>- Supplier did not receive → close X1, do not save `submitted_at` and allow a resend. | Must | BR-07, BR-12, BR-15, BR-16, I-2 |
+| FR-10 | Receive status and tracking | The system must receive status, tracking and dates from the supplier to update the Order Line. | **AC1:** Supplier sends a valid status or tracking update → update the Order Line and the matching timestamps, including `shipped_at` when it moves to Shipped; save the change history.<br><br>**AC2:** Supplier sends invalid data, or sends REJECTED after the Order Line was ACCEPTED → log it, keep the current data and status; do not create an exception and do not reassign the supplier. If the supplier rejects after ACCEPTED, CS works with the supplier outside the Workspace (known limitation, see [document 04, section 4.3](04-supporting-analysis.md#43-risks-and-limits)).<br><br>**AC3:** Supplier sends the same status as the current one → do not update the data and do not add a Status History record.<br><br>**AC4:** Supplier sends an event older than the current status → log it, do not overwrite the newer status. | Must | I-3, UC-01 |
 
 ## 3.5 Order Monitoring & Exception Handling
 
@@ -163,7 +162,7 @@ Each requirement describes one testable system behavior. The acceptance criteria
 
 | ID | Name | Description | Acceptance criteria | Priority | Related |
 | --- | --- | --- | --- | --- | --- |
-| FR-14 | Sync tracking to Etsy | The system must sync the first tracking number of each Order to Etsy; later tracking numbers are only stored in the Workspace. Create X4 when the sync fails. | **AC1:** The first Order Line receives tracking → save `first_tracking_line_id` on the Order. This Order Line's tracking is the one synced to Etsy.<br><br>**AC2:** The first tracking syncs successfully → save `tracking_synced_at`. Once the Order has `tracking_synced_at`, tracking from later Order Lines is only stored in the Workspace and not synced to Etsy.<br><br>**AC3:** Syncing the first tracking fails → create X4; each Order has at most one open X4. For HTTP 429, it only counts as a failure after the system waits for `retry-after` and the retry also fails. If an integration retry is used (to be confirmed), a failed retry does not create a duplicate X4, and a successful retry still keeps X4 open until CS verifies.<br><br>**AC4:** CS checks the tracking on Etsy, adds it by hand if needed and confirms with a note → close X4 and save `tracking_synced_at` if not yet saved. | Must | BR-03, BR-12, BR-15, I-4 |
+| FR-14 | Sync tracking to Etsy | The system must sync the first tracking number of each Order to Etsy; later tracking numbers are only stored in the Workspace. Create X4 when the sync fails. | **AC1:** The first Order Line receives tracking → save `first_tracking_line_id` on the Order. This Order Line's tracking is the one synced to Etsy.<br><br>**AC2:** The first tracking syncs successfully → save `tracking_synced_at`. Once the Order has `tracking_synced_at`, tracking from later Order Lines is only stored in the Workspace and not synced to Etsy.<br><br>**AC3:** Syncing the first tracking fails → create X4; each Order has at most one open X4. Whether to retry automatically before creating X4 needs Developer confirmation (section 9.3, I-4).<br><br>**AC4:** CS checks the tracking on Etsy, adds it by hand if needed and confirms with a note → close X4 and save `tracking_synced_at` if not yet saved. | Must | BR-03, BR-12, BR-15, I-4 |
 
 # 4. Business Rules
 
@@ -171,7 +170,7 @@ Each requirement describes one testable system behavior. The acceptance criteria
 
 | ID | Rule | Applies to |
 | --- | --- | --- |
-| BR-01 | Each Order Line is assigned to only one supplier. Order Lines in the same Order can belong to different suppliers. | FR-01, FR-06 |
+| BR-01 | Each Order Line is assigned to only one supplier at a time. Order Lines in the same Order can belong to different suppliers. | FR-01, FR-06 |
 | BR-02 | Only CS can reassign the supplier when a supplier rejects an Order Line (`SUPPLIER_CANNOT_FULFILL`). CS must choose another supplier and enter a reason. The Supplier Mapping does not change. | FR-02, FR-07 |
 | BR-03 | Each Order syncs only its first tracking number to Etsy, taken from the Order Line that receives tracking first. Later tracking numbers are only stored in the Workspace. Once `tracking_synced_at` has a value, no more tracking is synced for that Order. | FR-14 |
 | BR-04 | Each Product Type has only one active Supplier Mapping. Only PD can change the mapping. | FR-02, FR-03 |
@@ -231,7 +230,7 @@ Figure 2 shows the common handling states of X1–X4 exceptions.
 | `INVALID_SKU` | The SKU on the order does not exist in the Workspace. | PD | Check the Etsy listing and create or fix the SKU data in the Workspace. If the listing has the wrong SKU: CS handles it manually outside the Workspace after PD confirms the correct SKU. | The SKU is valid at the re-check. |
 | `MISSING_ARTWORK` | The SKU of a Standard Order Line has no Standard Artwork link. | PD | Add the Standard Artwork link in the Workspace. | The SKU has a Standard Artwork link. |
 | `NO_ACTIVE_SUPPLIER_MAPPING` | The Product Type has no active Supplier Mapping. | PD | Add the Supplier Mapping in the Workspace. | The Product Type has an active mapping. |
-| `SUPPLIER_CANNOT_FULFILL` | The supplier rejects the Order Line. | CS | Assign another supplier or move the Order Line to Manual Review. | A new supplier is assigned and the Order Line meets the Ready to send conditions. If it stays in Manual Review, X1 stays open. |
+| `SUPPLIER_CANNOT_FULFILL` | The supplier rejects the Order Line before accepting it. | CS | Assign another supplier or move the Order Line to Manual Review. | A new supplier is assigned and the Order Line meets the Ready to send conditions. If it stays in Manual Review, X1 stays open. |
 | `SUBMISSION_RESULT_UNKNOWN` | No response after sending the Order Line; it is unclear whether the supplier received it. | CS | Verify with the supplier, add a note and choose one of the three results below. | CS verifies and records the result; the system acts according to the matching rule. |
 
 **How** `SUBMISSION_RESULT_UNKNOWN` **is handled**
@@ -273,7 +272,7 @@ The use cases are described per Order Line, because each Order Line has its own 
 | **Secondary actor** | Supplier, Designer. |
 | **Description** | The system receives the Order from Etsy, validates it, assigns the supplier, sends the order and updates status and tracking from the supplier. |
 | **Trigger** | The customer places an order on Etsy. |
-| **Preconditions** | • PD has created the SKU in the Workspace, with its Product Type and Standard Artwork (for Standard Order Lines).<br>• The Product Type has an active Supplier Mapping. |
+| **Preconditions** | • The Etsy shop is connected to the Workspace.<br>• The Order is paid and not yet shipped. |
 | **Postconditions** | **Success:** The Order Line is updated to Shipped or Delivered. The first tracking of the Order is confirmed on Etsy and the sync time is saved.<br>**Not completed:** The Order Line stays in the correct status, and an exception is created if needed. |
 | **Main flow** | 1. The system receives the Order and creates the Order and Order Lines.<br>2. Read the Personalization Details from the Etsy order, classify the Order Line as Standard or Personalized, then validate it.<br>3. Assign the supplier from the Supplier Mapping and move to Ready to send.<br>4. Send the Order Line with the Artwork URL via API. When the supplier confirms receipt, save the submission time; when the supplier accepts, move to Sent to supplier.<br>5. Receive production status, shipping status and tracking from the supplier.<br>6. Sync the first tracking of the Order to Etsy. |
 | **Alternative flows** | **2a.** Missing or wrong order details, Personalization, SKU or Standard Artwork → create X1. CS or PD handles it, then the system re-checks.<br>**2b.** The artwork of a Personalized Order Line is not Ready → keep New and wait for the Designer to update the Artwork URL; do not use Standard Artwork in its place.<br>**3a.** No Supplier Mapping → create X1. PD adds the mapping, then the system re-checks.<br>**4a.** The supplier rejects → create X1 for CS to handle and reassign the supplier. |
@@ -287,7 +286,7 @@ The use cases are described per Order Line, because each Order Line has its own 
 | **Secondary actor** | System. |
 | **Description** | PD creates or changes the supplier used for each Product Type. |
 | **Trigger** | PD opens Supplier Mapping. |
-| **Preconditions** | • PD is logged in.<br>• PD has access to manage Supplier Mapping. |
+| **Preconditions** | • The user is logged in to the Workspace. |
 | **Postconditions** | The new mapping is saved with who made the change and when. Order Lines assigned from the effective date use the new mapping; Order Lines in Ready to send or later keep the supplier they were assigned. |
 | **Main flow** | 1. PD opens Supplier Mapping and selects a Product Type.<br>2. Selects the supplier and the start date.<br>3. The system ends the old mapping and saves the new one. |
 | **Alternative flows** | **2a.** The user does not have PD access → the system rejects the action.<br>**3a.** Some Order Lines are waiting because of a missing mapping → the system re-checks them after the new mapping is created. |
@@ -325,7 +324,7 @@ The use cases are described per Order Line, because each Order Line has its own 
 - The UI has screens for Orders, exceptions, product data (Product Data) and Supplier Mapping.
 - Users can only view and do what their role allows, as set in section 2.3.
 - Actions and conditions follow the Functional Requirements and Business Rules.
-- The wireframes are low-fidelity. They only show layout and functional elements, not the final UI design.
+- The wireframes are low-fidelity. They only show layout and functional elements, not the final UI design. The data shown is only an example.
 - The platform for the UI is not yet confirmed.
 
 ## 6.2 Screen List
@@ -350,19 +349,19 @@ In this English version, the wireframes use English labels so they are easier to
 
 ![Screen 1 · Order Management](../../assets/en/wireframe-1-order-management.png)
 
-*Figure 4. Wireframe – Screen 1 · Order Management*
+*Figure 4. Wireframe – Screen 1: Order Management*
 
 ![Screen 2 · Exception Queue and Exception Details](../../assets/en/wireframe-2-exception-details.png)
 
-*Figure 5. Wireframe – Screen 2 · Exception Queue and Exception Details*
+*Figure 5. Wireframe – Screen 2: Exception Queue and Exception Details*
 
 ![Screen 3 · Supplier Mapping](../../assets/en/wireframe-3-supplier-mapping.png)
 
-*Figure 6. Wireframe – Screen 3 · Supplier Mapping*
+*Figure 6. Wireframe – Screen 3: Supplier Mapping*
 
 ![Screen 4 · Product Data](../../assets/en/wireframe-4-product-data.png)
 
-*Figure 7. Wireframe – Screen 4 · Product Data*
+*Figure 7. Wireframe – Screen 4: Product Data*
 
 # 7. Data Requirements
 
@@ -405,7 +404,7 @@ In this English version, the wireframes use English labels so they are easier to
 | `line_id` | Order Line ID in the Workspace. | Yes | Generated by the system. |
 | `order_id` | The Order the line belongs to. | Yes | Linked to the matching Order. |
 | `etsy_transaction_id` | The Order Line's transaction ID on Etsy. | Yes | Unique. Used to avoid duplicate Order Lines when an order arrives again (section 9.1). |
-| `sku_id` | The SKU ordered. | Yes | Must exist in the Workspace. |
+| `sku_id` | The SKU ordered. | Yes | Must exist in the Workspace; if not, create X1 `INVALID_SKU`. |
 | `quantity` | Product quantity. | Yes | 1 or more. |
 | `personalization` | Content entered by the customer. | Conditional | Used to classify the Order Line (BR-16). Sent to the supplier as is. Only taken from the Personalization field on Etsy. |
 | `personalized_artwork_url` | URL of the Personalized Artwork file on Google Drive. | For Personalized Order Lines | Updated by the Designer. Never replaced with Standard Artwork. The Workspace stores only the URL, not the file. |
@@ -518,7 +517,7 @@ This table shows which data is taken from the Etsy order (Etsy Open API v3), whi
 | --- | --- |
 | I-1 – Etsy → Workspace | • API access for all 6 shops.<br>• Receive orders by webhook or by scheduled checks; the 15 minutes is an assumption.<br>• Whether Etsy sends a notification when the ship-by date changes, and how to receive it.<br>• Whether Etsy's `expected_ship_date` is really the shipping deadline; if Order Lines have different dates, whether to take the earliest.<br>• Etsy API rate limits, especially in peak season.<br>• Whether the app can read the recipient's address: in some regions, Etsy only allows it with a preferred partnership.<br>• How to store Personalization when an Order Line has several questions, including file upload questions (Etsy returns a file link).<br>• What Etsy returns when the customer leaves Personalization blank, so it can be told apart from an order with no Personalization; the criteria for invalid content. |
 | I-2 – Workspace → Supplier | • API access for each supplier.<br>• Product codes and how to send Personalization.<br>• Whether the supplier accepts the order right away or later.<br>• Whether the supplier supports an Order Line reference, duplicate checks and looking up the submission result (OI-02).<br>• Each supplier's API rate limits.<br>• Whether the API accepts the Artwork URL and the supplier can open files on Google Drive; sharing rights, how to check the URL and what to do when the artwork changes after sending. |
-| I-3 – Supplier → Workspace | • Whether the supplier pushes updates or the Workspace has to check on a schedule.<br>• Whether the supplier can cancel an order after receiving it. |
+| I-3 – Supplier → Workspace | • Whether the supplier pushes updates or the Workspace has to check on a schedule.<br>• Whether the supplier can reject or cancel an order after accepting it; if so, the system currently only logs it (FR-10 AC2). |
 | I-4 – Workspace → Etsy | • Access to update tracking for all 6 shops.<br>• How Etsy responds when the sync fails or the Order gets more tracking.<br>• Whether to retry automatically when the sync fails.<br>• Whether suppliers return `carrier_name`; whether to use "other" when Etsy does not support that carrier. |
 
 ## 9.4 When the API Is Unavailable

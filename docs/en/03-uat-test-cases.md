@@ -1,12 +1,10 @@
 # AugBridge Commerce – 03 UAT Test Cases
 
-## UAT Overview
-
 **Objective and scope:** The UAT set has 20 test cases that check the business processes against the BRD and SRS. The Initial Rollout covers 1 Etsy shop that sells Standard products; Personalized products are rolled out in a later phase.
 
 **Status:** The system has not been built, so the test cases have not been run. The scenarios and API responses in this document are for test design and simulation.
 
-**Testing limits:** Real API integration is tested by the Developer in Integration Testing. Some requirements without their own test case are recorded in the SRS and are outside the test scope of this document.
+**Testing limits:** Real API integration is tested by the Developer in Integration Testing. Some acceptance criteria in the [SRS](02-srs.md#3-functional-requirements) have no test case of their own and are outside the test scope of this document.
 
 ## Test case list
 
@@ -366,7 +364,7 @@
 
 The example below shows how a Fail, a defect, a retest and a regression test are recorded. It is a made-up situation, not a real test result.
 
-| ID | Test scenario | UAT result | Step | Expected result | Actual result (example) | Defect / Reason | Next steps |
+| ID | Test scenario | Result (example) | Step | Expected result | Actual result (example) | Defect / Reason | Next steps |
 |---|---|---|---|---|---|---|---|
 | TC-09 | Reassign the supplier after a rejection | Pass | Step 3 | The old submission time is cleared so the order can be sent to Supplier 2. | • Run 1 (Fail): the old submission time was not cleared, and the Order Line was stuck in Ready to send.<br>• Retest (Pass): the old submission time was cleared, and the Order Line was sent again. | DEF-01: High (P1), Closed. Does not meet FR-07 AC1. | • Retest TC-09 steps 3–4 to confirm the fix.<br>• Regression test TC-10 step 4 to check that the related function still works. |
 
