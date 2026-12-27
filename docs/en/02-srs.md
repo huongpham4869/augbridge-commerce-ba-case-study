@@ -275,8 +275,8 @@ The use cases are described per Order Line, because each Order Line has its own 
 | **Preconditions** | • The Etsy shop is connected to the Workspace.<br>• The Order is paid and not yet shipped. |
 | **Postconditions** | **Success:** The Order Line is updated to Shipped or Delivered. The first tracking of the Order is confirmed on Etsy and the sync time is saved.<br>**Not completed:** The Order Line stays in the correct status, and an exception is created if needed. |
 | **Main flow** | 1. The system receives the Order and creates the Order and Order Lines.<br>2. Read the Personalization Details from the Etsy order, classify the Order Line as Standard or Personalized, then validate it.<br>3. Assign the supplier from the Supplier Mapping and move to Ready to send.<br>4. Send the Order Line with the Artwork URL via API. When the supplier confirms receipt, save the submission time; when the supplier accepts, move to Sent to supplier.<br>5. Receive production status, shipping status and tracking from the supplier.<br>6. Sync the first tracking of the Order to Etsy. |
-| **Alternative flows** | **2a.** Missing or wrong order details, Personalization, SKU or Standard Artwork → create X1. CS or PD handles it, then the system re-checks.<br>**2b.** The artwork of a Personalized Order Line is not Ready → keep New and wait for the Designer to update the Artwork URL; do not use Standard Artwork in its place.<br>**3a.** No Supplier Mapping → create X1. PD adds the mapping, then the system re-checks.<br>**4a.** The supplier rejects → create X1 for CS to handle and reassign the supplier. |
-| **Exception flows** | **4b.** The send fails and the supplier confirms it did not receive the order → log it; resend only after the error is handled.<br>**4c.** The submission result is unknown → do not resend automatically; create X1 `SUBMISSION_RESULT_UNKNOWN` for CS to verify.<br>**4d.** The supplier has not responded within the set time → create X2.<br>**6a.** Tracking sync fails → create X4 for CS to handle. |
+| **Alternative flows** | **2b.** The artwork of a Personalized Order Line is not Ready → keep New and wait for the Designer to update the Artwork URL; do not use Standard Artwork in its place. |
+| **Exception flows** | **2a.** Missing or wrong order details, Personalization, SKU or Standard Artwork → create X1. CS or PD handles it, then the system re-checks.<br>**3a.** No Supplier Mapping → create X1. PD adds the mapping, then the system re-checks.<br>**4a.** The supplier rejects → create X1 for CS to handle and reassign the supplier.<br>**4b.** The send fails and the supplier confirms it did not receive the order → log it; resend only after the error is handled.<br>**4c.** The submission result is unknown → do not resend automatically; create X1 `SUBMISSION_RESULT_UNKNOWN` for CS to verify.<br>**4d.** The supplier has not responded within the set time → create X2.<br>**6a.** Tracking sync fails → create X4 for CS to handle. |
 
 ### 5.1.2 UC-02 – Manage Supplier Mapping
 
@@ -289,7 +289,8 @@ The use cases are described per Order Line, because each Order Line has its own 
 | **Preconditions** | • The user is logged in to the Workspace. |
 | **Postconditions** | The new mapping is saved with who made the change and when. Order Lines assigned from the effective date use the new mapping; Order Lines in Ready to send or later keep the supplier they were assigned. |
 | **Main flow** | 1. PD opens Supplier Mapping and selects a Product Type.<br>2. Selects the supplier and the start date.<br>3. The system ends the old mapping and saves the new one. |
-| **Alternative flows** | **2a.** The user does not have PD access → the system rejects the action.<br>**3a.** Some Order Lines are waiting because of a missing mapping → the system re-checks them after the new mapping is created. |
+| **Alternative flows** | **3a.** Some Order Lines are waiting because of a missing mapping → the system re-checks them after the new mapping is created. |
+| **Exception flows** | **2a.** The user does not have PD access → the system rejects the action. |
 
 ### 5.1.3 UC-03 – Handle an Exception
 
@@ -545,9 +546,9 @@ This list of APIs is for orientation and traceability. Requests/responses, HTTP 
 | NFR-02 | Reliability | Record integration errors | Log API and sync errors and notify the Developer. Create an exception only when the submission result is unknown or syncing the first tracking fails. |
 | NFR-03 | Reliability | Data integrity | Data is not lost or processed twice when the system is interrupted. Do not resend an order to the supplier if the result of the previous send is unknown. A recovery time of 4 business hours and daily backups need to be confirmed. |
 | NFR-04 | Security and accountability | Record change history | Save who made every change and when. Each user must use their own Workspace account. |
-| NFR-05 | Privacy and data retention | Protect customer data | Store only the data needed. Set the storage location and retention period before go-live (To be confirmed). Data and closed records must stay searchable for this period. |
+| NFR-05 | Privacy and data retention | Protect customer data | Store only the data needed. Set the storage location, the personal data protection rules to follow and the retention period before go-live (To be confirmed). Data and closed records must stay searchable for this period. |
 | NFR-06 | Scalability | Handle peak-season volume | Handle about 2,800 Orders a week and the matching Order Lines without affecting sync time or data integrity. Before go-live, the Developer confirms the limits of the Workspace platform, Etsy and the suppliers. Run a test with simulated data at this scale to check that no orders are lost or duplicated. |
-| NFR-07 | Interaction capability | Ease of use | CS can open an Order Line and take an exception from the queue in one action. A new user can use the system after no more than 1 hour of guidance. |
+| NFR-07 | Usability | Fast to use and easy to learn | CS can open an Order Line and take an exception from the queue in one action. A new user can use the system after no more than 1 hour of guidance. |
 
 # Appendix A. Requirements Traceability Matrix (RTM)
 
@@ -575,6 +576,6 @@ These issues need to be confirmed before the build.
 
 | ID | Issue | Proposed option | Decided by | Related |
 | --- | --- | --- | --- | --- |
-| OI-01 | The official Workspace platform has not been chosen. | Evaluate platforms against the business needs, integration capability and order volume. | Management, Developer | BRD 5.1, NFR-06, A-07 |
+| OI-01 | The official Workspace platform has not been chosen. | Evaluate platforms against the business needs, integration capability, order volume, availability, backup, recovery and customer data security. | Management, Developer | BRD 5.1, NFR-03, NFR-05, NFR-06, A-07 |
 | OI-02 | Not confirmed whether the supplier APIs can look up a submission result and check for duplicate orders. | The Developer confirms with all 3 suppliers. For now, no automatic retry; CS verifies before resending. | Developer, Team Lead | FR-09, BR-07, I-2, EIR-13 |
 | OI-03 | Not confirmed how X2/X3 exceptions are closed when an Order Line moves to Shipped. | The Developer confirms how the status is updated and the exception is closed. | Developer | FR-10, FR-11, BR-15 |

@@ -275,8 +275,8 @@ Các use case được mô tả theo Order Line, vì mỗi Order Line có Suppli
 | **Tiền điều kiện** | • Etsy shop đã kết nối với Workspace.<br>• Order đã thanh toán và chưa giao. |
 | **Hậu điều kiện** | **Thành công:** Order Line được cập nhật đến Shipped hoặc Delivered. Tracking đầu tiên của Order được xác nhận trên Etsy và lưu thời điểm đồng bộ.<br>**Chưa hoàn tất:** Order Line giữ trạng thái phù hợp và Exception được tạo nếu cần. |
 | **Luồng chính** | 1. Hệ thống nhận Order và tạo Order, Order Line.<br>2. Đọc Personalization Details từ đơn Etsy, phân loại Order Line là Standard hoặc Personalized, sau đó kiểm tra thông tin.<br>3. Gán Supplier theo Supplier Mapping và chuyển sang Ready to send.<br>4. Gửi Order Line kèm Artwork URL qua API. Khi Supplier xác nhận nhận đơn, lưu thời điểm gửi; khi Supplier chấp nhận, chuyển sang Sent to Supplier.<br>5. Nhận trạng thái sản xuất, giao hàng và tracking từ Supplier.<br>6. Đồng bộ tracking đầu tiên của Order lên Etsy. |
-| **Luồng thay thế** | **2a.** Thiếu hoặc sai thông tin đơn, Personalization, SKU hoặc Standard Artwork → tạo X1. CS hoặc PD xử lý, sau đó hệ thống kiểm tra lại.<br>**2b.** Personalized Order Line có Artwork chưa Ready → giữ New và chờ Designer cập nhật Artwork URL; không dùng Standard Artwork thay thế.<br>**3a.** Không có Supplier Mapping → tạo X1. PD bổ sung mapping, sau đó hệ thống kiểm tra lại.<br>**4a.** Supplier từ chối → tạo X1 để CS xử lý và gán lại Supplier. |
-| **Luồng ngoại lệ** | **4b.** Gửi thất bại và Supplier xác nhận chưa nhận đơn → ghi log; chỉ gửi lại sau khi lỗi được xử lý.<br>**4c.** Không xác định được kết quả gửi → không tự động gửi lại, tạo X1 `SUBMISSION_RESULT_UNKNOWN` để CS xác minh.<br>**4d.** Supplier chưa phản hồi sau ngưỡng thời gian quy định → tạo X2.<br>**6a.** Đồng bộ tracking thất bại → tạo X4 để CS xử lý. |
+| **Luồng thay thế** | **2b.** Personalized Order Line có Artwork chưa Ready → giữ New và chờ Designer cập nhật Artwork URL; không dùng Standard Artwork thay thế. |
+| **Luồng ngoại lệ** | **2a.** Thiếu hoặc sai thông tin đơn, Personalization, SKU hoặc Standard Artwork → tạo X1. CS hoặc PD xử lý, sau đó hệ thống kiểm tra lại.<br>**3a.** Không có Supplier Mapping → tạo X1. PD bổ sung mapping, sau đó hệ thống kiểm tra lại.<br>**4a.** Supplier từ chối → tạo X1 để CS xử lý và gán lại Supplier.<br>**4b.** Gửi thất bại và Supplier xác nhận chưa nhận đơn → ghi log; chỉ gửi lại sau khi lỗi được xử lý.<br>**4c.** Không xác định được kết quả gửi → không tự động gửi lại, tạo X1 `SUBMISSION_RESULT_UNKNOWN` để CS xác minh.<br>**4d.** Supplier chưa phản hồi sau ngưỡng thời gian quy định → tạo X2.<br>**6a.** Đồng bộ tracking thất bại → tạo X4 để CS xử lý. |
 
 ### 5.1.2 UC-02 – Quản lý Supplier Mapping
 
@@ -289,7 +289,8 @@ Các use case được mô tả theo Order Line, vì mỗi Order Line có Suppli
 | **Tiền điều kiện** | • Người dùng đã đăng nhập Workspace. |
 | **Hậu điều kiện** | Mapping mới được lưu cùng người thực hiện và thời điểm thay đổi. Order Line được gán từ ngày hiệu lực sử dụng mapping mới; Order Line từ Ready to send trở đi giữ nguyên Supplier đã gán. |
 | **Luồng chính** | 1. PD mở Supplier Mapping và chọn Product Type.<br>2. Chọn Supplier và ngày bắt đầu áp dụng.<br>3. Hệ thống kết thúc mapping cũ và lưu mapping mới. |
-| **Luồng thay thế** | **2a.** Người dùng không có quyền PD → hệ thống từ chối thao tác.<br>**3a.** Có Order Line đang chờ do thiếu mapping → hệ thống kiểm tra lại các Order Line này sau khi mapping mới được tạo. |
+| **Luồng thay thế** | **3a.** Có Order Line đang chờ do thiếu mapping → hệ thống kiểm tra lại các Order Line này sau khi mapping mới được tạo. |
+| **Luồng ngoại lệ** | **2a.** Người dùng không có quyền PD → hệ thống từ chối thao tác. |
 
 ### 5.1.3 UC-03 – Xử lý Exception
 
@@ -543,9 +544,9 @@ Danh sách API dùng để định hướng và truy vết. Request/response, m�
 | NFR-02 | Độ tin cậy | Ghi nhận lỗi integration | Ghi log lỗi API và đồng bộ, đồng thời thông báo Developer. Chỉ tạo Exception khi không xác định được kết quả gửi đơn hoặc đồng bộ tracking đầu tiên thất bại. |
 | NFR-03 | Độ tin cậy | Bảo toàn dữ liệu | Không mất hoặc xử lý trùng dữ liệu khi hệ thống gián đoạn. Không tự gửi lại đơn cho Supplier nếu chưa xác định kết quả lần gửi trước. Thời gian phục hồi 4 giờ làm việc và sao lưu hằng ngày cần xác nhận. |
 | NFR-04 | Bảo mật và truy vết | Ghi nhận lịch sử thay đổi | Lưu người thực hiện và thời điểm của mọi thay đổi. Mỗi người dùng phải sử dụng tài khoản Workspace cá nhân. |
-| NFR-05 | Quyền riêng tư và lưu trữ dữ liệu | Bảo vệ dữ liệu khách hàng | Chỉ lưu dữ liệu cần thiết. Xác định nơi lưu và thời hạn lưu trữ trước khi vận hành (Cần xác nhận). Dữ liệu và bản ghi đã đóng phải có thể tra cứu trong thời hạn này. |
+| NFR-05 | Quyền riêng tư và lưu trữ dữ liệu | Bảo vệ dữ liệu khách hàng | Chỉ lưu dữ liệu cần thiết. Xác định nơi lưu, quy định bảo vệ dữ liệu cá nhân cần tuân thủ và thời hạn lưu trữ trước khi vận hành (Cần xác nhận). Dữ liệu và bản ghi đã đóng phải có thể tra cứu trong thời hạn này. |
 | NFR-06 | Khả năng mở rộng | Đáp ứng khối lượng mùa cao điểm | Xử lý khoảng 2.800 Order/tuần và số Order Line tương ứng, không làm ảnh hưởng đến thời gian đồng bộ và tính toàn vẹn dữ liệu. Trước khi triển khai, Developer xác nhận giới hạn của nền tảng Workspace, Etsy và Supplier. Chạy thử với dữ liệu mô phỏng ở quy mô này để kiểm tra không mất hoặc trùng đơn. |
-| NFR-07 | Khả năng tương tác | Dễ sử dụng | CS có thể mở Order Line và tiếp nhận Exception từ queue trong một thao tác. Người mới có thể sử dụng sau tối đa 1 giờ hướng dẫn. |
+| NFR-07 | Tính dễ sử dụng | Thao tác nhanh, dễ học | CS có thể mở Order Line và tiếp nhận Exception từ queue trong một thao tác. Người mới có thể sử dụng sau tối đa 1 giờ hướng dẫn. |
 
 # Phụ lục A. Ma trận truy vết yêu cầu (RTM)
 
@@ -573,6 +574,6 @@ Các vấn đề dưới đây cần được xác nhận trước khi build.
 
 | ID | Vấn đề | Phương án đề xuất | Người quyết định | Liên quan |
 | --- | --- | --- | --- | --- |
-| OI-01 | Chưa chọn nền tảng Workspace chính thức. | Đánh giá nền tảng dựa trên nhu cầu nghiệp vụ, khả năng tích hợp và quy mô đơn hàng. | Management, Developer | BRD 5.1, NFR-06, A-07 |
+| OI-01 | Chưa chọn nền tảng Workspace chính thức. | Đánh giá nền tảng dựa trên nhu cầu nghiệp vụ, khả năng tích hợp, quy mô đơn hàng, mức khả dụng, sao lưu, phục hồi và bảo mật dữ liệu khách hàng. | Management, Developer | BRD 5.1, NFR-03, NFR-05, NFR-06, A-07 |
 | OI-02 | Chưa xác nhận Supplier API có hỗ trợ tra cứu kết quả gửi đơn và kiểm tra đơn trùng hay không. | Developer xác nhận với cả 3 Supplier. Tạm thời không tự động retry; CS xác minh trước khi gửi lại. | Developer, Team Lead | FR-09, BR-07, I-2, EIR-13 |
 | OI-03 | Chưa xác nhận cơ chế đóng Exception X2/X3 khi Order Line chuyển sang Shipped. | Developer xác nhận cơ chế cập nhật trạng thái và đóng Exception. | Developer | FR-10, FR-11, BR-15 |
