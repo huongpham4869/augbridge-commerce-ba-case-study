@@ -121,7 +121,7 @@ The project identifies 8 stakeholder groups. Product Development, Customer Suppo
 | Receive and handle escalations for High exceptions with no owner. | – | C | – | R/A | – | – | – |
 | Monitor and fix integration errors. | – | I | – | I | – | C | R/A |
 | Approve changes to business rules, access rights and integrations. | C | C | – | C | R/A | – | C |
-| Run UAT and approve go-live. | R | R | C | R | A | – | C |
+| Run UAT and approve go-live. | R | R | R | R | A | – | C |
 
 *R = Responsible, A = Accountable, C = Consulted, I = Informed.*
 

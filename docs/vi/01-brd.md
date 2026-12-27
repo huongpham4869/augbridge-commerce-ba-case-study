@@ -121,7 +121,7 @@ Dự án xác định 8 nhóm stakeholder, trong đó Product Development, Custo
 | Tiếp nhận và xử lý escalation đối với Exception High chưa có người phụ trách. | – | C | – | R/A | – | – | – |
 | Theo dõi và khắc phục lỗi tích hợp hệ thống. | – | I | – | I | – | C | R/A |
 | Phê duyệt thay đổi về business rules, quyền truy cập và tích hợp hệ thống. | C | C | – | C | R/A | – | C |
-| Thực hiện UAT và phê duyệt go-live. | R | R | C | R | A | – | C |
+| Thực hiện UAT và phê duyệt go-live. | R | R | R | R | A | – | C |
 
 *R = thực hiện, A = chịu trách nhiệm cuối cùng, C = được tham vấn, I = được thông báo.*
 
