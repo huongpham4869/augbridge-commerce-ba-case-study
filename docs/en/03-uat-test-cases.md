@@ -1,389 +1,279 @@
-# AugBridge Commerce – 03 UAT Test Cases
+# AugBridge Commerce - 03 UAT Test Cases
 
-**Objective and scope:** The UAT set has 20 test cases that check the business processes against the BRD and SRS. The Initial Rollout covers 1 Etsy shop that sells Standard products; Personalized products are rolled out in a later phase.
-
-**Status:** The system has not been built, so the test cases have not been run. The scenarios and API responses in this document are for test design and simulation.
-
-**Testing limits:** Real API integration is tested by the Developer in Integration Testing. Some acceptance criteria in the [SRS](02-srs.md#3-functional-requirements) have no test case of their own and are outside the test scope of this document.
-
-## Test case list
-
-| ID | Test scenario | Module / Process | Priority | Scope |
-|---|---|---|---|---|
-| [TC-01](#tc-01) | Update Supplier Mapping and check who can edit product data (Negative) | Product Data & Supplier Mapping | P2 | Initial Rollout |
-| [TC-02](#tc-02) | Order Line without a Supplier Mapping (Negative) | Product Data & Supplier Mapping | P1 | Initial Rollout |
-| [TC-03](#tc-03) | Receive an order from Etsy and assign suppliers | Order Intake & Validation | P1 | Initial Rollout |
-| [TC-04](#tc-04) | Validate order data and create X1 with the right reason code (Negative) | Order Intake & Validation | P1 | Initial Rollout |
-| [TC-05](#tc-05) | Several X1 on the same Order Line (Negative) | Order Intake & Validation | P1 | Initial Rollout |
-| [TC-06](#tc-06) | Send orders to suppliers and receive status | Supplier Submission & Tracking | P1 | Initial Rollout |
-| [TC-07](#tc-07) | Sync only the first tracking number of an Order to Etsy | Supplier Submission & Tracking | P1 | Initial Rollout |
-| [TC-08](#tc-08) | Tracking sync fails and CS handles X4 (Negative) | Supplier Submission & Tracking | P2 | Initial Rollout |
-| [TC-09](#tc-09) | Reassign the supplier after a rejection (Negative) | Supplier Submission & Tracking | P1 | Initial Rollout |
-| [TC-10](#tc-10) | Move an Order Line to Manual Review (Negative) | Supplier Submission & Tracking | P2 | Initial Rollout |
-| [TC-11](#tc-11) | CS verifies when it is unclear whether the supplier received the order (Negative) | Supplier Submission & Tracking | P2 | Initial Rollout |
-| [TC-12](#tc-12) | Detect Stalled and At-risk Order Lines | Monitoring & Exception Handling | P1 | Initial Rollout |
-| [TC-13](#tc-13) | No duplicate exceptions, and X2 becomes X3 (Negative) | Monitoring & Exception Handling | P2 | Initial Rollout |
-| [TC-14](#tc-14) | Close exceptions when an Order Line moves to Shipped | Monitoring & Exception Handling | P2 | Initial Rollout |
-| [TC-15](#tc-15) | Escalate a High exception with no owner | Monitoring & Exception Handling | P2 | Initial Rollout |
-| [TC-16](#tc-16) | Order Line that needs Personalized Artwork (Negative) | Order Intake & Validation | P1 | Personalized (later rollout) |
-| [TC-17](#tc-17) | View exceptions in Needs Action and take them by role | Monitoring & Exception Handling | P2 | Initial Rollout |
-| [TC-18](#tc-18) | Personalized Artwork URL is missing, has the wrong format or cannot be opened (Negative) | Order Intake & Validation | P1 | Personalized (later rollout) |
-| [TC-19](#tc-19) | Classify Order Lines by Personalization Details, check Artwork Ready and who can update the Personalized Artwork URL | Order Intake & Validation | P1 | Personalized (later rollout) |
-| [TC-20](#tc-20) | Send a Personalized Order Line with Artwork Ready and check that the supplier can open the file | Supplier Submission & Tracking | P1 | Personalized (later rollout) |
-
-## Test case details
-
-### TC-01
-
-**Update Supplier Mapping and check who can edit product data (Negative)**
+# 1. UAT plan
 
 | Item | Details |
-|---|---|
-| Module / Process | Product Data & Supplier Mapping |
-| Priority | P2 |
-| Scope | Initial Rollout |
-| Preconditions | • MUG-11OZ is mapped to Supplier 1.<br>• After the test: PD changes the mapping back to Supplier 1. |
-| Test steps | 1. CS and the Team Lead try to edit the Supplier Mapping and the data of SKU-B.<br>2. PD changes the MUG-11OZ mapping to Supplier 2, effective today.<br>3. Create Order 10405. Check the supplier of the three Order Lines. |
-| Test data | • Order 10401 – SKU-B: Ready to send, Supplier 1.<br>• Order 10402 – SKU-B: Sent to supplier, Supplier 1.<br>• Order 10405 – SKU-B: complete information. |
-| Expected results | 1. The system rejects the action. The data does not change.<br>2. The old mapping ends. The new mapping is saved with the user and the time.<br>3. Order 10405 is assigned to Supplier 2. Orders 10401 and 10402 keep Supplier 1. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-02
+| --- | --- |
+| **Objective** | Check that the system follows the business process in the BRD and SRS. |
+| **Scope** | • Standard: 16 test cases, run first.<br>• Personalized: 4 test cases, run after it is agreed how Personalization is received from Etsy and how suppliers open the Artwork URL. |
+| **Status** | Not run, because the system has not been built. The Etsy and supplier responses in the test cases are assumed situations. |
+| **Participants** | • CS, PD, Team Lead: run the tests. The Designer joins for the Personalized group.<br>• BA: prepares the test cases and records the results.<br>• Developer: creates the test data and simulates Etsy and supplier responses.<br>• Supplier: only tries opening the file from the Artwork URL. |
+| **Timing** | Before go-live. The schedule is set after Management confirms the project timeline. |
+| **Entry criteria** | • The functions are on the test environment, the Developer has checked them, and no P1 defect is open.<br>• There are accounts for each role and test data.<br>• Three items are agreed: how orders are received from Etsy, how to look up submitted and duplicate orders at the supplier, and how to close exceptions when an order is Shipped. If an item is not agreed yet, the related test cases are Blocked. |
+| **Run order** | The Standard group first, then the Personalized group. Within each group, run in ID order, because some test cases use the data of earlier ones. |
+| **How to read the test cases** | • P1 is high priority, P2 is medium. Days are business days.<br>• Order 10482 has two Order Lines; every other order has one.<br>• Exceptions are shown by code (for example INVALID_SKU) or by label: "Order stalled", "At risk of being late", "Tracking sync failed" (X2, X3, X4 in the SRS). |
+| **Defect handling** | • Record the test case, the failed step and the severity: P1 blocks the business flow, P2 has a workaround.<br>• Not meeting a requirement is a defect. A new need is a change request.<br>• After a fix, run the test again (retest). Close the defect only when it passes. |
+| **Exit criteria** | Standard group:<br>• All P1 test cases pass and no P1 defect is open.<br>• The P2 test cases have been run. Any Fail or Blocked result needs a recorded reason and a workaround agreed by the Team Lead.<br>The Personalized group is judged separately with the same criteria, before this product type is rolled out. |
+| **Sign-off** | The BA summarizes the results and open defects. CS, PD and the Team Lead confirm the results. Management approves UAT and go-live. |
+| **Outside UAT** | The Developer checks separately:<br>• Real API connections, including when the supplier reports it did not receive the order, sends the same status twice, or sends an old status after a newer one.<br>• A load of about 2,800 orders a week, security and data backup. |
 
-**Order Line without a Supplier Mapping (Negative)**
-
-| Item | Details |
-|---|---|
-| Module / Process | Product Data & Supplier Mapping |
-| Priority | P1 |
-| Scope | Initial Rollout |
-| Preconditions | POSTER-A3 has no Supplier Mapping. |
-| Test steps | 1. Create Order 10406.<br>2. CS tries to take the X1 of the Order Line. PD then takes the X1.<br>3. PD creates the mapping POSTER-A3 → Supplier 3.<br>4. The system sends the order. Supplier 3 accepts it. |
-| Test data | Order 10406 – SKU-D (POSTER-A3): complete information. |
-| Expected results | 1. There is an X1 NO_ACTIVE_SUPPLIER_MAPPING for PD. The Order Line stays New and is not sent.<br>2. The system rejects CS because PD is responsible for this X1. When PD takes it, the X1 moves to In Progress.<br>3. The X1 moves to Resolved. The Order Line is assigned to Supplier 3 and moves to Ready to send.<br>4. The Order Line moves to Sent to supplier. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-03
+# 2. Run results
 
-**Receive an order from Etsy and assign suppliers**
-
-| Item | Details |
-|---|---|
-| Module / Process | Order Intake & Validation |
-| Priority | P1 |
-| Scope | Initial Rollout |
-| Preconditions | • Assumption: the order is received within 15 minutes (A-01). This is not an SLA yet.<br>• Step 3 uses simulated data because it is not confirmed how Etsy reports a ship-by date change (SRS section 9.3, I-1). |
-| Test steps | 1. Create Order 10482 in the Etsy test shop.<br>2. CS searches for Order 10482 and checks the two Order Lines.<br>3. The Developer simulates Etsy updating the ship-by date of Order 10482. |
-| Test data | Order 10482, complete information, no Personalization Details:<br>• SKU-B (MUG-11OZ).<br>• SKU-C (TSHIRT-UNISEX).<br>• Step 3: the ship-by date moves 1 day later. |
-| Expected results | 1. Within 15 minutes, the Workspace has 1 Order and 2 Order Lines that match the Etsy order.<br>2. There is no X1. Both Order Lines are Ready to send:<br>• SKU-B: Supplier 1.<br>• SKU-C: Supplier 2.<br>3. The ship-by date is updated. No new Order is created. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-04
+| Group | Total | Pass | Fail | Blocked | Not run | Pass rate |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standard, P1 | 8 | 0 | 0 | 0 | 8 | – |
+| Standard, P2 | 8 | 0 | 0 | 0 | 8 | – |
+| Personalized | 4 | 0 | 0 | 0 | 4 | – |
+| **Total** | 20 | 0 | 0 | 0 | 20 | – |
 
-**Validate order data and create X1 with the right reason code (Negative)**
-
-| Item | Details |
-|---|---|
-| Module / Process | Order Intake & Validation |
-| Priority | P1 |
-| Scope | Initial Rollout |
-| Preconditions | Use the data in the Product test data table. |
-| Test steps | 1. Create Orders 10412, 10413 and 10416 from the test data. |
-| Test data | • Order 10412 – SKU-E: the SKU is not in the Workspace.<br>• Order 10413 – SKU-F: no Personalization Details, and the SKU has no Standard Artwork.<br>• Order 10416 – SKU-B: quantity = 0.<br>• All other information is valid. |
-| Expected results | 1. The three Order Lines stay New, are not sent, and have an X1:<br>• Order 10412: INVALID_SKU (PD).<br>• Order 10413: MISSING_ARTWORK (PD).<br>• Order 10416: MISSING_ORDER_DETAILS (CS). |
-
-[↑ Back to list](#test-case-list)
-
-### TC-05
+# 3. Test case list
 
-**Several X1 on the same Order Line (Negative)**
-
-| Item | Details |
-|---|---|
-| Module / Process | Order Intake & Validation |
-| Priority | P1 |
-| Scope | Initial Rollout |
-| Preconditions | Run after TC-04. SKU-F has no Standard Artwork. |
-| Test steps | 1. Create Order 10415 without a shipping address.<br>2. CS adds the shipping address.<br>3. PD adds the Standard Artwork link for SKU-F. |
-| Test data | • Order 10415 – SKU-F: no shipping address, no Personalization Details.<br>• Address to add: 100 Test Street, Austin, TX 78701, US.<br>• Order 10413 – SKU-F: has an open X1 MISSING_ARTWORK from TC-04. |
-| Expected results | 1. Order 10415 stays New and has two X1: MISSING_ORDER_DETAILS (CS) and MISSING_ARTWORK (PD).<br>2. The X1 MISSING_ORDER_DETAILS moves to Resolved. The Order Line stays New because the X1 MISSING_ARTWORK is still open.<br>3. The X1 MISSING_ARTWORK of Orders 10415 and 10413 moves to Resolved. Both Order Lines are assigned to Supplier 1 and move to Ready to send. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-06
-
-**Send orders to suppliers and receive status**
-
-| Item | Details |
-|---|---|
-| Module / Process | Supplier Submission & Tracking |
-| Priority | P1 |
-| Scope | Initial Rollout |
-| Preconditions | Run after TC-03. Both Order Lines of Order 10482 are Ready to send with no X1. |
-| Test steps | 1. The system sends the two Order Lines to the suppliers.<br>2. Supplier 1 accepts the order, then reports that it is in production.<br>3. Supplier 2 sends Shipped with tracking. |
-| Test data | Order 10482, sent with the Standard Artwork link:<br>• SKU-B: Supplier 1 confirms it has received the order.<br>• SKU-C: Supplier 2 accepts the order right away. |
-| Expected results | 1. SKU-B stays Ready to send and waits for acceptance. SKU-C moves to Sent to supplier.<br>2. SKU-B moves to Sent to supplier, then to In production.<br>3. SKU-C moves to Shipped, with a tracking number and carrier. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-07
-
-**Sync only the first tracking number of an Order to Etsy**
-
-| Item | Details |
-|---|---|
-| Module / Process | Supplier Submission & Tracking |
-| Priority | P1 |
-| Scope | Initial Rollout |
-| Preconditions | Both Order Lines of Order 10487 are In production. The Order has no tracking on Etsy. |
-| Test steps | 1. Supplier 2 sends Shipped with tracking for SKU-C.<br>2. Supplier 1 sends Shipped with tracking for SKU-B.<br>3. Check the tracking on Etsy. |
-| Test data | Order 10487:<br>• SKU-B: Supplier 1.<br>• SKU-C: Supplier 2. |
-| Expected results | 1. SKU-C moves to Shipped. Its tracking is synced to Etsy.<br>2. SKU-B moves to Shipped. Its tracking is stored only in the Workspace.<br>3. Etsy has only the tracking of SKU-C. There is no X4. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-08
+| ID | Scenario | Scope | Priority | Status |
+| --- | --- | --- | --- | --- |
+| [TC-01](#tc-01) | Change a Supplier Mapping, and who can edit it | Standard | P2 | Not run |
+| [TC-02](#tc-02) | Product Type without a Supplier Mapping | Standard | P1 | Not run |
+| [TC-03](#tc-03) | Receive an order from Etsy and assign suppliers automatically | Standard | P1 | Not run |
+| [TC-04](#tc-04) | Orders with missing or wrong data | Standard | P1 | Not run |
+| [TC-05](#tc-05) | One order with two errors | Standard | P1 | Not run |
+| [TC-06](#tc-06) | Send orders and receive status from suppliers | Standard | P1 | Not run |
+| [TC-07](#tc-07) | Sync only the first tracking to Etsy | Standard | P1 | Not run |
+| [TC-08](#tc-08) | Tracking sync fails | Standard | P2 | Not run |
+| [TC-09](#tc-09) | A supplier rejects, CS assigns another supplier | Standard | P1 | Not run |
+| [TC-10](#tc-10) | Move an order to Manual Review | Standard | P2 | Not run |
+| [TC-11](#tc-11) | Unclear whether the supplier received the order | Standard | P2 | Not run |
+| [TC-12](#tc-12) | Detect orders that are stalled or at risk of being late | Standard | P1 | Not run |
+| [TC-13](#tc-13) | An order that is both stalled and close to the deadline | Standard | P2 | Not run |
+| [TC-14](#tc-14) | Close exceptions when the order is shipped | Standard | P2 | Not run |
+| [TC-15](#tc-15) | Notify the Team Lead when no one has taken a High exception | Standard | P2 | Not run |
+| [TC-16](#tc-16) | Orders that ask for personalization | Personalized | P1 | Not run |
+| [TC-17](#tc-17) | Who can take an exception, by role | Standard | P2 | Not run |
+| [TC-18](#tc-18) | Artwork URL is missing or invalid | Personalized | P1 | Not run |
+| [TC-19](#tc-19) | Classify orders, and who can update the Artwork URL | Personalized | P1 | Not run |
+| [TC-20](#tc-20) | Send a Personalized order with its Artwork URL | Personalized | P1 | Not run |
 
-**Tracking sync fails and CS handles X4 (Negative)**
+# 4. Test case details
 
-| Item | Details |
-|---|---|
-| Module / Process | Supplier Submission & Tracking |
-| Priority | P2 |
-| Scope | Initial Rollout |
-| Preconditions | The Developer simulates an Etsy error when tracking is synced. |
-| Test steps | 1. Supplier 1 sends Shipped with tracking for Order 10490.<br>2. CS takes the X4 and tries to close it without a note.<br>3. CS adds the tracking on Etsy by hand, enters a note and closes the X4. |
-| Test data | Order 10490 – SKU-B: In production, Supplier 1. The Order has no tracking on Etsy. |
-| Expected results | 1. The Order Line moves to Shipped. There is one X4 for CS.<br>2. The X4 moves to In Progress. The system does not allow it to be closed without a note.<br>3. The X4 moves to Resolved. The Order is recorded as having tracking on Etsy. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-09
+## TC-01
 
-**Reassign the supplier after a rejection (Negative)**
+**Change a Supplier Mapping, and who can edit it** · Standard · P2
 
-| Item | Details |
-|---|---|
-| Module / Process | Supplier Submission & Tracking |
-| Priority | P1 |
-| Scope | Initial Rollout |
-| Preconditions | MUG-11OZ is mapped to Supplier 1. Supplier 2 can also produce it. |
-| Test steps | 1. The system sends Order 10421 to Supplier 1. Supplier 1 rejects it.<br>2. PD tries to reassign the supplier. CS tries to choose Supplier 1 again.<br>3. CS assigns Supplier 2 and enters a reason.<br>4. The system sends the order to Supplier 2. Supplier 2 accepts it. |
-| Test data | • Order 10421 – SKU-B: Ready to send, Supplier 1.<br>• Reassignment reason: OUT_OF_STOCK. |
-| Expected results | 1. There is an X1 SUPPLIER_CANNOT_FULFILL for CS. The system does not resend the order by itself.<br>2. The system rejects both actions.<br>3. The X1 moves to Resolved. The Order Line is assigned to Supplier 2 with the reason. The old submission time is cleared so the order can be sent again. The Supplier Mapping does not change.<br>4. The Order Line moves to Sent to supplier. |
-| Notes | A defect example for this test case is shown below. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-10
-
-**Move an Order Line to Manual Review (Negative)**
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| MUG-11OZ is mapped to Supplier 1.<br>Order 10401 (SKU-B) is in Ready to send, Supplier 1. | 1. CS and the Team Lead try to edit the Supplier Mapping and SKU-B.<br>2. PD changes the supplier of MUG-11OZ to Supplier 2, effective today.<br>3. The Developer creates Order 10405 (SKU-B).<br>After the test: PD changes it back to Supplier 1. | 1. The system does not allow the edit.<br>2. The new Supplier Mapping is saved with who changed it and when. The old Supplier Mapping ends.<br>3. Order 10405 is assigned to Supplier 2. Order 10401 stays with Supplier 1. |
 
-| Item | Details |
-|---|---|
-| Module / Process | Supplier Submission & Tracking |
-| Priority | P2 |
-| Scope | Initial Rollout |
-| Preconditions | • Run after TC-02.<br>• Supplier 2 can also produce POSTER-A3. |
-| Test steps | 1. CS takes the X1 and moves the Order Line to Manual Review without a note.<br>2. CS enters a note and tries again.<br>3. Run the hourly check.<br>4. CS assigns Supplier 2 and enters a reason. |
-| Test data | • Order 10422 – SKU-D: Ready to send, Supplier 3, has an X1 SUPPLIER_CANNOT_FULFILL, 1 business day left to the ship-by date.<br>• Reassignment reason: OTHER. |
-| Expected results | 1. The X1 moves to In Progress. The system rejects the move because the note is missing.<br>2. The Order Line moves to Manual Review and is not sent. The X1 stays open.<br>3. No X2/X3 is created because an X1 is open. The X1 has Priority High.<br>4. The X1 moves to Resolved. The Order Line moves to Ready to send with Supplier 2. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-11
-
-**CS verifies when it is unclear whether the supplier received the order (Negative)**
+[↑ Back to the list](#3-test-case-list)
 
-| Item | Details |
-|---|---|
-| Module / Process | Supplier Submission & Tracking |
-| Priority | P2 |
-| Scope | Initial Rollout |
-| Preconditions | The Developer simulates no response from Supplier 1 when orders are sent. |
-| Test steps | 1. The system sends three Order Lines to Supplier 1.<br>2. CS takes the X1s, checks with Supplier 1 and records the results with notes. |
-| Test data | Three SKU-B orders, Ready to send, Supplier 1. Results of the check:<br>• Order 10471: order not received.<br>• Order 10472: received, not accepted yet.<br>• Order 10473: accepted. |
-| Expected results | 1. Each Order Line has an X1 SUBMISSION_RESULT_UNKNOWN for CS. The system does not resend by itself.<br>2. The three X1s move to Resolved:<br>• Order 10471: can be sent again.<br>• Order 10472: stays Ready to send and is not sent again.<br>• Order 10473: moves to Sent to supplier. |
-| Notes | OI-02 is still open: it is not confirmed whether the supplier APIs can look up a submission result and check for duplicate orders. For now, CS verifies before an order is sent again. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-12
-
-**Detect Stalled and At-risk Order Lines**
+## TC-02
 
-| Item | Details |
-|---|---|
-| Module / Process | Monitoring & Exception Handling |
-| Priority | P1 |
-| Scope | Initial Rollout |
-| Preconditions | • The Order Lines have no exceptions yet.<br>• Working hours: Monday–Friday, 08:00–17:00 (GMT+7).<br>• Standard production time used for the test: 4 business days. In production for longer than this counts as Stalled (BR-10).<br>• Order Line not yet In production: the expected ship date counts from the check date (BR-09). |
-| Test steps | 1. Run the hourly check.<br>2. CS opens Needs Action. |
-| Test data | In business days:<br>• Order 10431: In production for 5 days, 5 days left to the ship-by date.<br>• Order 10432: In production for 2 days, 8 days left.<br>• Order 10433: just accepted by the supplier, 2 days left.<br>• Order 10434: In production for 3 days, 1 day left.<br>• Order 10435: accepted by the supplier 4 days ago but not in production yet, 3 days left. |
-| Expected results | 1. Result per Order Line:<br>• Order 10431: X2 (Stalled), Normal, because production has taken more than 4 days.<br>• Order 10432: no exception.<br>• Order 10433: X3 (At-risk), Normal, because production needs 4 days but only 2 are left.<br>• Order 10434: X3 (At-risk), High, because only 1 day is left.<br>• Order 10435: X3 (At-risk), Normal, because production has not started and needs 4 days but only 3 are left.<br>2. Display order: 10434, 10433, 10435, 10431. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-13
-
-**No duplicate exceptions, and X2 becomes X3 (Negative)**
+**Product Type without a Supplier Mapping** · Standard · P1
 
-| Item | Details |
-|---|---|
-| Module / Process | Monitoring & Exception Handling |
-| Priority | P2 |
-| Scope | Initial Rollout |
-| Preconditions | • Working hours as in TC-12.<br>• Waiting more than 1 business day for supplier acceptance counts as Stalled (BR-10). |
-| Test steps | 1. Run the hourly check twice.<br>2. CS takes the X2 of Order 10441. Supplier 1 accepts the order.<br>3. Run the hourly check again. |
-| Test data | Both orders use SKU-B, with 1 business day left to the ship-by date:<br>• Order 10441: Supplier 1 received the order 2 days ago but has not accepted it.<br>• Order 10442: has an open X1 MISSING_ORDER_DETAILS. |
-| Expected results | 1. There are no duplicate exceptions:<br>• Order 10441: only one X2, Priority High.<br>• Order 10442: no X2/X3 because an X1 is open. The X1 has Priority High.<br>2. The X2 moves to In Progress. Order 10441 moves to Sent to supplier.<br>3. Order 10441 is no longer Stalled but is still At-risk, so the X2 becomes an X3 and CS stays the owner. No new exception is created. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-14
-
-**Close exceptions when an Order Line moves to Shipped**
-
-| Item | Details |
-|---|---|
-| Module / Process | Monitoring & Exception Handling |
-| Priority | P2 |
-| Scope | Initial Rollout |
-| Preconditions | The Developer creates the X2 and X3 for the two Order Lines in advance. |
-| Test steps | 1. CS takes the X2 of Order 10451.<br>2. Supplier 1 sends Shipped with tracking for both orders.<br>3. Supplier 1 sends Delivered for Order 10451. |
-| Test data | Two SKU-B orders In production, Supplier 1:<br>• Order 10451: has an X2.<br>• Order 10452: has an X3. |
-| Expected results | 1. The X2 moves to In Progress with CS as the owner.<br>2. Both Order Lines move to Shipped and have tracking. The X2 and X3 move to Resolved and the history is kept.<br>3. Order 10451 moves to Delivered. There is no new exception. |
-| Notes | OI-03 is still open: the Developer has not confirmed how X2/X3 are closed when an Order Line is Shipped. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-15
-
-**Escalate a High exception with no owner**
-
-| Item | Details |
-|---|---|
-| Module / Process | Monitoring & Exception Handling |
-| Priority | P2 |
-| Scope | Initial Rollout |
-| Preconditions | • The Developer creates E1–E3 on three different Order Lines in advance.<br>• Working hours as in TC-12.<br>• The notification is a message in the Workspace (EIR-19). |
-| Test steps | 1. Run the hourly check.<br>2. Run the hourly check again. |
-| Test data | E1–E3 are X1 MISSING_ORDER_DETAILS, Priority High, with ship_by_date 1 business day away:<br>• E1: no owner, created 3 hours ago.<br>• E2: no owner, created 1 hour ago.<br>• E3: owned by CS, created 3 hours ago. |
-| Expected results | 1. The Team Lead gets one notification for E1 because it has had no owner for more than 2 working hours. There is no notification for E2 and E3.<br>2. No duplicate notification is sent for E1. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-16
-
-**Order Line that needs Personalized Artwork (Negative)**
-
-| Item | Details |
-|---|---|
-| Module / Process | Order Intake & Validation |
-| Priority | P1 |
-| Scope | Personalized (later rollout) |
-| Preconditions | • The Designer has a sample Artwork URL.<br>• Dependency: I-1 and I-2 (SRS section 9.3), see Notes. |
-| Test steps | 1. Create Orders 10411 and 10414.<br>2. CS adds the Personalization Details for Order 10414.<br>3. The Designer updates the Artwork URL of both Order Lines.<br>4. The system sends Order 10411 to Supplier 1. |
-| Test data | • Order 10411 – SKU-A: has valid Personalization Details.<br>• Order 10414 – SKU-A: asks for personalization but the content is blank. |
-| Expected results | 1. Result per Order Line:<br>• Order 10411: Personalized, no X1, stays New while waiting for artwork.<br>• Order 10414: not Standard, has an X1 MISSING_PERSONALIZATION for CS, stays New.<br>2. The X1 moves to Resolved. Order 10414 is Personalized and stays New while waiting for artwork.<br>3. Both Order Lines are assigned to Supplier 1 and move to Ready to send.<br>4. Supplier 1 receives the order with the Artwork URL. |
-| Notes | Dependencies: how Etsy returns the Personalization field when the customer leaves it blank (I-1, step 1); whether the supplier can open and use the Artwork URL (I-2, steps 3–4). |
-
-[↑ Back to list](#test-case-list)
-
-### TC-17
-
-**View exceptions in Needs Action and take them by role**
-
-| Item | Details |
-|---|---|
-| Module / Process | Monitoring & Exception Handling |
-| Priority | P2 |
-| Scope | Initial Rollout |
-| Preconditions | There are test accounts for CS, PD and the Team Lead. |
-| Test steps | 1. Create Orders 10495 and 10496.<br>2. CS, PD and the Team Lead each open Needs Action.<br>3. CS tries to take the X1 of Order 10495. PD tries to take the X1 of Order 10496. |
-| Test data | • Order 10495 – SKU-E: the SKU is not in the Workspace.<br>• Order 10496 – SKU-B: no shipping address. |
-| Expected results | 1. Order 10495 has an X1 INVALID_SKU (PD). Order 10496 has an X1 MISSING_ORDER_DETAILS (CS).<br>2. All three roles see both X1s.<br>3. The system rejects both actions. Both X1s stay Open. |
-
-[↑ Back to list](#test-case-list)
-
-### TC-18
-
-**Personalized Artwork URL is missing, has the wrong format or cannot be opened (Negative)**
-
-| Item | Details |
-|---|---|
-| Module / Process | Order Intake & Validation |
-| Priority | P1 |
-| Scope | Personalized (later rollout) |
-| Preconditions | SKU-B has Standard Artwork. |
-| Test steps | 1. Create Orders 10461, 10462 and 10463. Enter no URL for Order 10461.<br>2. The Designer enters a URL in the wrong format for Order 10462.<br>3. The Designer enters a URL that cannot be opened for Order 10463.<br>4. Check the status of the three Order Lines. |
-| Test data | Three SKU-B orders with valid Personalization Details:<br>• Order 10461: no URL.<br>• Order 10462: URL in the wrong format.<br>• Order 10463: URL without access permission. |
-| Expected results | 1. The three Order Lines are Personalized. The artwork of Order 10461 is Pending.<br>2. The artwork of Order 10462 stays Pending.<br>3. The artwork of Order 10463 stays Pending.<br>4. The three Order Lines stay New, are not sent and have no X1. The system does not use Standard Artwork in its place. |
-| Notes | Dependency: how the Artwork URL is checked (I-2). |
-
-[↑ Back to list](#test-case-list)
-
-### TC-19
-
-**Classify Order Lines by Personalization Details, check Artwork Ready and who can update the Personalized Artwork URL**
-
-| Item | Details |
-|---|---|
-| Module / Process | Order Intake & Validation |
-| Priority | P1 |
-| Scope | Personalized (later rollout) |
-| Preconditions | • There are test accounts for CS and the Designer.<br>• SKU-B has Standard Artwork. |
-| Test steps | 1. Create Orders 10464 and 10465.<br>2. CS tries to update the Artwork URL of Order 10464.<br>3. The Designer enters a valid URL for Order 10464. |
-| Test data | Two orders with the same SKU-B:<br>• Order 10464: has valid Personalization Details.<br>• Order 10465: has no Personalization Details. |
-| Expected results | 1. Result per Order Line:<br>• Order 10464: Personalized, artwork Pending, stays New.<br>• Order 10465: Standard, assigned to Supplier 1 and moves to Ready to send.<br>2. The system rejects CS. The Artwork URL does not change.<br>3. The artwork moves to Ready. Order 10464 is assigned to Supplier 1 and moves to Ready to send. |
-| Notes | • Both orders use SKU-B to check that classification follows Personalization Details, not the SKU (BR-16).<br>• Dependency: how the Artwork URL is checked (I-2, step 3). |
-
-[↑ Back to list](#test-case-list)
-
-### TC-20
-
-**Send a Personalized Order Line with Artwork Ready and check that the supplier can open the file**
-
-| Item | Details |
-|---|---|
-| Module / Process | Supplier Submission & Tracking |
-| Priority | P1 |
-| Scope | Personalized (later rollout) |
-| Preconditions | MUG-11OZ is mapped to Supplier 1. |
-| Test steps | 1. Create Orders 10466 and 10467. The Designer enters a valid URL for Order 10466.<br>2. The system sends the eligible Order Lines to Supplier 1.<br>3. Supplier 1 opens and downloads the file from the Artwork URL. |
-| Test data | Two SKU-A orders with valid Personalization Details:<br>• Order 10466: has an Artwork URL.<br>• Order 10467: has no Artwork URL yet. |
-| Expected results | 1. Order 10466 moves to Ready to send. Order 10467 stays New.<br>2. Only Order 10466 is sent, with the right Artwork URL.<br>3. Supplier 1 can open and download the file. |
-| Notes | • Dependency: whether the supplier can open and use the Artwork URL (I-2).<br>• Only tested with Supplier 1. The result does not apply to Supplier 2 and Supplier 3. |
-
-[↑ Back to list](#test-case-list)
-
-## Defect example (illustrative)
-
-The example below shows how a Fail, a defect, a retest and a regression test are recorded. It is a made-up situation, not a real test result.
-
-| ID | Test scenario | Result (example) | Step | Expected result | Actual result (example) | Defect / Reason | Next steps |
-|---|---|---|---|---|---|---|---|
-| TC-09 | Reassign the supplier after a rejection | Pass | Step 3 | The old submission time is cleared so the order can be sent to Supplier 2. | • Run 1 (Fail): the old submission time was not cleared, and the Order Line was stuck in Ready to send.<br>• Retest (Pass): the old submission time was cleared, and the Order Line was sent again. | DEF-01: High (P1), Closed. Does not meet FR-07 AC1. | • Retest TC-09 steps 3–4 to confirm the fix.<br>• Regression test TC-10 step 4 to check that the related function still works. |
-
-## UAT Exit Criteria
-
-| # | Criterion | Source |
-|---|---|---|
-| 1 | All P1 test cases in the Initial Rollout scope (Standard Order Lines) pass | 04 section 4.1 |
-| 2 | No open P1 defects | 04 section 4.1 |
-| 3 | Open P2 defects have a workaround approved by the Team Lead | 04 section 4.1 |
-| 4 | Dependencies that block test cases in the Initial Rollout scope are resolved, or taken out of scope with a reason | Added |
-
-## Product test data
-
-| SKU | Product Type | Standard Artwork | Initial supplier | Alternative supplier | Personalization Details in test orders |
-|---|---|---|---|---|---|
-| SKU-A | MUG-11OZ | None yet | Supplier 1 | Supplier 2 | Yes. Order 10414 asks for personalization but the content is blank. |
-| SKU-B | MUG-11OZ | Yes | Supplier 1 | Supplier 2 | No, except Orders 10461–10464 (TC-18, TC-19). |
-| SKU-C | TSHIRT-UNISEX | Yes | Supplier 2 | – | No |
-| SKU-D | POSTER-A3 | Yes | No mapping yet | Supplier 2 | No |
-| SKU-E | Not in the Workspace | – | – | – | – |
-| SKU-F | MUG-11OZ | None yet | Supplier 1 | Supplier 2 | No |
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| SKU-D has Standard Artwork.<br>POSTER-A3 has no Supplier Mapping. | 1. The Developer creates Order 10406 (SKU-D).<br>2. CS tries to take the exception. PD then takes it.<br>3. PD adds a Supplier Mapping for POSTER-A3 with Supplier 3.<br>4. Supplier 3 accepts the order. | 1. The order is New. There is a missing Supplier Mapping exception (NO_ACTIVE_SUPPLIER_MAPPING) for PD.<br>2. CS cannot take it. When PD takes it, the exception moves to In Progress.<br>3. The exception moves to Resolved. The order is assigned to Supplier 3 and moves to Ready to send.<br>4. The order moves to Sent to supplier. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-03
+
+**Receive an order from Etsy and assign suppliers automatically** · Standard · P1
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| SKU-B and SKU-C have Standard Artwork.<br>MUG-11OZ is mapped to Supplier 1, TSHIRT-UNISEX to Supplier 2. | 1. The Developer creates Order 10482 on Etsy with SKU-B and SKU-C, ship-by date 10 days away.<br>2. CS searches for Order 10482 in Order Management.<br>3. The Developer changes the ship-by date on Etsy to 11 days away.<br>4. The Developer sends Order 10482 from Etsy again. | 1. Within 15 minutes, the Workspace has 1 Order and 2 Order Lines that match Etsy.<br>2. SKU-B is assigned to Supplier 1, SKU-C to Supplier 2. Both are in Ready to send, with no exception.<br>3. The ship-by date is updated.<br>4. There is no duplicate Order or Order Line. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-04
+
+**Orders with missing or wrong data** · Standard · P1
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| SKU-E is not in the Workspace.<br>SKU-F has no Standard Artwork.<br>SKU-B has complete data. | 1. The Developer creates three orders:<br>• Order 10412: SKU-E.<br>• Order 10413: SKU-F.<br>• Order 10416: SKU-B, quantity 0.<br>2. CS opens Needs Action. | 1. The three orders are New and are not sent.<br>2. Each order has one exception:<br>• Order 10412: the SKU does not exist (INVALID_SKU), handled by PD.<br>• Order 10413: missing Standard Artwork (MISSING_ARTWORK), handled by PD.<br>• Order 10416: invalid quantity (MISSING_ORDER_DETAILS), handled by CS. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-05
+
+**One order with two errors** · Standard · P1
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| SKU-F has no Standard Artwork.<br>MUG-11OZ is mapped to Supplier 1.<br>Order 10413 (SKU-F) is New because Standard Artwork is missing. | 1. The Developer creates Order 10415 (SKU-F) without a shipping address.<br>2. CS adds the shipping address.<br>3. PD adds the Standard Artwork link for SKU-F. | 1. Order 10415 has two exceptions:<br>• Missing address (MISSING_ORDER_DETAILS), handled by CS.<br>• Missing Standard Artwork (MISSING_ARTWORK), handled by PD.<br>2. The CS exception moves to Resolved. The order stays New because the PD exception is still open.<br>3. The missing Standard Artwork exceptions of Orders 10413 and 10415 move to Resolved. Both orders are assigned to Supplier 1 and move to Ready to send. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-06
+
+**Send orders and receive status from suppliers** · Standard · P1
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| Order 10482 is in Ready to send: SKU-B with Supplier 1, SKU-C with Supplier 2. | 1. The system sends the order. Supplier 1 reports it received SKU-B. Supplier 2 reports it accepts SKU-C.<br>2. Supplier 1 accepts SKU-B. Both suppliers then report that production has started.<br>3. Supplier 2 reports SKU-C as shipped, with tracking.<br>After each step, CS checks the status in Order Management. | 1. SKU-B stays in Ready to send, waiting for Supplier 1 to accept. SKU-C moves to Sent to supplier.<br>2. SKU-B moves to Sent to supplier. Both then move to In production.<br>3. SKU-C moves to Shipped, with tracking and carrier. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-07
+
+**Sync only the first tracking to Etsy** · Standard · P1
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| Order 10482: SKU-C is Shipped with tracking, SKU-B is In production. | 1. CS opens Order 10482 on Etsy.<br>2. Supplier 1 reports SKU-B as shipped, with tracking.<br>3. CS opens Order 10482 on Etsy again. | 1. Etsy has the tracking of SKU-C.<br>2. SKU-B moves to Shipped; its tracking is stored only in the Workspace.<br>3. Etsy still has only the tracking of SKU-C. There is no exception. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-08
+
+**Tracking sync fails** · Standard · P2
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| Order 10490 (SKU-B) is In production.<br>Etsy returns an error when it receives tracking. | 1. Supplier 1 reports the order as shipped, with tracking.<br>2. CS takes the exception and tries to close it without a note.<br>3. CS adds the tracking on Etsy, enters a note and closes the exception. | 1. The order moves to Shipped. There is one "Tracking sync failed" exception for CS.<br>2. The exception moves to In Progress. The system does not allow it to be closed.<br>3. The exception moves to Resolved. The Order is recorded as having tracking on Etsy. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-09
+
+**A supplier rejects, CS assigns another supplier** · Standard · P1
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| Order 10421 (SKU-B) is in Ready to send, Supplier 1. | 1. The system sends the order. Supplier 1 reports it received the order, then rejects it.<br>2. PD tries to reassign the supplier. CS tries to choose Supplier 1 again.<br>3. CS assigns Supplier 2, reason OUT_OF_STOCK.<br>4. Supplier 2 accepts the order.<br>5. Supplier 2 reports a rejection after accepting. | 1. There is a supplier rejection exception (SUPPLIER_CANNOT_FULFILL) for CS. The system does not resend by itself.<br>2. The system does not allow either action.<br>3. The exception moves to Resolved. The time Supplier 1 received the order is cleared so the order can be sent to Supplier 2. The Supplier Mapping does not change.<br>4. The order moves to Sent to supplier.<br>5. The order stays in Sent to supplier, with no new exception. CS contacts Supplier 2 outside the Workspace. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-10
+
+**Move an order to Manual Review** · Standard · P2
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| POSTER-A3 is mapped to Supplier 3.<br>Order 10422 (SKU-D) was rejected by Supplier 3 and has an exception no one has taken. The ship-by date is 1 day away. | 1. CS takes the exception and tries to move the order to Manual Review without a note.<br>2. CS enters a note and moves it again.<br>3. The Developer runs the hourly check.<br>4. CS assigns Supplier 2, reason OTHER.<br>5. Supplier 2 accepts the order. The Developer runs the hourly check again. | 1. The exception moves to In Progress. The system does not allow the move because the note is missing.<br>2. The order moves to Manual Review and is not sent. The exception stays open.<br>3. There is no new exception. The open exception has Priority High.<br>4. The exception moves to Resolved. The order is assigned to Supplier 2 and moves to Ready to send.<br>5. The order moves to Sent to supplier. There is an "At risk of being late" exception with Priority High, because only 1 day is left. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-11
+
+**Unclear whether the supplier received the order** · Standard · P2
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| Four SKU-B orders (Orders 10471, 10472, 10473, 10474) are in Ready to send, Supplier 1. | 1. The system sends the four orders. Supplier 1 does not respond.<br>2. CS asks Supplier 1, then enters the result with a note:<br>• Order 10471: not received.<br>• Order 10472: received, not accepted yet.<br>• Order 10473: accepted.<br>• Order 10474: rejected. | 1. Each order has one unknown submission result exception (SUBMISSION_RESULT_UNKNOWN) for CS. The system does not resend by itself.<br>2. These four exceptions move to Resolved:<br>• Order 10471: can be sent again.<br>• Order 10472: stays in Ready to send, not sent again.<br>• Order 10473: moves to Sent to supplier.<br>• Order 10474: not sent again; there is a new exception because the supplier rejected the order (SUPPLIER_CANNOT_FULFILL), for CS. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-12
+
+**Detect orders that are stalled or at risk of being late** · Standard · P1
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| Four SKU-B orders, with the days left until the ship-by date:<br>• Order 10431: In production for 5 days, 5 days left.<br>• Order 10432: In production for exactly 4 days, 8 days left.<br>• Order 10434: In production for 3 days, 1 day left.<br>• Order 10435: Sent to supplier, 3 days left. | 1. The Developer runs the hourly check.<br>2. CS opens Needs Action. | 1. Result for each order:<br>• Order 10431: "Order stalled", Priority Normal (over 4 production days).<br>• Order 10432: no exception (not over 4 days).<br>• Order 10434: "At risk of being late", Priority High (only 1 day left).<br>• Order 10435: "At risk of being late", Priority Normal (needs 4 production days, 3 days left).<br>2. Display order: 10434, 10435, 10431. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-13
+
+**An order that is both stalled and close to the deadline** · Standard · P2
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| Order 10441 (SKU-B) is in Ready to send. Supplier 1 received it 2 days ago but has not accepted it. The ship-by date is 1 day away. | 1. The Developer runs the hourly check twice.<br>2. CS takes the exception. Supplier 1 accepts the order.<br>3. The Developer runs the hourly check again. | 1. There is only one "Order stalled" exception, Priority High.<br>2. The exception moves to In Progress. The order moves to Sent to supplier.<br>3. The exception changes to "At risk of being late", because the order is no longer stalled but only 1 day is left. The person handling it does not change. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-14
+
+**Close exceptions when the order is shipped** · Standard · P2
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| Two SKU-B orders are In production:<br>• Order 10451: has an "Order stalled" exception.<br>• Order 10452: has an "At risk of being late" exception. | 1. Supplier 1 reports both orders as shipped, with tracking.<br>2. Supplier 1 reports Order 10451 as delivered.<br>After each step, CS checks Needs Action and Order Management. | 1. Both orders move to Shipped. Both exceptions move to Resolved and leave Needs Action.<br>2. Order 10451 moves to Delivered. There is no new exception. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-15
+
+**Notify the Team Lead when no one has taken a High exception** · Standard · P2
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| Three SKU-B orders have a Priority High exception:<br>• Order 10501: no one has taken it since 08:00.<br>• Order 10502: no one has taken it since 09:00.<br>• Order 10503: CS has taken it. | 1. The Developer runs the hourly check at 11:00.<br>2. The Developer runs it again at 12:00.<br>After each run, the Team Lead checks their messages. | 1. The Team Lead gets one message about Order 10501 (waiting 3 hours). There is no message about Order 10502 (exactly 2 hours) or Order 10503 (already taken).<br>2. The Team Lead gets one message about Order 10502 (waiting 3 hours). Order 10501 is not reported again. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-16
+
+**Orders that ask for personalization** · Personalized · P1
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| MUG-11OZ is mapped to Supplier 1. | 1. The Developer creates two SKU-A orders that ask for personalization: Order 10411 with valid content, Order 10414 with blank content.<br>2. CS adds the content for Order 10414.<br>3. The Designer enters a valid Artwork URL for both orders.<br>4. The system sends Order 10411 to Supplier 1. | 1. Both orders are New:<br>• Order 10411: waiting for artwork, no exception.<br>• Order 10414: has a missing content exception (MISSING_PERSONALIZATION), handled by CS.<br>2. The exception moves to Resolved. Order 10414 stays New, waiting for artwork.<br>3. Both orders are assigned to Supplier 1 and move to Ready to send.<br>4. Supplier 1 receives the order with the Artwork URL. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-17
+
+**Who can take an exception, by role** · Standard · P2
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| SKU-E is not in the Workspace.<br>SKU-B has Standard Artwork and a Supplier Mapping. | 1. The Developer creates Order 10495 (SKU-E) and Order 10496 (SKU-B, no shipping address).<br>2. CS, PD and the Team Lead open Needs Action.<br>3. CS tries to take the exception of Order 10495. PD tries to take the exception of Order 10496. | 1. Each order has one exception:<br>• Order 10495: the SKU does not exist (INVALID_SKU), handled by PD.<br>• Order 10496: missing address (MISSING_ORDER_DETAILS), handled by CS.<br>2. All three roles see both exceptions.<br>3. The system does not allow it. Both exceptions stay Open. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-18
+
+**Artwork URL is missing or invalid** · Personalized · P1
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| SKU-B has Standard Artwork.<br>MUG-11OZ is mapped to Supplier 1. | 1. The Developer creates Orders 10461, 10462 and 10463 (SKU-B, with valid personalization content).<br>2. The Designer enters a URL in the wrong format for Order 10462 and a URL without access rights for Order 10463. The URL of Order 10461 is left blank. | 1. The three orders are Personalized, artwork Pending.<br>2. The artwork stays Pending. The three orders stay New, are not sent and have no exception. The system does not use Standard Artwork in its place. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-19
+
+**Classify orders, and who can update the Artwork URL** · Personalized · P1
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| SKU-B has Standard Artwork.<br>MUG-11OZ is mapped to Supplier 1. | 1. The Developer creates two SKU-B orders: Order 10464 with valid personalization content, Order 10465 without personalization.<br>2. CS tries to enter the Artwork URL for Order 10464.<br>3. The Designer enters a valid Artwork URL for Order 10464. | 1. Result for each order:<br>• Order 10464: Personalized, New, waiting for artwork.<br>• Order 10465: Standard, assigned to Supplier 1 and moved to Ready to send.<br>2. The system does not allow it.<br>3. The artwork moves to Ready. Order 10464 is assigned to Supplier 1 and moves to Ready to send. |
+
+[↑ Back to the list](#3-test-case-list)
+
+## TC-20
+
+**Send a Personalized order with its Artwork URL** · Personalized · P1
+
+| Preconditions | Steps | Expected result |
+| --- | --- | --- |
+| MUG-11OZ is mapped to Supplier 1. | 1. The Developer creates Orders 10466 and 10467 (SKU-A, with valid personalization content). The Designer enters the Artwork URL only for Order 10466.<br>2. The system sends the eligible order to Supplier 1.<br>3. Supplier 1 opens the file from the Artwork URL. | 1. Order 10466 moves to Ready to send. Order 10467 stays New, waiting for artwork.<br>2. Supplier 1 receives only Order 10466, with the correct Artwork URL.<br>3. Supplier 1 can open and download the file. |
+
+[↑ Back to the list](#3-test-case-list)
+
+# 5. Test data
+
+## 5.1 Configuration values
+
+| Setting | Value used for testing |
+| --- | --- |
+| Business hours | Monday–Friday, 08:00–17:00 (GMT+7) |
+| Time to receive a new order from Etsy | Within 15 minutes |
+| Time to wait for the supplier to accept | 1 business day. Past this time, the order is stalled |
+| Standard production time | 4 business days. Past this time, the order is stalled |
+| At risk of being late | Production cannot finish before the ship-by date, or the ship-by date has passed or is at most 1 business day away |
+| Priority High | The ship-by date has passed or is at most 1 business day away |
+| Notify the Team Lead | When no one has taken a High exception for more than 2 business hours |
+
+## 5.2 Product data
+
+| SKU | Product Type | Standard Artwork |
+| --- | --- | --- |
+| SKU-A | MUG-11OZ | None. Used for Personalized orders |
+| SKU-B | MUG-11OZ | Yes |
+| SKU-C | TSHIRT-UNISEX | Yes |
+| SKU-D | POSTER-A3 | Yes |
+| SKU-E | Not in the Workspace | - |
+| SKU-F | MUG-11OZ | None yet |

@@ -1,4 +1,4 @@
-# AugBridge Commerce – 01 Business Requirements Document (BRD)
+# AugBridge Commerce - 01 Business Requirements Document (BRD)
 
 # 1. Introduction
 
@@ -10,7 +10,7 @@ AugBridge Commerce is an independent case study on improving order handling for 
 
 AugBridge Commerce sells personalized products through 6 Etsy shops and works with 3 external suppliers for production and shipping. The business usually handles about 400 orders a week, but in peak season this can rise to 2,800 orders a week. The current process uses many separate tools: Etsy, supplier systems, spreadsheets, chat and an internal task website.
 
-Product Development has trouble managing product data and Supplier Mapping. Customer Support has to choose the supplier, re-enter order details, check status and update tracking by hand across several systems.
+Product Development has trouble managing product data and the rules for choosing a supplier. Customer Support has to choose the supplier, re-enter order details, check status and update tracking by hand across several systems.
 
 ## 1.3 Problem Statement
 
@@ -20,7 +20,7 @@ Because the systems are not connected and much of the work is manual, order info
 
 The project has two main objectives: to spot early the Order Lines that are stalled or at risk of missing the ship-by date, and to reduce manual work in order handling.
 
-Success is measured by the share of late Order Lines that were flagged before the ship-by date, the manual handling time per order, and the time it takes for tracking to appear on Etsy after the supplier provides it. These measures will be collected on the current process for 2 weeks before the Initial Rollout (baseline) and again during the Initial Rollout for comparison.
+Success is measured by the on-time shipping rate, the share of late Order Lines that were flagged before the ship-by date, the manual handling time per order, and the time it takes for tracking to appear on Etsy after the supplier provides it. These measures will be collected on the current process for 2 weeks before the Initial Rollout (baseline) and again during the Initial Rollout for comparison.
 
 The number of open exceptions per day is used to track workload, not as a success measure. Since there is no baseline data yet, targets will be set once this data is available.
 
@@ -41,7 +41,6 @@ This section explains the abbreviations and terms used in the BRD.
 | SKU | Stock Keeping Unit – product code |
 | API | Application Programming Interface |
 | BRD | Business Requirements Document |
-| SRS | Software Requirements Specification |
 | UAT | User Acceptance Testing |
 | RACI | Responsible, Accountable, Consulted, Informed – role matrix |
 | SQL | Structured Query Language |
@@ -63,7 +62,6 @@ This section explains the abbreviations and terms used in the BRD.
 | X4 | An error when syncing the tracking of an Order to Etsy. |
 | Escalation | A notification to the Team Lead when a High exception has no owner for longer than the set time. |
 | Manual Review | A status where the Order Line waits for CS because no suitable supplier is left. |
-| Tracking Synchronization | Syncing the first tracking number of an Order to Etsy. |
 | Ship-by Date | The date by which the shop must ship the order, set by Etsy. |
 | Standard Artwork | The standard design file of a SKU, managed by PD. |
 | Personalization | The custom content (Personalization Details) that the customer enters when ordering on Etsy. It is used to classify Order Lines. |
@@ -84,7 +82,7 @@ This section explains the abbreviations and terms used in the BRD.
 
 # 2. Stakeholder Analysis
 
-The project identifies 8 stakeholder groups. Product Development, Customer Support, Designer, Team Lead, Management and Developer use or help run the Workspace in the To-Be process. The Developer is a proposed role and is not necessarily part of the current team. Supplier and Customer are external parties and do not use the Workspace directly.
+The project identifies 8 stakeholder groups. Product Development, Customer Support, Designer, Team Lead and Developer use or help run the Workspace in the To-Be process. The Developer is a proposed role and is not necessarily part of the current team. Supplier and Customer are external parties and do not use the Workspace directly.
 
 ## 2.1 Stakeholders, Roles & Responsibilities
 
@@ -104,7 +102,7 @@ The project identifies 8 stakeholder groups. Product Development, Customer Suppo
 | Role | Pain points |
 | --- | --- |
 | Customer Support (CS) | • Has to choose the supplier for each Order Line by hand<br>• Has to exchange personalization text and artwork links with the Designer by chat<br>• Has to re-enter order details and artwork links in the supplier's system<br>• Has to log in to each supplier system to check status<br>• Has to copy tracking numbers to Etsy |
-| Product Development (PD) | • Product data and Supplier Mapping are hard to manage<br>• Missing or invalid product data is hard to spot |
+| Product Development (PD) | • Product data and the rules for choosing a supplier are hard to manage<br>• Missing or invalid product data is hard to spot |
 | Team Lead | • Order, supplier and status information is spread across several systems<br>• Order Lines that are stalled or at risk of being late are found late |
 
 ## 2.2 RACI
@@ -156,7 +154,7 @@ Handling one order today takes these steps:
 6. Customer Support checks production and shipping status by logging in to each supplier system.
 7. When the supplier provides a tracking number, Customer Support copies it to Etsy.
 
-Throughout the process, order data and status are spread across many systems, so there is no single place to follow them. Stalled Order Lines are often only found when the customer complains.
+Throughout the process, order data and status are spread across many systems, so there is no single place to follow them. Stalled Order Lines are often found late, sometimes only after the customer complains.
 
 ## 3.2 Pain Points
 
@@ -169,6 +167,7 @@ Throughout the process, order data and status are spread across many systems, so
 | PP-05 | Tracking numbers have to be copied by hand from the supplier to Etsy. | Customers may get tracking updates late. |
 | PP-06 | Stalled Order Lines, or ones at risk of missing the ship-by date, are often found late, sometimes only after the customer complains. | Higher risk of not acting before the ship-by date. |
 | PP-07 | Personalization text and artwork links are exchanged between Customer Support and the Designer by chat. | Hard to know which Order Lines are still waiting for artwork; orders may be missed or sent to the supplier late. |
+| PP-08 | Product Development finds it hard to manage product data and the rules for choosing a supplier, and to spot missing or invalid data. | Missing information is only found when Customer Support handles the order and has to ask by chat. |
 
 ## 3.3 Root Cause Analysis
 
@@ -179,7 +178,7 @@ Order Lines that are stalled or at risk are often found late because CS checks s
 | No way to assign suppliers automatically by Product Type. | Supplier Mapping and automatic Supplier Assignment. |
 | No integration to exchange order data, status and tracking between systems. | Integration for order intake, order submission, status updates and tracking sync. |
 | No central place for Order Line information and personalized artwork. | A shared Workspace to manage and follow orders. |
-| No criteria to identify Order Lines that need action. | Exception rules and an Exception Queue. |
+| No criteria to identify Order Lines that need action. | Rules to identify exceptions, and an Exception Queue. |
 
 Hypothesis to validate: the lack of connected systems may be the reason for the manual data entry and status checks. Integration with Etsy and the suppliers still needs to be confirmed in Discovery, including API access and whether the APIs can meet the business requirements.
 
@@ -198,7 +197,7 @@ The data shows that volume rises in peak season, but it is not enough to identif
 | BIZ-01 | Provide a Workspace that brings together Order, Order Line, supplier, status, tracking and exception information. | Customer Support can search by Etsy Order ID and see the Order Lines and related information in one place. |
 | BIZ-02 | Assign a supplier to each Order Line automatically from the Supplier Mapping, and let Customer Support choose another supplier when the current one rejects the Order Line. | An Order Line with a valid mapping gets a supplier automatically. When a supplier rejects an Order Line, Customer Support can choose another supplier without changing the original mapping. |
 | BIZ-03 | Receive orders from Etsy, classify Order Lines as Standard or Personalized, validate them and send them to the supplier without manual re-entry. | Order Lines are classified by the Personalization Details from Etsy before the matching process applies. Order Lines with complete information are sent to the supplier. Order Lines with missing data are held for handling before they are sent. Personalized Order Lines are sent only when the artwork is Ready. |
-| BIZ-04 | Update status from the suppliers and collect the Order Lines that need action in an Exception Queue. | Order Lines that meet the exception rules go into the queue with a reason and a priority. |
+| BIZ-04 | Update status from the suppliers and collect the Order Lines that need action in an Exception Queue. | Order Lines that have an error, are stalled or are at risk of being late go into the Exception Queue with a reason and a priority. |
 | BIZ-05 | Sync tracking to Etsy automatically and record errors for handling. | The first tracking number of an Order is synced to Etsy with no manual step. Sync errors are recorded for handling. |
 
 ## 4.2 Key Business Rules
@@ -208,7 +207,7 @@ These rules directly affect how suppliers are assigned and how tracking is handl
 | ID | Policy |
 | --- | --- |
 | BR-01 | Each Order Line is assigned to only one supplier at a time. |
-| BR-02 | Only Customer Support can move an Order Line to another supplier when the current supplier rejects it. |
+| BR-02 | Only Customer Support can move an Order Line to another supplier when the current supplier rejects it before accepting the order. |
 | BR-03 | Only the first tracking number of an Order is synced to Etsy. (Later tracking numbers are only stored in the Workspace.) |
 
 # 5. Proposed Business Solution
@@ -221,7 +220,7 @@ The Integration Component (proposed) connects the Workspace with Etsy and all th
 
 A low-code platform is being considered for the Workspace because it can manage linked data and supports automation. The platform has not been decided yet. The Developer assesses technical feasibility; Management approves the implementation option (see section 6). The comparison of the three options is in [04 – Supporting Analysis](04-supporting-analysis.md).
 
-The solution is planned in two phases: an Initial Rollout for 1 Etsy shop that sells Standard products, then a Rollout Expansion to the remaining shops. Personalized Order Lines stay in the project scope but are rolled out after the Initial Rollout. The conditions for each phase are in [document 04, section 4.1](04-supporting-analysis.md#41-rollout-readiness).
+The solution is planned in two phases: an Initial Rollout for 1 Etsy shop that sells Standard products, then the remaining shops. Personalized Order Lines stay in the project scope but are rolled out after the Initial Rollout. The rollout expands to the remaining shops only when UAT meets its exit criteria ([document 03](03-uat-test-cases.md)), the success measures meet expectations ([document 04, section 4.1](04-supporting-analysis.md#41-expected-results-and-how-to-measure)), open defects and risks have been reviewed, and stakeholders approve. Personalized products are rolled out only when the Artwork URL items are confirmed and the UAT for this group passes.
 
 ## 5.2 To-Be Business Process
 

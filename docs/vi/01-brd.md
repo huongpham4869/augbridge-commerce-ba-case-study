@@ -1,4 +1,4 @@
-# AugBridge Commerce – 01 Tài liệu yêu cầu nghiệp vụ (BRD)
+# AugBridge Commerce - 01 Tài liệu yêu cầu nghiệp vụ (BRD)
 
 # 1. Giới thiệu
 
@@ -10,7 +10,7 @@ AugBridge Commerce là case study độc lập về cải thiện quy trình x�
 
 AugBridge Commerce kinh doanh sản phẩm cá nhân hóa thông qua 6 shop Etsy và hợp tác với 3 Supplier bên ngoài để sản xuất, giao hàng. Thông thường, doanh nghiệp xử lý khoảng 400 đơn mỗi tuần, nhưng vào mùa cao điểm, số lượng có thể tăng lên đến 2.800 đơn mỗi tuần. Quy trình hiện tại sử dụng nhiều công cụ riêng biệt như Etsy, hệ thống Supplier, bảng tính, chat và website task nội bộ.
 
-Product Development gặp khó khăn trong việc quản lý dữ liệu sản phẩm và Supplier Mapping. Trong khi đó, Customer Support phải lựa chọn Supplier, nhập lại thông tin đơn hàng, kiểm tra trạng thái và cập nhật tracking thủ công trên nhiều hệ thống.
+Product Development gặp khó khăn trong việc quản lý dữ liệu sản phẩm và quy tắc chọn Supplier. Trong khi đó, Customer Support phải lựa chọn Supplier, nhập lại thông tin đơn hàng, kiểm tra trạng thái và cập nhật tracking thủ công trên nhiều hệ thống.
 
 ## 1.3 Vấn đề cần giải quyết
 
@@ -20,7 +20,7 @@ Việc thiếu kết nối giữa các hệ thống và phụ thuộc vào thao 
 
 Dự án tập trung vào hai mục tiêu chính: phát hiện sớm các Order Line bị treo hoặc có nguy cơ trễ ship-by date, và giảm thao tác thủ công trong quá trình xử lý đơn hàng.
 
-Hiệu quả được đánh giá thông qua tỷ lệ Order Line gửi trễ được cảnh báo trước ship-by date, thời gian thao tác thủ công trên mỗi đơn và thời gian cập nhật tracking lên Etsy sau khi Supplier cung cấp thông tin giao hàng. Các chỉ số sẽ được đo trên quy trình hiện tại trong 2 tuần trước Initial Rollout (baseline) và đo lại trong Initial Rollout để so sánh.
+Hiệu quả được đánh giá thông qua tỷ lệ gửi đúng hạn, tỷ lệ Order Line gửi trễ được cảnh báo trước ship-by date, thời gian thao tác thủ công trên mỗi đơn và thời gian cập nhật tracking lên Etsy sau khi Supplier cung cấp thông tin giao hàng. Các chỉ số sẽ được đo trên quy trình hiện tại trong 2 tuần trước Initial Rollout (baseline) và đo lại trong Initial Rollout để so sánh.
 
 Số lượng Exception đang mở mỗi ngày được dùng để theo dõi khối lượng xử lý, không phải chỉ số thành công. Do chưa có dữ liệu baseline, dự án sẽ xác định target sau khi có dữ liệu này.
 
@@ -41,7 +41,6 @@ Mục này giải thích từ viết tắt và thuật ngữ xuất hiện trong
 | SKU | Stock Keeping Unit – mã sản phẩm |
 | API | Application Programming Interface |
 | BRD | Business Requirements Document – tài liệu yêu cầu nghiệp vụ |
-| SRS | Software Requirements Specification – tài liệu đặc tả yêu cầu phần mềm |
 | UAT | User Acceptance Testing – kiểm thử chấp nhận người dùng |
 | RACI | Responsible, Accountable, Consulted, Informed – ma trận phân vai trò |
 | SQL | Structured Query Language – ngôn ngữ truy vấn dữ liệu |
@@ -63,7 +62,6 @@ Mục này giải thích từ viết tắt và thuật ngữ xuất hiện trong
 | X4 | Lỗi khi đồng bộ tracking của Order lên Etsy. |
 | Escalation | Thông báo cho Team Lead khi Exception mức ưu tiên High chưa có người phụ trách quá thời gian quy định. |
 | Manual Review | Trạng thái chờ CS xử lý khi không còn Supplier phù hợp. |
-| Tracking Synchronization | Việc đồng bộ mã vận đơn đầu tiên của Order lên Etsy. |
 | Ship-by Date | Hạn cuối shop phải gửi hàng theo quy định của Etsy. |
 | Standard Artwork | File thiết kế chuẩn của SKU, được PD quản lý. |
 | Personalization | Nội dung cá nhân hóa (Personalization Details) do khách hàng nhập khi đặt hàng trên Etsy, dùng để phân loại Order Line. |
@@ -78,13 +76,13 @@ Mục này giải thích từ viết tắt và thuật ngữ xuất hiện trong
 
 ## 1.7 Quy ước trong tài liệu
 
-- **Mã định danh:** BIZ-xx (business requirement), BR-xx (business rule), PP-xx (pain point), X1–X4 (Exception)
+- **Mã định danh:** BIZ-xx (business requirement), BR-xx (business rule), PP-xx (pain point), X1–X4 (exception)
 - **Từ khóa:** “Phải” thể hiện yêu cầu bắt buộc; “nên” thể hiện yêu cầu khuyến nghị.
 - **Thời gian:** Sử dụng định dạng 24 giờ; các mốc thời gian được hiểu theo múi giờ Asia/Ho_Chi_Minh (GMT+7); ngày làm việc là Thứ Hai–Thứ Sáu, trừ ngày lễ, giờ làm việc từ 08:00 đến 17:00.
 
 # 2. Phân tích stakeholder
 
-Dự án xác định 8 nhóm stakeholder, trong đó Product Development, Customer Support, Designer, Team Lead, Management và Developer là các vai trò sử dụng hoặc tham gia vận hành Workspace trong quy trình To-Be. Developer là vai trò đề xuất, không nhất thiết thuộc nhân sự hiện tại. Supplier và Customer là các bên liên quan bên ngoài, không trực tiếp sử dụng Workspace.
+Dự án xác định 8 nhóm stakeholder, trong đó Product Development, Customer Support, Designer, Team Lead và Developer là các vai trò sử dụng hoặc tham gia vận hành Workspace trong quy trình To-Be. Developer là vai trò đề xuất, không nhất thiết thuộc nhân sự hiện tại. Supplier và Customer là các bên liên quan bên ngoài, không trực tiếp sử dụng Workspace.
 
 ## 2.1 Stakeholder, vai trò và trách nhiệm
 
@@ -104,7 +102,7 @@ Dự án xác định 8 nhóm stakeholder, trong đó Product Development, Custo
 | Vai trò | Pain point |
 | --- | --- |
 | Customer Support (CS) | • Phải chọn Supplier thủ công cho từng Order Line<br>• Phải trao đổi nội dung cá nhân hóa và link Artwork với Designer qua chat<br>• Phải nhập lại thông tin đơn và link Artwork vào hệ thống Supplier<br>• Phải vào từng hệ thống Supplier để kiểm tra trạng thái<br>• Phải sao chép tracking number lên Etsy |
-| Product Development (PD) | • Khó quản lý dữ liệu sản phẩm và Supplier Mapping<br>• Khó phát hiện dữ liệu sản phẩm còn thiếu hoặc không hợp lệ |
+| Product Development (PD) | • Khó quản lý dữ liệu sản phẩm và quy tắc chọn Supplier<br>• Khó phát hiện dữ liệu sản phẩm còn thiếu hoặc không hợp lệ |
 | Team Lead | • Thông tin đơn hàng, Supplier và trạng thái nằm trên nhiều hệ thống<br>• Order Line bị treo hoặc có nguy cơ trễ hạn được phát hiện muộn |
 
 ## 2.2 Ma trận RACI
@@ -156,7 +154,7 @@ Quy trình xử lý một đơn hàng hiện tại gồm các bước sau:
 6. Customer Support kiểm tra trạng thái sản xuất và giao hàng bằng cách truy cập từng hệ thống Supplier.
 7. Khi Supplier cung cấp tracking number, Customer Support sao chép thông tin này lên Etsy.
 
-Nhận xét: Trong suốt quy trình, dữ liệu đơn hàng và trạng thái xử lý nằm phân tán trên nhiều hệ thống, gây khó khăn cho việc theo dõi tập trung. Các Order Line bị treo thường chỉ được phát hiện khi khách hàng phản ánh.
+Nhận xét: Trong suốt quy trình, dữ liệu đơn hàng và trạng thái xử lý nằm phân tán trên nhiều hệ thống, gây khó khăn cho việc theo dõi tập trung. Các Order Line bị treo thường được phát hiện muộn, đôi khi chỉ sau khi khách hàng phản ánh.
 
 ## 3.2 Các vấn đề hiện tại
 
@@ -169,6 +167,7 @@ Nhận xét: Trong suốt quy trình, dữ liệu đơn hàng và trạng thái 
 | PP-05 | Tracking number phải được sao chép thủ công từ Supplier lên Etsy. | Tracking có thể được cập nhật chậm cho khách hàng. |
 | PP-06 | Order Line bị treo hoặc có nguy cơ trễ ship-by date thường được phát hiện muộn, đôi khi chỉ sau khi khách hàng phản ánh. | Tăng nguy cơ không kịp xử lý trước ship-by date. |
 | PP-07 | Nội dung cá nhân hóa và link Artwork được trao đổi giữa Customer Support và Designer qua chat. | Khó biết Order Line nào còn chờ Artwork; đơn có thể bị sót hoặc gửi Supplier chậm. |
+| PP-08 | Product Development khó quản lý dữ liệu sản phẩm và quy tắc chọn Supplier; khó phát hiện dữ liệu còn thiếu hoặc không hợp lệ. | Thông tin thiếu chỉ được phát hiện khi Customer Support xử lý đơn và phải hỏi lại qua chat. |
 
 ## 3.3 Phân tích nguyên nhân gốc
 
@@ -179,7 +178,7 @@ Order Line bị treo hoặc có nguy cơ trễ thường được phát hiện m
 | Chưa có cơ chế tự động phân công Supplier dựa trên Product Type. | Supplier Mapping và tự động Supplier Assignment. |
 | Chưa có tích hợp để trao đổi dữ liệu đơn hàng, trạng thái và tracking giữa các hệ thống. | Tích hợp tiếp nhận đơn, gửi đơn, nhận trạng thái và đồng bộ tracking. |
 | Chưa có nơi tập trung thông tin Order Line và Artwork cá nhân hóa. | Xây dựng Workspace chung để quản lý và theo dõi đơn hàng. |
-| Chưa có tiêu chí nhận diện Order Line cần xử lý. | Xây dựng Exception rules và Exception Queue. |
+| Chưa có tiêu chí nhận diện Order Line cần xử lý. | Xây dựng quy tắc nhận diện Exception và Exception Queue. |
 
 Giả thuyết cần kiểm chứng: Việc thiếu kết nối giữa các hệ thống có thể là nguyên nhân dẫn đến các thao tác nhập liệu và kiểm tra trạng thái thủ công. Khả năng tích hợp với Etsy và các Supplier cần được xác nhận trong giai đoạn Discovery, bao gồm quyền truy cập API và khả năng đáp ứng các yêu cầu nghiệp vụ.
 
@@ -198,7 +197,7 @@ Dữ liệu này cho thấy rằng có sự gia tăng khối lượng đơn tron
 | BIZ-01 | Cung cấp Workspace tập trung thông tin Order, Order Line, Supplier, trạng thái, tracking và Exception. | Customer Support có thể tìm kiếm theo Etsy Order ID và xem các Order Line cùng thông tin liên quan tại một nơi. |
 | BIZ-02 | Tự động gán Supplier cho từng Order Line theo Supplier Mapping và cho phép Customer Support chọn Supplier khác khi Supplier hiện tại từ chối. | Order Line có mapping hợp lệ được tự động gán Supplier. Khi Supplier từ chối, Customer Support có thể chọn Supplier khác mà không thay đổi mapping gốc. |
 | BIZ-03 | Tiếp nhận đơn từ Etsy, phân loại Standard hoặc Personalized Order Line, kiểm tra thông tin và gửi sang Supplier mà không cần nhập lại thủ công. | Order Line được phân loại theo Personalization Details từ Etsy trước khi áp dụng quy trình tương ứng. Order Line đủ thông tin được gửi sang Supplier. Order Line thiếu dữ liệu được giữ lại để xử lý trước khi gửi. Personalized Order Line chỉ được gửi khi Artwork Ready. |
-| BIZ-04 | Cập nhật trạng thái từ Supplier và tập trung các Order Line cần xử lý trong Exception Queue. | Order Line đáp ứng Exception rules được đưa vào queue, kèm lý do và mức độ ưu tiên. |
+| BIZ-04 | Cập nhật trạng thái từ Supplier và tập trung các Order Line cần xử lý trong Exception Queue. | Order Line gặp lỗi, bị treo hoặc có nguy cơ trễ hạn được đưa vào Exception Queue, kèm lý do và mức độ ưu tiên. |
 | BIZ-05 | Tự động đồng bộ tracking lên Etsy và ghi nhận lỗi để xử lý. | Tracking đầu tiên của Order được đồng bộ lên Etsy mà không cần thao tác thủ công. Lỗi đồng bộ được ghi nhận để xử lý. |
 
 ## 4.2 Quy tắc nghiệp vụ chính
@@ -208,7 +207,7 @@ Dưới đây là những quy tắc ảnh hưởng trực tiếp đến cách ph
 | ID | Chính sách |
 | --- | --- |
 | BR-01 | Mỗi Order Line chỉ được gán cho một Supplier tại một thời điểm. |
-| BR-02 | Chỉ Customer Support mới được chuyển Order Line sang Supplier khác khi Supplier hiện tại từ chối xử lý. |
+| BR-02 | Chỉ Customer Support mới được chuyển Order Line sang Supplier khác khi Supplier hiện tại từ chối trước khi chấp nhận đơn. |
 | BR-03 | Chỉ tracking number đầu tiên của Order được đồng bộ lên Etsy (Các tracking number phát sinh sau đó chỉ được lưu trong Workspace.) |
 
 # 5. Giải pháp nghiệp vụ đề xuất
@@ -221,7 +220,7 @@ Integration Component (đề xuất) kết nối Workspace với Etsy và cả b
 
 Nền tảng low-code đang được xem xét làm Workspace nhờ khả năng quản lý dữ liệu liên kết và hỗ trợ tự động hóa. Tuy nhiên, nền tảng triển khai chưa được quyết định. Developer chịu trách nhiệm đánh giá tính khả thi về kỹ thuật; Management phê duyệt phương án triển khai (xem mục 6). Chi tiết so sánh ba phương án được trình bày trong tài liệu [04 – Phân tích bổ trợ](04-supporting-analysis.md).
 
-Giải pháp dự kiến triển khai theo hai giai đoạn: Initial Rollout cho 1 Etsy shop kinh doanh sản phẩm Standard, sau đó là Rollout Expansion cho các shop còn lại. Personalized Order Line vẫn thuộc phạm vi dự án nhưng được triển khai sau Initial Rollout. Điều kiện của từng giai đoạn nằm trong [tài liệu 04 mục 4.1](04-supporting-analysis.md#41-điều-kiện-sẵn-sàng-triển-khai).
+Giải pháp dự kiến triển khai theo hai giai đoạn: Initial Rollout cho 1 Etsy shop kinh doanh sản phẩm Standard, sau đó mở rộng sang các shop còn lại. Personalized Order Line vẫn thuộc phạm vi dự án nhưng được triển khai sau Initial Rollout. Chỉ mở rộng sang các shop còn lại khi UAT đạt điều kiện kết thúc ([tài liệu 03](03-uat-test-cases.md)), các chỉ số hiệu quả đạt yêu cầu ([tài liệu 04 mục 4.1](04-supporting-analysis.md#41-kết-quả-kỳ-vọng-và-cách-đo)), lỗi và rủi ro còn mở đã được rà soát, và stakeholder phê duyệt. Sản phẩm Personalized chỉ triển khai khi các nội dung về Artwork URL đã được xác nhận và UAT của nhóm này đạt.
 
 ## 5.2 Quy trình đề xuất (To-Be)
 

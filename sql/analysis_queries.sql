@@ -5,7 +5,7 @@
 -- The result under each query is the actual output on data/augbridge_simulated.db.
 
 -- Q1. Orders per week
--- Used for: NFR-06 (about 2,800 orders a week)
+-- Used for: the scalability requirement in the SRS (about 2,800 orders a week)
 SELECT week_number,
        COUNT(*) AS orders
 FROM orders
@@ -42,7 +42,7 @@ GROUP BY is_peak_season;
 -- Peak weeks have 67% of all orders.
 
 -- Q3. Orders per shop
--- Used for: order volume per shop and a first assessment of Lark Base (04, section 2.3)
+-- Used for: order volume per shop and a first assessment of the low-code option (04, section 2.3)
 SELECT s.store_name,
        COUNT(*) AS orders_12_weeks,
        SUM(o.is_peak_season) AS peak_orders
