@@ -119,7 +119,7 @@ Dự án xác định 8 nhóm stakeholder, trong đó Product Development, Custo
 | Tiếp nhận và xử lý escalation đối với Exception High chưa có người phụ trách. | – | C | – | R/A | – | – | – |
 | Theo dõi và khắc phục lỗi tích hợp hệ thống. | – | I | – | I | – | C | R/A |
 | Phê duyệt thay đổi về business rules, quyền truy cập và tích hợp hệ thống. | C | C | – | C | R/A | – | C |
-| Thực hiện UAT và phê duyệt go-live. | R | R | R | R | A | – | C |
+| Thực hiện UAT và phê duyệt go-live. | R | R | R | R | A | C | C |
 
 *R = thực hiện, A = chịu trách nhiệm cuối cùng, C = được tham vấn, I = được thông báo.*
 
@@ -208,7 +208,7 @@ Dưới đây là những quy tắc ảnh hưởng trực tiếp đến cách ph
 | --- | --- |
 | BR-01 | Mỗi Order Line chỉ được gán cho một Supplier tại một thời điểm. |
 | BR-02 | Chỉ Customer Support mới được chuyển Order Line sang Supplier khác khi Supplier hiện tại từ chối trước khi chấp nhận đơn. |
-| BR-03 | Chỉ tracking number đầu tiên của Order được đồng bộ lên Etsy (Các tracking number phát sinh sau đó chỉ được lưu trong Workspace.) |
+| BR-03 | Chỉ tracking number đầu tiên của Order được đồng bộ lên Etsy. Các tracking number phát sinh sau đó chỉ được lưu trong Workspace. |
 
 # 5. Giải pháp nghiệp vụ đề xuất
 
