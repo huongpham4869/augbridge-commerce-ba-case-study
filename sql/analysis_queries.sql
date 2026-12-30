@@ -5,7 +5,7 @@
 -- The result under each query is the actual output on data/augbridge_simulated.db.
 
 -- Q1. Orders per week
--- Used for: the scalability requirement in the SRS (about 2,800 orders a week)
+-- Used for: the scalability requirement in the SRS (about 2,800 orders per week)
 SELECT week_number,
        COUNT(*) AS orders
 FROM orders
@@ -58,6 +58,6 @@ ORDER BY orders_12_weeks DESC;
 --   Shop D     |           1,741 |       1,133
 --   Shop B     |           1,739 |       1,182
 --   Shop C     |           1,711 |       1,148
--- Normal weeks: 70-79 orders a week per shop on average ((orders_12_weeks - peak_orders) / 8 weeks).
+-- Normal weeks: 70-79 orders per week per shop on average ((orders_12_weeks - peak_orders) / 8 weeks).
 
 -- The overdue columns in the dataset are set by the simulation, so they are not used in this analysis.
